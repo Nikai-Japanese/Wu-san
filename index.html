@@ -12,8 +12,13 @@
       --card: #ffffff;
       --text: #1e293b;
       --subtext: #64748b;
-      --border: #e2e8f0;
+      --border: #cbd5e1;
       --accent: #059669;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
     }
 
     * {
@@ -27,7 +32,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 60px;
+      padding-bottom: 80px;
     }
 
     /* ヘッダー・コントロールバー */
@@ -35,15 +40,15 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06);
     }
 
     .header-inner {
-      max-width: 800px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -53,8 +58,50 @@
     }
 
     h1 {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       color: var(--text);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 文字サイズ変更ボタン群 */
+    .font-controls {
+      display: flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2px;
+    }
+
+    .size-btn {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-weight: bold;
+      font-size: 0.9rem;
+      padding: 6px 11px;
+      cursor: pointer;
+      border-radius: 18px;
+      transition: background 0.15s;
+    }
+
+    .size-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .size-label {
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: var(--subtext);
+      padding: 0 6px;
+      min-width: 44px;
+      text-align: center;
     }
 
     .toggle-btn {
@@ -63,7 +110,7 @@
       border: none;
       padding: 8px 14px;
       border-radius: 20px;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: bold;
       cursor: pointer;
       transition: background 0.2s;
@@ -77,10 +124,28 @@
       background-color: #64748b;
     }
 
+    /* 場面ジャンププルダウン */
+    .jump-select {
+      padding: 8px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--primary);
+      background-color: var(--primary-light);
+      color: #1e3a8a;
+      font-size: 0.88rem;
+      font-weight: bold;
+      cursor: pointer;
+      outline: none;
+      max-width: 280px;
+    }
+
+    .jump-select:hover {
+      background-color: #dbeafe;
+    }
+
     /* メインコンテンツ */
     main {
-      max-width: 800px;
-      margin: 20px auto;
+      max-width: 960px;
+      margin: 24px auto;
       padding: 0 16px;
     }
 
@@ -89,7 +154,7 @@
       border-left: 4px solid var(--primary);
       padding: 12px 16px;
       border-radius: 6px;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       margin-bottom: 24px;
     }
 
@@ -98,23 +163,24 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 24px;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      padding: 24px;
+      margin-bottom: 32px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+      scroll-margin-top: 84px;
     }
 
     h2 {
-      font-size: 1.25rem;
+      font-size: 1.45rem;
       color: var(--primary);
       border-bottom: 2px solid var(--primary-light);
       padding-bottom: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
 
     h3 {
-      font-size: 1rem;
+      font-size: 1.1rem;
       color: var(--subtext);
-      margin-bottom: 10px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -123,16 +189,16 @@
     /* 単語リスト */
     .vocab-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 10px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 32px;
     }
 
     .vocab-card {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 14px 14px 10px;
       cursor: pointer;
       transition: transform 0.1s, border-color 0.2s;
     }
@@ -142,40 +208,48 @@
     }
 
     .vocab-jp {
-      font-size: 1.05rem;
+      font-size: 1.25rem;
       font-weight: bold;
+      line-height: 2.5;
     }
 
     .vocab-meaning {
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       color: var(--subtext);
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
-    /* 会話ブロック */
+    /* 会話ブロックと区切り線 */
     .dialogue-box {
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
-      margin-bottom: 16px;
-      background: #fafafa;
+      border-radius: 10px;
+      padding: 20px;
+      background: #f8fafc;
+    }
+
+    .dialogue-divider {
+      border: none;
+      border-top: 2px solid #94a3b8;
+      margin: 28px 0;
     }
 
     .dialogue-title {
       font-weight: bold;
-      font-size: 0.95rem;
+      font-size: 1.35rem;
       color: var(--accent);
-      margin-bottom: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #d1fae5;
     }
 
     .turn {
       display: flex;
       align-items: flex-start;
-      margin-bottom: 10px;
-      padding: 8px 10px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
       background: white;
-      border-radius: 6px;
-      border: 1px solid #f1f5f9;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
       cursor: pointer;
       transition: background 0.15s;
     }
@@ -189,13 +263,13 @@
     }
 
     .speaker {
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       font-weight: bold;
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin-right: 10px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-right: 14px;
       white-space: nowrap;
-      margin-top: 4px;
+      margin-top: 12px;
     }
 
     .speaker.staff {
@@ -209,20 +283,24 @@
     }
 
     .line-content {
-      font-size: 1.15rem;
-      line-height: 2.1;
+      font-size: 1.3rem;
+      line-height: 2.8;
+      font-weight: 500;
     }
 
-    /* ルビのスタイルと表示切替 */
+    /* ルビのスタイル */
     ruby {
       ruby-align: center;
+      margin: 0 3px;
     }
 
     rt {
-      font-size: 0.72rem;
+      font-size: 0.85em;
       color: var(--primary);
-      font-weight: normal;
+      font-weight: bold;
       letter-spacing: 0.02em;
+      padding-bottom: 6px;
+      line-height: 1.2;
       transition: opacity 0.2s;
     }
 
@@ -236,9 +314,10 @@
     }
 
     .note {
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       color: var(--subtext);
-      margin-left: 6px;
+      margin-left: 8px;
+      font-weight: normal;
     }
   </style>
 </head>
@@ -247,18 +326,39 @@
   <header>
     <div class="header-inner">
       <h1>🇯🇵 超初級・日本生活サバイバル会話</h1>
-      <button id="toggleAllBtn" class="toggle-btn">ローマ字をすべて隠す</button>
+      <div class="controls">
+        <div class="font-controls" title="文字の大きさを変更">
+          <button id="fontDecrease" class="size-btn">A-</button>
+          <span id="fontSizeLabel" class="size-label">100%</span>
+          <button id="fontIncrease" class="size-btn">A+</button>
+        </div>
+        <button id="toggleAllBtn" class="toggle-btn">ローマ字をすべて隠す</button>
+        <select id="sceneJump" class="jump-select" aria-label="場面を選ぶ">
+          <option value="">▾ 場面を選ぶ（1〜11）</option>
+          <option value="sec-1">1. スーパー・コンビニ</option>
+          <option value="sec-2">2. レストラン・飲食店</option>
+          <option value="sec-3">3. 道を尋ねる・場所を探す</option>
+          <option value="sec-4">4. 交通（電車・バス）</option>
+          <option value="sec-5">5. ゴミの分別</option>
+          <option value="sec-6">6. 病院・薬局</option>
+          <option value="sec-7">7. 郵便局・宅配便</option>
+          <option value="sec-8">8. 市役所（手続き・証明・保険）</option>
+          <option value="sec-9">9. 銀行・ATM</option>
+          <option value="sec-10">10. 美容室・散髪</option>
+          <option value="sec-11">11. 職場・日常の困った時</option>
+        </select>
+      </div>
     </div>
   </header>
 
   <main>
     <div class="guide-box">
-      💡 <strong>使い方：</strong> まずは「重要単語」を練習してから、下の「会話」に進みましょう。<br>
+      💡 <strong>使い方：</strong> 右上のプルダウンから見たい場面（1〜11）にすぐ飛べます。<br>
       各カードやセリフを<strong>クリック（タップ）</strong>すると、その文だけローマ字のON/OFFを切り替えられます。
     </div>
 
     <!-- 1. スーパー・コンビニ -->
-    <section>
+    <section id="sec-1">
       <h2>1. スーパー・コンビニでの買い物</h2>
       
       <h3>📌 重要単語（タップでローマ字切替）</h3>
@@ -278,7 +378,7 @@
         <div class="dialogue-title">会話①：袋と温め（コンビニ）</div>
         <div class="turn">
           <span class="speaker staff">店員</span>
-          <div class="line-content"><ruby>あたためますか<rt>atatamemasu ka</rt></ruby>？</div>
+          <div class="line-content"><ruby>おべんとう<rt>obentou</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>あたためますか<rt>atatamemasu ka</rt></ruby>？</div>
         </div>
         <div class="turn">
           <span class="speaker learner">自分</span>
@@ -286,7 +386,7 @@
         </div>
         <div class="turn">
           <span class="speaker staff">店員</span>
-          <div class="line-content"><ruby>ふくろ<rt>fukuro</rt></ruby>は <ruby>いりますか<rt>irimasu ka</rt></ruby>？</div>
+          <div class="line-content"><ruby>れじぶくろ<rt>rejibukuro</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>ごりよう<rt>goriyou</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
         </div>
         <div class="turn">
           <span class="speaker learner">自分</span>
@@ -294,11 +394,13 @@
         </div>
       </div>
 
+      <hr class="dialogue-divider">
+
       <div class="dialogue-box">
         <div class="dialogue-title">会話②：カードと支払い</div>
         <div class="turn">
           <span class="speaker staff">店員</span>
-          <div class="line-content"><ruby>ぽいんとかーど<rt>point card</rt></ruby>は <ruby>ありますか<rt>arimasu ka</rt></ruby>？</div>
+          <div class="line-content"><ruby>ぽいんとかーど<rt>point card</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>おもち<rt>omochi</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
         </div>
         <div class="turn">
           <span class="speaker learner">自分</span>
@@ -306,19 +408,21 @@
         </div>
         <div class="turn">
           <span class="speaker staff">店員</span>
-          <div class="line-content"><ruby>しはらい<rt>shiharai</rt></ruby>は <ruby>なんですか<rt>nan desu ka</rt></ruby>？</div>
+          <div class="line-content"><ruby>おしはらい<rt>oshiharai</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>いかが<rt>ikaga</rt></ruby> <ruby>なさいますか<rt>nasaimasu ka</rt></ruby>？</div>
         </div>
         <div class="turn">
           <span class="speaker learner">自分</span>
-          <div class="line-content"><ruby>かーど<rt>card</rt></ruby>で <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。<span class="note">※現金なら genkin de</span></div>
+          <div class="line-content"><ruby>かーど<rt>card</rt></ruby> <ruby>で<rt>de</rt></ruby> <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。<span class="note">※現金なら genkin de</span></div>
         </div>
       </div>
+
+      <hr class="dialogue-divider">
 
       <div class="dialogue-box">
         <div class="dialogue-title">会話③：お箸とレシート</div>
         <div class="turn">
           <span class="speaker staff">店員</span>
-          <div class="line-content"><ruby>おはし<rt>ohashi</rt></ruby>は <ruby>いりますか<rt>irimasu ka</rt></ruby>？</div>
+          <div class="line-content"><ruby>おはし<rt>ohashi</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>いりますか<rt>irimasu ka</rt></ruby>？</div>
         </div>
         <div class="turn">
           <span class="speaker learner">自分</span>
@@ -326,7 +430,7 @@
         </div>
         <div class="turn">
           <span class="speaker staff">店員</span>
-          <div class="line-content"><ruby>れしーと<rt>receipt</rt></ruby>は <ruby>いりますか<rt>irimasu ka</rt></ruby>？</div>
+          <div class="line-content"><ruby>れしーと<rt>receipt</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>ごりよう<rt>goriyou</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
         </div>
         <div class="turn">
           <span class="speaker learner">自分</span>
@@ -336,13 +440,13 @@
     </section>
 
     <!-- 2. レストラン・飲食店 -->
-    <section>
+    <section id="sec-2">
       <h2>2. レストラン・飲食店</h2>
       
       <h3>📌 重要単語</h3>
       <div class="vocab-grid">
-        <div class="vocab-card"><div class="vocab-jp"><ruby>なんにん<rt>nan-nin</rt></ruby></div><div class="vocab-meaning">何人（人の数）</div></div>
-        <div class="vocab-card"><div class="vocab-jp"><ruby>きんえん<rt>kinen</rt></ruby></div><div class="vocab-meaning">禁煙（タバコなし）</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>なんめいさま<rt>nan-meisama</rt></ruby></div><div class="vocab-meaning">何名様（人の数）</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>きんえんせき<rt>kinenseki</rt></ruby></div><div class="vocab-meaning">禁煙席（タバコなし）</div></div>
         <div class="vocab-card"><div class="vocab-jp"><ruby>ちゅうもん<rt>chuumon</rt></ruby></div><div class="vocab-meaning">注文（オーダー）</div></div>
         <div class="vocab-card"><div class="vocab-jp"><ruby>みず<rt>mizu</rt></ruby></div><div class="vocab-meaning">お水</div></div>
         <div class="vocab-card"><div class="vocab-jp"><ruby>おかいけい<rt>okaikei</rt></ruby></div><div class="vocab-meaning">お会計（支払い）</div></div>
@@ -354,7 +458,7 @@
         <div class="dialogue-title">会話①：お店に入る時</div>
         <div class="turn">
           <span class="speaker staff">店員</span>
-          <div class="line-content"><ruby>なんにん<rt>nan-nin</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
+          <div class="line-content"><ruby>いらっしゃいませ<rt>irasshaimase</rt></ruby>。<ruby>なんめいさま<rt>nan-meisama</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
         </div>
         <div class="turn">
           <span class="speaker learner">自分</span>
@@ -362,13 +466,15 @@
         </div>
         <div class="turn">
           <span class="speaker staff">店員</span>
-          <div class="line-content"><ruby>きんえん<rt>kinen</rt></ruby>で <ruby>いいですか<rt>ii desu ka</rt></ruby>？</div>
+          <div class="line-content"><ruby>きんえんせき<rt>kinenseki</rt></ruby> <ruby>で<rt>de</rt></ruby> <ruby>よろしい<rt>yoroshii</rt></ruby> <ruby>でしょうか<rt>deshou ka</rt></ruby>？</div>
         </div>
         <div class="turn">
           <span class="speaker learner">自分</span>
           <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
         </div>
       </div>
+
+      <hr class="dialogue-divider">
 
       <div class="dialogue-box">
         <div class="dialogue-title">会話②：注文する</div>
@@ -378,13 +484,15 @@
         </div>
         <div class="turn">
           <span class="speaker staff">店員</span>
-          <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>なんに<rt>nan ni</rt></ruby> <ruby>しますか<rt>shimasu ka</rt></ruby>？</div>
+          <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>ごちゅうもん<rt>gochuumon</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>おきまり<rt>okimari</rt></ruby> <ruby>でしょうか<rt>deshou ka</rt></ruby>？</div>
         </div>
         <div class="turn">
           <span class="speaker learner">自分</span>
-          <div class="line-content"><ruby>これ<rt>kore</rt></ruby>と、<ruby>みず<rt>mizu</rt></ruby>を <ruby>ください<rt>kudasai</rt></ruby>。</div>
+          <div class="line-content"><ruby>これ<rt>kore</rt></ruby> <ruby>と<rt>to</rt></ruby>、<ruby>みず<rt>mizu</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>ください<rt>kudasai</rt></ruby>。</div>
         </div>
       </div>
+
+      <hr class="dialogue-divider">
 
       <div class="dialogue-box">
         <div class="dialogue-title">会話③：お会計（別々に払う）</div>
@@ -394,17 +502,17 @@
         </div>
         <div class="turn">
           <span class="speaker staff">店員</span>
-          <div class="line-content"><ruby>いっしょ<rt>issho</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
+          <div class="line-content"><ruby>ごいっしょ<rt>goissho</rt></ruby> <ruby>で<rt>de</rt></ruby> <ruby>よろしい<rt>yoroshii</rt></ruby> <ruby>でしょうか<rt>deshou ka</rt></ruby>？</div>
         </div>
         <div class="turn">
           <span class="speaker learner">自分</span>
-          <div class="line-content"><ruby>いいえ<rt>iie</rt></ruby>、<ruby>べつべつ<rt>betsubetsu</rt></ruby>で <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
+          <div class="line-content"><ruby>いいえ<rt>iie</rt></ruby>、<ruby>べつべつ<rt>betsubetsu</rt></ruby> <ruby>で<rt>de</rt></ruby> <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
         </div>
       </div>
     </section>
 
     <!-- 3. 道を尋ねる -->
-    <section>
+    <section id="sec-3">
       <h2>3. 道を尋ねる・場所を探す</h2>
       
       <h3>📌 重要単語</h3>
@@ -422,7 +530,7 @@
         <div class="dialogue-title">会話①：駅を聞く</div>
         <div class="turn">
           <span class="speaker learner">自分</span>
-          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>えき<rt>eki</rt></ruby>は <ruby>どこですか<rt>doko desu ka</rt></ruby>？</div>
+          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>えき<rt>eki</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>どこですか<rt>doko desu ka</rt></ruby>？</div>
         </div>
         <div class="turn">
           <span class="speaker staff">通行人</span>
@@ -434,15 +542,17 @@
         </div>
       </div>
 
+      <hr class="dialogue-divider">
+
       <div class="dialogue-box">
         <div class="dialogue-title">会話②：コンビニを聞く</div>
         <div class="turn">
           <span class="speaker learner">自分</span>
-          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>こんびに<rt>konbini</rt></ruby>は <ruby>ありますか<rt>arimasu ka</rt></ruby>？</div>
+          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>こんびに<rt>konbini</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>ありますか<rt>arimasu ka</rt></ruby>？</div>
         </div>
         <div class="turn">
           <span class="speaker staff">通行人</span>
-          <div class="line-content"><ruby>あの<rt>ano</rt></ruby> <ruby>しんごう<rt>shingou</rt></ruby>を <ruby>ひだり<rt>hidari</rt></ruby>に <ruby>まがってください<rt>magatte kudasai</rt></ruby>。</div>
+          <div class="line-content"><ruby>あの<rt>ano</rt></ruby> <ruby>しんごう<rt>shingou</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>ひだり<rt>hidari</rt></ruby> <ruby>に<rt>ni</rt></ruby> <ruby>まがってください<rt>magatte kudasai</rt></ruby>。</div>
         </div>
         <div class="turn">
           <span class="speaker learner">自分</span>
@@ -450,15 +560,17 @@
         </div>
       </div>
 
+      <hr class="dialogue-divider">
+
       <div class="dialogue-box">
         <div class="dialogue-title">会話③：トイレを聞く</div>
         <div class="turn">
           <span class="speaker learner">自分</span>
-          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>といれ<rt>toire</rt></ruby>は <ruby>どこですか<rt>doko desu ka</rt></ruby>？</div>
+          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>といれ<rt>toire</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>どこですか<rt>doko desu ka</rt></ruby>？</div>
         </div>
         <div class="turn">
           <span class="speaker staff">店員</span>
-          <div class="line-content"><ruby>にかい<rt>ni-kai</rt></ruby> <ruby>です<rt>desu</rt></ruby>。</div>
+          <div class="line-content"><ruby>にかい<rt>ni-kai</rt></ruby> <ruby>でございます<rt>de gozaimasu</rt></ruby>。</div>
         </div>
         <div class="turn">
           <span class="speaker learner">自分</span>
@@ -468,7 +580,7 @@
     </section>
 
     <!-- 4. 交通 -->
-    <section>
+    <section id="sec-4">
       <h2>4. 交通（電車・バス）</h2>
       
       <h3>📌 重要単語</h3>
@@ -486,17 +598,19 @@
         <div class="dialogue-title">会話①：電車が目的地に行くか聞く</div>
         <div class="turn">
           <span class="speaker learner">自分</span>
-          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>この<rt>kono</rt></ruby> <ruby>でんしゃ<rt>densha</rt></ruby>は <ruby>しんじゅく<rt>Shinjuku</rt></ruby>に <ruby>いきますか<rt>ikimasu ka</rt></ruby>？</div>
+          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>この<rt>kono</rt></ruby> <ruby>でんしゃ<rt>densha</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>しんじゅく<rt>Shinjuku</rt></ruby> <ruby>に<rt>ni</rt></ruby> <ruby>いきますか<rt>ikimasu ka</rt></ruby>？</div>
         </div>
         <div class="turn">
           <span class="speaker staff">駅員</span>
-          <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>いきますよ<rt>ikimasu yo</rt></ruby>。</div>
+          <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>まいります<rt>mairimasu</rt></ruby>。</div>
         </div>
         <div class="turn">
           <span class="speaker learner">自分</span>
           <div class="line-content"><ruby>ありがとうございます<rt>arigatou gozaimasu</rt></ruby>。</div>
         </div>
       </div>
+
+      <hr class="dialogue-divider">
 
       <div class="dialogue-box">
         <div class="dialogue-title">会話②：ICカードにチャージしたい</div>
@@ -506,7 +620,7 @@
         </div>
         <div class="turn">
           <span class="speaker staff">駅員</span>
-          <div class="line-content"><ruby>あの<rt>ano</rt></ruby> <ruby>きかい<rt>kikai</rt></ruby>で <ruby>できますよ<rt>dekimasu yo</rt></ruby>。<ruby>げんきん<rt>genkin</rt></ruby> <ruby>だけです<rt>dake desu</rt></ruby>。</div>
+          <div class="line-content"><ruby>あちら<rt>achira</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>きかい<rt>kikai</rt></ruby> <ruby>で<rt>de</rt></ruby> <ruby>できます<rt>dekimasu</rt></ruby>。<ruby>げんきん<rt>genkin</rt></ruby> <ruby>のみ<rt>nomi</rt></ruby> <ruby>でございます<rt>de gozaimasu</rt></ruby>。</div>
         </div>
         <div class="turn">
           <span class="speaker learner">自分</span>
@@ -514,15 +628,17 @@
         </div>
       </div>
 
+      <hr class="dialogue-divider">
+
       <div class="dialogue-box">
         <div class="dialogue-title">会話③：バスでICカードを使う</div>
         <div class="turn">
           <span class="speaker learner">自分</span>
-          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>あいしーかーど<rt>IC card</rt></ruby>は <ruby>つかえますか<rt>tsukaemasu ka</rt></ruby>？</div>
+          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>あいしーかーど<rt>IC card</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>つかえますか<rt>tsukaemasu ka</rt></ruby>？</div>
         </div>
         <div class="turn">
           <span class="speaker staff">運転手</span>
-          <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>のるとき<rt>noru toki</rt></ruby>と <ruby>おりるとき<rt>oriru toki</rt></ruby>に <ruby>たっち<rt>touch</rt></ruby> <ruby>してください<rt>shite kudasai</rt></ruby>。</div>
+          <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>のるとき<rt>noru toki</rt></ruby> <ruby>と<rt>to</rt></ruby> <ruby>おりるとき<rt>oriru toki</rt></ruby> <ruby>に<rt>ni</rt></ruby> <ruby>たっち<rt>touch</rt></ruby> <ruby>してください<rt>shite kudasai</rt></ruby>。</div>
         </div>
         <div class="turn">
           <span class="speaker learner">自分</span>
@@ -532,12 +648,12 @@
     </section>
 
     <!-- 5. ゴミの分別 -->
-    <section>
+    <section id="sec-5">
       <h2>5. ゴミの分別</h2>
       
       <h3>📌 重要単語</h3>
       <div class="vocab-grid">
-        <div class="vocab-card"><div class="vocab-jp"><ruby>もえるごみ<rt>moeru gomi</rt></ruby></div><div class="vocab-meaning">燃えるゴミ</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>もやせるごみ<rt>moyaseru gomi</rt></ruby></div><div class="vocab-meaning">燃やせるゴミ</div></div>
         <div class="vocab-card"><div class="vocab-jp"><ruby>ぺっとぼとる<rt>pet bottle</rt></ruby></div><div class="vocab-meaning">ペットボトル</div></div>
         <div class="vocab-card"><div class="vocab-jp"><ruby>すてます<rt>sutemasu</rt></ruby></div><div class="vocab-meaning">捨てます</div></div>
         <div class="vocab-card"><div class="vocab-jp"><ruby>きゃっぷ<rt>cap</rt></ruby></div><div class="vocab-meaning">フタ</div></div>
@@ -550,11 +666,11 @@
         <div class="dialogue-title">会話①：ペットボトルを捨てる</div>
         <div class="turn">
           <span class="speaker learner">自分</span>
-          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>ぺっとぼとる<rt>pet bottle</rt></ruby>は <ruby>どこに<rt>doko ni</rt></ruby> <ruby>すてますか<rt>sutemasu ka</rt></ruby>？</div>
+          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>ぺっとぼとる<rt>pet bottle</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>どこに<rt>doko ni</rt></ruby> <ruby>すてますか<rt>sutemasu ka</rt></ruby>？</div>
         </div>
         <div class="turn">
           <span class="speaker staff">先輩</span>
-          <div class="line-content"><ruby>きゃっぷ<rt>cap</rt></ruby>と <ruby>らべる<rt>label</rt></ruby>を <ruby>とって<rt>totte</rt></ruby>、<ruby>あそこに<rt>asoko ni</rt></ruby> <ruby>いれてください<rt>irete kudasai</rt></ruby>。</div>
+          <div class="line-content"><ruby>きゃっぷ<rt>cap</rt></ruby> <ruby>と<rt>to</rt></ruby> <ruby>らべる<rt>label</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>とって<rt>totte</rt></ruby>、<ruby>あそこに<rt>asoko ni</rt></ruby> <ruby>いれてください<rt>irete kudasai</rt></ruby>。</div>
         </div>
         <div class="turn">
           <span class="speaker learner">自分</span>
@@ -562,15 +678,17 @@
         </div>
       </div>
 
+      <hr class="dialogue-divider">
+
       <div class="dialogue-box">
         <div class="dialogue-title">会話②：ゴミの日を聞く</div>
         <div class="turn">
           <span class="speaker learner">自分</span>
-          <div class="line-content"><ruby>もえるごみ<rt>moeru gomi</rt></ruby>は <ruby>なんようび<rt>nan-youbi</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
+          <div class="line-content"><ruby>もやせるごみ<rt>moyaseru gomi</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>なんようび<rt>nan-youbi</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
         </div>
         <div class="turn">
           <span class="speaker staff">先輩</span>
-          <div class="line-content"><ruby>かようび<rt>kayoubi</rt></ruby>と <ruby>きんようび<rt>kinyoubi</rt></ruby> <ruby>です<rt>desu</rt></ruby>。</div>
+          <div class="line-content"><ruby>かようび<rt>kayoubi</rt></ruby> <ruby>と<rt>to</rt></ruby> <ruby>きんようび<rt>kinyoubi</rt></ruby> <ruby>です<rt>desu</rt></ruby>。</div>
         </div>
         <div class="turn">
           <span class="speaker learner">自分</span>
@@ -578,15 +696,17 @@
         </div>
       </div>
 
+      <hr class="dialogue-divider">
+
       <div class="dialogue-box">
         <div class="dialogue-title">会話③：お弁当のゴミを聞く</div>
         <div class="turn">
           <span class="speaker learner">自分</span>
-          <div class="line-content"><ruby>これは<rt>kore wa</rt></ruby> <ruby>もえるごみ<rt>moeru gomi</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
+          <div class="line-content"><ruby>これ<rt>kore</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>もやせるごみ<rt>moyaseru gomi</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
         </div>
         <div class="turn">
           <span class="speaker staff">先輩</span>
-          <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>もえるごみ<rt>moeru gomi</rt></ruby> <ruby>です<rt>desu</rt></ruby>。 / <ruby>いいえ<rt>iie</rt></ruby>、<ruby>ぷらすちっく<rt>plastic</rt></ruby> <ruby>です<rt>desu</rt></ruby>。</div>
+          <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>もやせるごみ<rt>moyaseru gomi</rt></ruby> <ruby>です<rt>desu</rt></ruby>。 / <ruby>いいえ<rt>iie</rt></ruby>、<ruby>ぷらすちっく<rt>plastic</rt></ruby> <ruby>です<rt>desu</rt></ruby>。</div>
         </div>
         <div class="turn">
           <span class="speaker learner">自分</span>
@@ -594,18 +714,425 @@
         </div>
       </div>
     </section>
+
+    <!-- 6. 病院・薬局 -->
+    <section id="sec-6">
+      <h2>6. 病院・薬局</h2>
+
+      <h3>📌 重要単語</h3>
+      <div class="vocab-grid">
+        <div class="vocab-card"><div class="vocab-jp"><ruby>ねつ<rt>netsu</rt></ruby></div><div class="vocab-meaning">熱（フィーバー）</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>いたい<rt>itai</rt></ruby></div><div class="vocab-meaning">痛い</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>おなか<rt>onaka</rt></ruby></div><div class="vocab-meaning">お腹</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>くすり<rt>kusuri</rt></ruby></div><div class="vocab-meaning">薬</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>ほけんしょう<rt>hokenshou</rt></ruby></div><div class="vocab-meaning">保険証（マイナ保険証など）</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>いつから<rt>itsukara</rt></ruby></div><div class="vocab-meaning">いつから？</div></div>
+      </div>
+
+      <h3>💬 会話練習</h3>
+      <div class="dialogue-box">
+        <div class="dialogue-title">会話①：体調が悪い時（病院受付）</div>
+        <div class="turn">
+          <span class="speaker staff">受付</span>
+          <div class="line-content"><ruby>きょう<rt>kyou</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>いかが<rt>ikaga</rt></ruby> <ruby>なさいましたか<rt>nasaimashita ka</rt></ruby>？</div>
+        </div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>ねつ<rt>netsu</rt></ruby> <ruby>が<rt>ga</rt></ruby> <ruby>あります<rt>arimasu</rt></ruby>。<ruby>おなか<rt>onaka</rt></ruby> <ruby>も<rt>mo</rt></ruby> <ruby>いたいです<rt>itai desu</rt></ruby>。</div>
+        </div>
+        <div class="turn">
+          <span class="speaker staff">受付</span>
+          <div class="line-content"><ruby>いつから<rt>itsukara</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
+        </div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>きのう<rt>kinou</rt></ruby> <ruby>から<rt>kara</rt></ruby> <ruby>です<rt>desu</rt></ruby>。</div>
+        </div>
+      </div>
+
+      <hr class="dialogue-divider">
+
+      <div class="dialogue-box">
+        <div class="dialogue-title">会話②：薬局で薬を探す</div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>ねつ<rt>netsu</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>くすり<rt>kusuri</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>どこですか<rt>doko desu ka</rt></ruby>？</div>
+        </div>
+        <div class="turn">
+          <span class="speaker staff">店員</span>
+          <div class="line-content"><ruby>こちら<rt>kochira</rt></ruby> <ruby>でございます<rt>de gozaimasu</rt></ruby>。<ruby>いつから<rt>itsukara</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>しょうじょう<rt>shoujou</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
+        </div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>きょう<rt>kyou</rt></ruby> <ruby>から<rt>kara</rt></ruby> <ruby>です<rt>desu</rt></ruby>。<ruby>これ<rt>kore</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>ください<rt>kudasai</rt></ruby>。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 郵便局・宅配便 -->
+    <section id="sec-7">
+      <h2>7. 郵便局・宅配便</h2>
+
+      <h3>📌 重要単語</h3>
+      <div class="vocab-grid">
+        <div class="vocab-card"><div class="vocab-jp"><ruby>にもつ<rt>nimotsu</rt></ruby></div><div class="vocab-meaning">荷物</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>おくる<rt>okuru</rt></ruby></div><div class="vocab-meaning">送る</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>うけとる<rt>uketoru</rt></ruby></div><div class="vocab-meaning">受け取る</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>さいはいたつ<rt>sai-haitatsu</rt></ruby></div><div class="vocab-meaning">再配達</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>さいん<rt>sign</rt></ruby></div><div class="vocab-meaning">サイン</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>きって<rt>kitte</rt></ruby></div><div class="vocab-meaning">切手</div></div>
+      </div>
+
+      <h3>💬 会話練習</h3>
+      <div class="dialogue-box">
+        <div class="dialogue-title">会話①：荷物を送りたい</div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>にもつ<rt>nimotsu</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>おくりたいです<rt>okuritai desu</rt></ruby>。</div>
+        </div>
+        <div class="turn">
+          <span class="speaker staff">窓口</span>
+          <div class="line-content"><ruby>なかみ<rt>nakami</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>なん<rt>nan</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
+        </div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>ふく<rt>fuku</rt></ruby> <ruby>です<rt>desu</rt></ruby>。<ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
+        </div>
+      </div>
+
+      <hr class="dialogue-divider">
+
+      <div class="dialogue-box">
+        <div class="dialogue-title">会話②：配達員から荷物を受け取る</div>
+        <div class="turn">
+          <span class="speaker staff">配達員</span>
+          <div class="line-content"><ruby>にもつ<rt>nimotsu</rt></ruby> <ruby>です<rt>desu</rt></ruby>。<ruby>さいん<rt>sign</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
+        </div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>わかりました<rt>wakarimashita</rt></ruby>。<ruby>ありがとうございます<rt>arigatou gozaimasu</rt></ruby>。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 市役所（専門的・4会話） -->
+    <section id="sec-8">
+      <h2>8. 市役所（手続き・証明・保険）</h2>
+
+      <h3>📌 重要単語（市役所でよく出る言葉）</h3>
+      <div class="vocab-grid">
+        <div class="vocab-card"><div class="vocab-jp"><ruby>てんにゅうとどけ<rt>tennyuu todoke</rt></ruby></div><div class="vocab-meaning">転入届（引っ越してきた届出）</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>じゅうみんひょう<rt>juuminhyou</rt></ruby></div><div class="vocab-meaning">住民票</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>ざいりゅうかーど<rt>zairyuu card</rt></ruby></div><div class="vocab-meaning">在留カード</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>けんこうほけん<rt>kenkou hoken</rt></ruby></div><div class="vocab-meaning">健康保険</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>まどぐち<rt>madoguchi</rt></ruby></div><div class="vocab-meaning">窓口（カウンター）</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>しょうめいしょ<rt>shoumeisho</rt></ruby></div><div class="vocab-meaning">証明書</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>じゅうしょ<rt>juusho</rt></ruby></div><div class="vocab-meaning">住所</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>きにゅう<rt>kinyuu</rt></ruby></div><div class="vocab-meaning">記入（書くこと）</div></div>
+      </div>
+
+      <h3>💬 会話練習（市役所窓口）</h3>
+      <div class="dialogue-box">
+        <div class="dialogue-title">会話①：引っ越してきた手続き（転入届）</div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>てんにゅうとどけ<rt>tennyuu todoke</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>だしたいです<rt>dashitai desu</rt></ruby>。</div>
+        </div>
+        <div class="turn">
+          <span class="speaker staff">職員</span>
+          <div class="line-content"><ruby>ざいりゅうかーど<rt>zairyuu card</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>おもち<rt>omochi</rt></ruby> <ruby>でしょうか<rt>deshou ka</rt></ruby>？</div>
+        </div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>これ<rt>kore</rt></ruby> <ruby>です<rt>desu</rt></ruby>。</div>
+        </div>
+        <div class="turn">
+          <span class="speaker staff">職員</span>
+          <div class="line-content"><ruby>こちら<rt>kochira</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>ようし<rt>youshi</rt></ruby> <ruby>に<rt>ni</rt></ruby> <ruby>じゅうしょ<rt>juusho</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>ごきにゅう<rt>gokinyuu</rt></ruby> <ruby>ください<rt>kudasai</rt></ruby>。</div>
+        </div>
+      </div>
+
+      <hr class="dialogue-divider">
+
+      <div class="dialogue-box">
+        <div class="dialogue-title">会話②：健康保険の手続き</div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>けんこうほけん<rt>kenkou hoken</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>てつづき<rt>tetsuzuki</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
+        </div>
+        <div class="turn">
+          <span class="speaker staff">職員</span>
+          <div class="line-content"><ruby>かいしゃ<rt>kaisha</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>ほけん<rt>hoken</rt></ruby> <ruby>に<rt>ni</rt></ruby> <ruby>はいりますか<rt>hairimasu ka</rt></ruby>？</div>
+        </div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>いいえ<rt>iie</rt></ruby>、<ruby>まだ<rt>mada</rt></ruby> <ruby>はいっていません<rt>haitte imasen</rt></ruby>。<span class="note">※会社に入るなら hai, hairimasu</span></div>
+        </div>
+        <div class="turn">
+          <span class="speaker staff">職員</span>
+          <div class="line-content"><ruby>それでは<rt>soredewa</rt></ruby>、<ruby>こくみんけんこうほけん<rt>kokumin kenkou hoken</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>あんない<rt>annai</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>いたします<rt>itashimasu</rt></ruby>。</div>
+        </div>
+      </div>
+
+      <hr class="dialogue-divider">
+
+      <div class="dialogue-box">
+        <div class="dialogue-title">会話③：住民票をもらう</div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>じゅうみんひょう<rt>juuminhyou</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>ひとつ<rt>hitotsu</rt></ruby> <ruby>ください<rt>kudasai</rt></ruby>。</div>
+        </div>
+        <div class="turn">
+          <span class="speaker staff">職員</span>
+          <div class="line-content"><ruby>ごほんにんかくにん<rt>go-honnin kakunin</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>しょるい<rt>shorui</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>ごていじ<rt>goteiji</rt></ruby> <ruby>いただけますか<rt>itadakemasu ka</rt></ruby>？</div>
+        </div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>ざいりゅうかーど<rt>zairyuu card</rt></ruby> <ruby>です<rt>desu</rt></ruby>。</div>
+        </div>
+        <div class="turn">
+          <span class="speaker staff">職員</span>
+          <div class="line-content"><ruby>てすうりょう<rt>tesuuryou</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>さんびゃくえん<rt>sanbyaku-en</rt></ruby> <ruby>でございます<rt>de gozaimasu</rt></ruby>。</div>
+        </div>
+      </div>
+
+      <hr class="dialogue-divider">
+
+      <div class="dialogue-box">
+        <div class="dialogue-title">会話④：窓口がわからない・書き方がわからない</div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>じゅうしょへんこう<rt>juusho henkou</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>まどぐち<rt>madoguchi</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>どこですか<rt>doko desu ka</rt></ruby>？</div>
+        </div>
+        <div class="turn">
+          <span class="speaker staff">職員</span>
+          <div class="line-content"><ruby>にばん<rt>ni-ban</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>まどぐち<rt>madoguchi</rt></ruby> <ruby>へ<rt>e</rt></ruby> <ruby>おまわり<rt>omawari</rt></ruby> <ruby>ください<rt>kudasai</rt></ruby>。</div>
+        </div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>ここ<rt>koko</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>なに<rt>nani</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>かきますか<rt>kakimasu ka</rt></ruby>？</div>
+        </div>
+        <div class="turn">
+          <span class="speaker staff">職員</span>
+          <div class="line-content"><ruby>でんわばんごう<rt>denwa bangou</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. 銀行・ATM -->
+    <section id="sec-9">
+      <h2>9. 銀行・ATM</h2>
+
+      <h3>📌 重要単語</h3>
+      <div class="vocab-grid">
+        <div class="vocab-card"><div class="vocab-jp"><ruby>こうざ<rt>kouza</rt></ruby></div><div class="vocab-meaning">口座（銀行アカウント）</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>つうちょう<rt>tsuuchou</rt></ruby></div><div class="vocab-meaning">通帳</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>きゃっしゅかーど<rt>cash card</rt></ruby></div><div class="vocab-meaning">キャッシュカード</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>おろす<rt>orosu</rt></ruby></div><div class="vocab-meaning">お金を引き出す</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>あんしょうばんごう<rt>anshou bangou</rt></ruby></div><div class="vocab-meaning">暗証番号（4桁の番号）</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>てすうりょう<rt>tesuuryou</rt></ruby></div><div class="vocab-meaning">手数料</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>げんどがく<rt>gendogaku</rt></ruby></div><div class="vocab-meaning">限度額（引き出せる上限）</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>ざんだか<rt>zandaka</rt></ruby></div><div class="vocab-meaning">残高（今入っているお金）</div></div>
+      </div>
+
+      <h3>💬 会話練習</h3>
+      <div class="dialogue-box">
+        <div class="dialogue-title">会話①：銀行口座を作りたい</div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>こうざ<rt>kouza</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>つくりたいです<rt>tsukuritai desu</rt></ruby>。</div>
+        </div>
+        <div class="turn">
+          <span class="speaker staff">行員</span>
+          <div class="line-content"><ruby>ざいりゅうかーど<rt>zairyuu card</rt></ruby> <ruby>と<rt>to</rt></ruby>、<ruby>きゅうりょう<rt>kyuuryou</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>しょるい<rt>shorui</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>おもち<rt>omochi</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
+        </div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>もっています<rt>motte imasu</rt></ruby>。</div>
+        </div>
+        <div class="turn">
+          <span class="speaker staff">行員</span>
+          <div class="line-content"><ruby>こちら<rt>kochira</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>せき<rt>seki</rt></ruby> <ruby>へ<rt>e</rt></ruby> <ruby>どうぞ<rt>douzo</rt></ruby>。</div>
+        </div>
+      </div>
+
+      <hr class="dialogue-divider">
+
+      <div class="dialogue-box">
+        <div class="dialogue-title">会話②：ATMでお金が下ろせない時</div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>えーてぃーえむ<rt>ATM</rt></ruby> <ruby>で<rt>de</rt></ruby> <ruby>おかね<rt>okane</rt></ruby> <ruby>が<rt>ga</rt></ruby> <ruby>おろせません<rt>orosemasen</rt></ruby>。</div>
+        </div>
+        <div class="turn">
+          <span class="speaker staff">行員</span>
+          <div class="line-content"><ruby>がめん<rt>gamen</rt></ruby> <ruby>に<rt>ni</rt></ruby> <ruby>なん<rt>nan</rt></ruby> <ruby>と<rt>to</rt></ruby> <ruby>でていますか<rt>dete imasu ka</rt></ruby>？</div>
+        </div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>げんどがく<rt>gendogaku</rt></ruby> <ruby>と<rt>to</rt></ruby> <ruby>でています<rt>dete imasu</rt></ruby>。<span class="note">※暗証番号なら anshou bangou</span></div>
+        </div>
+        <div class="turn">
+          <span class="speaker staff">行員</span>
+          <div class="line-content"><ruby>いちにち<rt>ichi-nichi</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>げんどがく<rt>gendogaku</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>こえていますね<rt>koete imasu ne</rt></ruby>。<ruby>きんがく<rt>kingaku</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>へらして<rt>herashite</rt></ruby> <ruby>ためしてください<rt>tameshite kudasai</rt></ruby>。</div>
+        </div>
+      </div>
+
+      <hr class="dialogue-divider">
+
+      <div class="dialogue-box">
+        <div class="dialogue-title">会話③：カードが使えない・残高を確認したい</div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>この<rt>kono</rt></ruby> <ruby>かーど<rt>card</rt></ruby> <ruby>が<rt>ga</rt></ruby> <ruby>つかえません<rt>tsukaemasen</rt></ruby>。<ruby>ざんだか<rt>zandaka</rt></ruby> <ruby>も<rt>mo</rt></ruby> <ruby>みたいです<rt>mitai desu</rt></ruby>。</div>
+        </div>
+        <div class="turn">
+          <span class="speaker staff">行員</span>
+          <div class="line-content"><ruby>まどぐち<rt>madoguchi</rt></ruby> <ruby>で<rt>de</rt></ruby> <ruby>おしらべ<rt>oshirabe</rt></ruby> <ruby>いたします<rt>itashimasu</rt></ruby>。<ruby>つうちょう<rt>tsuuchou</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>ありますか<rt>arimasu ka</rt></ruby>？</div>
+        </div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>これ<rt>kore</rt></ruby> <ruby>です<rt>desu</rt></ruby>。<ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. 美容室・散髪 -->
+    <section id="sec-10">
+      <h2>10. 美容室・散髪</h2>
+
+      <h3>📌 重要単語</h3>
+      <div class="vocab-grid">
+        <div class="vocab-card"><div class="vocab-jp"><ruby>みじかく<rt>mijikaku</rt></ruby></div><div class="vocab-meaning">短く</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>すく<rt>suku</rt></ruby></div><div class="vocab-meaning">軽くする（量を減らす）</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>まえがみ<rt>maegami</rt></ruby></div><div class="vocab-meaning">前髪</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>しゃんぷー<rt>shampoo</rt></ruby></div><div class="vocab-meaning">シャンプー</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>ながさ<rt>nagasa</rt></ruby></div><div class="vocab-meaning">長さ</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>かゆい<rt>kayui</rt></ruby></div><div class="vocab-meaning">かゆい</div></div>
+      </div>
+
+      <h3>💬 会話練習</h3>
+      <div class="dialogue-box">
+        <div class="dialogue-title">会話①：髪の切り方を伝える</div>
+        <div class="turn">
+          <span class="speaker staff">美容師</span>
+          <div class="line-content"><ruby>きょう<rt>kyou</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>どのように<rt>dono you ni</rt></ruby> <ruby>なさいますか<rt>nasaimasu ka</rt></ruby>？</div>
+        </div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>すこし<rt>sukoshi</rt></ruby> <ruby>みじかく<rt>mijikaku</rt></ruby> <ruby>してください<rt>shite kudasai</rt></ruby>。<ruby>まえがみ<rt>maegami</rt></ruby> <ruby>も<rt>mo</rt></ruby> <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
+        </div>
+        <div class="turn">
+          <span class="speaker staff">美容師</span>
+          <div class="line-content"><ruby>かしこまりました<rt>kashikomarimashita</rt></ruby>。</div>
+        </div>
+      </div>
+
+      <hr class="dialogue-divider">
+
+      <div class="dialogue-box">
+        <div class="dialogue-title">会話②：シャンプーの時</div>
+        <div class="turn">
+          <span class="speaker staff">美容師</span>
+          <div class="line-content"><ruby>おゆ<rt>oyu</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>おんど<rt>ondo</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>だいじょうぶ<rt>daijoubu</rt></ruby> <ruby>でしょうか<rt>deshou ka</rt></ruby>？</div>
+        </div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>だいじょうぶです<rt>daijoubu desu</rt></ruby>。<span class="note">※熱いなら atsui desu</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. 職場・日常の困った時 -->
+    <section id="sec-11">
+      <h2>11. 職場・日常の困った時</h2>
+
+      <h3>📌 重要単語</h3>
+      <div class="vocab-grid">
+        <div class="vocab-card"><div class="vocab-jp"><ruby>おくれる<rt>okureru</rt></ruby></div><div class="vocab-meaning">遅れる</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>やすむ<rt>yasumu</rt></ruby></div><div class="vocab-meaning">休む</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>ゆっくり<rt>yukkuri</rt></ruby></div><div class="vocab-meaning">ゆっくり</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>もういちど<rt>mou ichido</rt></ruby></div><div class="vocab-meaning">もう一度</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>わからない<rt>wakaranai</rt></ruby></div><div class="vocab-meaning">わからない</div></div>
+        <div class="vocab-card"><div class="vocab-jp"><ruby>きょう<rt>kyou</rt></ruby></div><div class="vocab-meaning">今日</div></div>
+      </div>
+
+      <h3>💬 会話練習</h3>
+      <div class="dialogue-box">
+        <div class="dialogue-title">会話①：聞き取れない・速い時</div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>ゆっくり<rt>yukkuri</rt></ruby> <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。<ruby>もういちど<rt>mou ichido</rt></ruby> <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
+        </div>
+        <div class="turn">
+          <span class="speaker staff">相手</span>
+          <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>ゆっくり<rt>yukkuri</rt></ruby> <ruby>いいますね<rt>iimasu ne</rt></ruby>。</div>
+        </div>
+      </div>
+
+      <hr class="dialogue-divider">
+
+      <div class="dialogue-box">
+        <div class="dialogue-title">会話②：遅刻しそう・休みたい時</div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>おはようございます<rt>ohayou gozaimasu</rt></ruby>。<ruby>きょう<rt>kyou</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>やすみます<rt>yasumimasu</rt></ruby>。<span class="note">※遅れるなら okuremasu</span></div>
+        </div>
+        <div class="turn">
+          <span class="speaker staff">先輩</span>
+          <div class="line-content"><ruby>わかりました<rt>wakarimashita</rt></ruby>。<ruby>おだいじに<rt>odaiji ni</rt></ruby>。</div>
+        </div>
+        <div class="turn">
+          <span class="speaker learner">自分</span>
+          <div class="line-content"><ruby>ありがとうございます<rt>arigatou gozaimasu</rt></ruby>。</div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script>
+    // 文字サイズ変更ロジック
+    const htmlEl = document.documentElement;
+    const fontDecreaseBtn = document.getElementById('fontDecrease');
+    const fontIncreaseBtn = document.getElementById('fontIncrease');
+    const fontSizeLabel = document.getElementById('fontSizeLabel');
+    
+    let currentPercent = 100;
+
+    function updateFontSize() {
+      htmlEl.style.fontSize = (16 * (currentPercent / 100)) + 'px';
+      fontSizeLabel.textContent = currentPercent + '%';
+    }
+
+    fontIncreaseBtn.addEventListener('click', () => {
+      if (currentPercent < 200) {
+        currentPercent += 15;
+        updateFontSize();
+      }
+    });
+
+    fontDecreaseBtn.addEventListener('click', () => {
+      if (currentPercent > 70) {
+        currentPercent -= 15;
+        updateFontSize();
+      }
+    });
+
+    fontSizeLabel.style.cursor = 'pointer';
+    fontSizeLabel.title = 'クリックで100%にリセット';
+    fontSizeLabel.addEventListener('click', () => {
+      currentPercent = 100;
+      updateFontSize();
+    });
+
+    // ルビ表示/非表示ロジック
     const toggleAllBtn = document.getElementById('toggleAllBtn');
     const body = document.body;
     const interactiveItems = document.querySelectorAll('.turn, .vocab-card');
 
-    // 全体のルビ表示/非表示の切り替え
     toggleAllBtn.addEventListener('click', () => {
       const isHidingAll = body.classList.toggle('hide-all-ruby');
       
-      // 個別の手動切り替え状態をリセット
       interactiveItems.forEach(item => {
         item.classList.remove('show-ruby', 'hide-ruby');
       });
@@ -619,19 +1146,27 @@
       }
     });
 
-    // 個別のセリフ・単語カードのクリックでルビ表示/非表示を切り替え
     interactiveItems.forEach(item => {
       item.addEventListener('click', () => {
         const isGlobalHidden = body.classList.contains('hide-all-ruby');
 
         if (isGlobalHidden) {
-          // 全体が非表示モードのときは、個別表示(show-ruby)をトグル
           item.classList.toggle('show-ruby');
         } else {
-          // 全体が表示モードのときは、個別非表示(hide-ruby)をトグル
           item.classList.toggle('hide-ruby');
         }
       });
+    });
+
+    // プルダウンから場面へジャンプ
+    const sceneJump = document.getElementById('sceneJump');
+    sceneJump.addEventListener('change', () => {
+      const targetId = sceneJump.value;
+      if (!targetId) return;
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
   </script>
 </body>
