@@ -1846,6 +1846,23 @@
   </main>
 
   <script>
+    // 開いたとき・再読み込み時に必ず先頭（y=0）から表示
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
+    function scrollToTopImmediate() {
+      window.scrollTo(0, 0);
+    }
+
+    scrollToTopImmediate();
+    window.addEventListener('DOMContentLoaded', scrollToTopImmediate);
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) {
+        scrollToTopImmediate();
+      }
+    });
+
     // 文字サイズ変更ロジック
     const htmlEl = document.documentElement;
     const fontDecreaseBtn = document.getElementById('fontDecrease');
