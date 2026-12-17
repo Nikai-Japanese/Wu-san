@@ -3,19 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>日本で働くための超初級・日常会話</title>
+  <title>日本で働くための日常会話（初級・中級 22場面）</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23ffffff' font-family='-apple-system, BlinkMacSystemFont, sans-serif' font-size='34' font-weight='bold'%3EW%3C/text%3E%3C/svg%3E">
   <style>
     :root {
       --primary: #2563eb;
       --primary-light: #eff6ff;
+      --primary-dark: #1d4ed8;
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #1e293b;
       --subtext: #64748b;
       --border: #cbd5e1;
       --accent: #059669;
+      --accent-light: #ecfdf5;
       --zh-color: #334155;
+      --badge-inter: #7c3aed;
+      --badge-inter-bg: #f5f3ff;
     }
 
     html {
@@ -45,11 +49,11 @@
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
     }
 
     .header-inner {
-      max-width: 960px;
+      max-width: 1000px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -58,15 +62,61 @@
       gap: 10px;
     }
 
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     h1 {
       font-size: 1.12rem;
       color: var(--text);
+      font-weight: 800;
+    }
+
+    /* レベル切替プルダウン */
+    .level-select-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary);
+      border-radius: 20px;
+      padding: 3px 10px;
+    }
+
+    .level-select-wrap.is-inter {
+      background: var(--badge-inter-bg);
+      border-color: var(--badge-inter);
+    }
+
+    .level-label {
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .level-select-wrap.is-inter .level-label {
+      color: var(--badge-inter);
+    }
+
+    #levelSelect {
+      border: none;
+      background: transparent;
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+      padding: 3px 4px;
     }
 
     .controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -85,8 +135,8 @@
       border: none;
       color: var(--text);
       font-weight: bold;
-      font-size: 0.9rem;
-      padding: 6px 11px;
+      font-size: 0.88rem;
+      padding: 6px 10px;
       cursor: pointer;
       border-radius: 18px;
       transition: background 0.15s;
@@ -97,12 +147,13 @@
     }
 
     .size-label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: bold;
       color: var(--subtext);
-      padding: 0 6px;
-      min-width: 44px;
+      padding: 0 5px;
+      min-width: 42px;
       text-align: center;
+      cursor: pointer;
     }
 
     .toggle-btn {
@@ -111,14 +162,14 @@
       border: none;
       padding: 8px 14px;
       border-radius: 20px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: bold;
       cursor: pointer;
       transition: background 0.2s;
     }
 
     .toggle-btn:hover {
-      background-color: #1d4ed8;
+      background-color: var(--primary-dark);
     }
 
     .toggle-btn.off {
@@ -129,9 +180,9 @@
       background-color: #ffffff;
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 13px;
+      padding: 7px 12px;
       border-radius: 20px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: bold;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
@@ -144,18 +195,54 @@
 
     /* メインコンテンツ */
     main {
-      max-width: 960px;
-      margin: 24px auto;
+      max-width: 1000px;
+      margin: 22px auto;
       padding: 0 16px;
     }
 
     .guide-box {
       background: var(--primary-light);
       border-left: 4px solid var(--primary);
-      padding: 12px 16px;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      margin-bottom: 20px;
+      padding: 13px 16px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .guide-box.is-inter {
+      background: var(--badge-inter-bg);
+      border-left-color: var(--badge-inter);
+    }
+
+    .level-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: #fff;
+      background: var(--primary);
+      margin-right: 6px;
+    }
+
+    .level-badge.inter {
+      background: var(--badge-inter);
+    }
+
+    .stats-pill {
+      font-size: 0.82rem;
+      font-weight: bold;
+      color: var(--subtext);
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 14px;
+      white-space: nowrap;
     }
 
     /* 折りたたみセクション（主題一覧） */
@@ -163,7 +250,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 13px;
       box-shadow: 0 2px 4px rgba(0,0,0,0.03);
       overflow: hidden;
       transition: border-color 0.2s, box-shadow 0.2s;
@@ -175,15 +262,15 @@
 
     section.topic-item.is-open {
       border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
-      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+      margin-bottom: 22px;
     }
 
     .topic-header {
       width: 100%;
       background: #ffffff;
       border: none;
-      padding: 18px 22px;
+      padding: 16px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -209,25 +296,34 @@
       gap: 10px;
     }
 
+    .topic-num {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #fff;
+      background: var(--primary);
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
     .topic-title {
-      font-size: 1.32rem;
+      font-size: 1.24rem;
       font-weight: bold;
       color: var(--primary);
     }
 
     .topic-zh-sub {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--subtext);
       font-weight: 500;
     }
 
     .topic-arrow {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: bold;
       color: var(--primary);
       background: var(--primary-light);
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
@@ -245,7 +341,7 @@
     /* 折りたたみ中身 */
     .topic-panel {
       display: none;
-      padding: 24px;
+      padding: 22px;
       background: #ffffff;
     }
 
@@ -255,18 +351,12 @@
     }
 
     @keyframes fadeSlide {
-      from {
-        opacity: 0;
-        transform: translateY(-4px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     h3 {
-      font-size: 1.1rem;
+      font-size: 1.06rem;
       color: var(--subtext);
       margin-bottom: 14px;
       display: flex;
@@ -277,16 +367,16 @@
     /* 単語リスト */
     .vocab-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
       gap: 12px;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
 
     .vocab-card {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 14px 14px 12px;
+      padding: 12px 14px;
       cursor: pointer;
       transition: transform 0.1s, border-color 0.2s;
     }
@@ -296,19 +386,19 @@
     }
 
     .vocab-jp {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: bold;
-      line-height: 2.5;
+      line-height: 2.3;
     }
 
     .vocab-meaning {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: var(--subtext);
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .vocab-zh {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--zh-color);
       font-weight: 500;
       margin-top: 2px;
@@ -318,29 +408,44 @@
     .dialogue-box {
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 20px;
+      padding: 18px;
       background: #f8fafc;
     }
 
     .dialogue-divider {
       border: none;
-      border-top: 2px solid #94a3b8;
-      margin: 28px 0;
+      border-top: 2px dashed #cbd5e1;
+      margin: 22px 0;
     }
 
     .dialogue-title {
       font-weight: bold;
-      font-size: 1.35rem;
+      font-size: 1.22rem;
       color: var(--accent);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       padding-bottom: 6px;
-      border-bottom: 1px solid #d1fae5;
+      border-bottom: 2px solid #d1fae5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .dialogue-scene-tag {
+      font-size: 0.78rem;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid #a7f3d0;
+      padding: 2px 9px;
+      border-radius: 12px;
+      font-weight: bold;
     }
 
     .turn {
       display: flex;
       align-items: flex-start;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       padding: 12px 14px;
       background: white;
       border-radius: 8px;
@@ -358,13 +463,15 @@
     }
 
     .speaker {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: bold;
       padding: 3px 10px;
       border-radius: 6px;
-      margin-right: 14px;
+      margin-right: 12px;
       white-space: nowrap;
-      margin-top: 12px;
+      margin-top: 10px;
+      min-width: 62px;
+      text-align: center;
     }
 
     .speaker.staff {
@@ -383,16 +490,16 @@
     }
 
     .line-content {
-      font-size: 1.3rem;
-      line-height: 2.8;
+      font-size: 1.24rem;
+      line-height: 2.65;
       font-weight: 500;
     }
 
     .zh-translation {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--zh-color);
       margin-top: 4px;
-      padding-top: 4px;
+      padding-top: 5px;
       border-top: 1px dashed #e2e8f0;
       line-height: 1.5;
     }
@@ -400,16 +507,16 @@
     /* ルビのスタイル */
     ruby {
       ruby-align: center;
-      margin: 0 3px;
+      margin: 0 2px;
     }
 
     rt {
-      font-size: 0.85em;
+      font-size: 0.8em;
       color: var(--primary);
       font-weight: bold;
-      letter-spacing: 0.02em;
-      padding-bottom: 6px;
-      line-height: 1.2;
+      letter-spacing: 0.01em;
+      padding-bottom: 4px;
+      line-height: 1.15;
       transition: opacity 0.2s;
     }
 
@@ -423,10 +530,34 @@
     }
 
     .note {
-      font-size: 0.9rem;
+      display: inline-block;
+      font-size: 0.82rem;
       color: var(--subtext);
-      margin-left: 8px;
+      background: #f1f5f9;
+      padding: 1px 8px;
+      border-radius: 6px;
+      margin-left: 6px;
       font-weight: normal;
+      line-height: 1.5;
+    }
+
+    /* スマホ最適化 */
+    @media (max-width: 640px) {
+      .topic-panel {
+        padding: 14px;
+      }
+      .turn {
+        flex-direction: column;
+        gap: 6px;
+      }
+      .speaker {
+        margin-top: 0;
+        margin-right: 0;
+      }
+      .line-content {
+        font-size: 1.14rem;
+        line-height: 2.5;
+      }
     }
   </style>
 </head>
@@ -434,1482 +565,1384 @@
 
   <header>
     <div class="header-inner">
-      <h1>🇯🇵 超初級・日本生活サバイバル会話</h1>
+      <div class="title-group">
+        <h1>🇯🇵 日本生活・職場サバイバル会話</h1>
+        <div class="level-select-wrap" id="levelSelectWrap">
+          <span class="level-label">レベル</span>
+          <select id="levelSelect" aria-label="会話レベルを選択">
+            <option value="beginner">初級（超実用・ひらがな中心）</option>
+            <option value="intermediate">中級（自然な敬語・リアル現場）</option>
+          </select>
+        </div>
+      </div>
       <div class="controls">
         <div class="font-controls" title="文字の大きさを変更">
-          <button id="fontDecrease" class="size-btn">A-</button>
-          <span id="fontSizeLabel" class="size-label">100%</span>
-          <button id="fontIncrease" class="size-btn">A+</button>
+          <button id="fontDecrease" class="size-btn" type="button">A-</button>
+          <span id="fontSizeLabel" class="size-label" title="クリックで100%にリセット">100%</span>
+          <button id="fontIncrease" class="size-btn" type="button">A+</button>
         </div>
-        <button id="expandAllBtn" class="sub-btn">すべて開く</button>
-        <button id="collapseAllBtn" class="sub-btn">すべて閉じる</button>
-        <button id="toggleAllBtn" class="toggle-btn">ローマ字をすべて隠す</button>
+        <button id="expandAllBtn" class="sub-btn" type="button">すべて開く</button>
+        <button id="collapseAllBtn" class="sub-btn" type="button">すべて閉じる</button>
+        <button id="toggleAllBtn" class="toggle-btn" type="button">ローマ字をすべて隠す</button>
       </div>
     </div>
   </header>
 
   <main>
-    <div class="guide-box">
-      💡 <strong>使い方：</strong> 下の<strong>1〜11の主題</strong>をクリックすると中身が開きます。閉じると主題一覧に戻ります。<br>
-      単語カードや会話セリフをクリックすると、その文だけローマ字のON/OFFを切り替えられます。繁体字訳は常に表示されます。
+    <div class="guide-box" id="guideBox">
+      <div>
+        <span class="level-badge" id="levelBadge">初級</span>
+        <strong id="guideText">短くても日本の現場でそのまま通じる超実用表現です。</strong><br>
+        💡 各主題をクリックすると開閉します。単語カード・セリフをタップするとその箇所だけローマ字をON/OFFできます。
+      </div>
+      <span class="stats-pill" id="statsPill">全22場面</span>
     </div>
 
-    <!-- 1. スーパー・コンビニ -->
-    <section class="topic-item" id="sec-1">
-      <button type="button" class="topic-header" aria-expanded="false">
-        <span class="topic-title-wrap">
-          <span class="topic-title">1. スーパー・コンビニでの買い物</span>
-          <span class="topic-zh-sub">超市・超商購物</span>
-        </span>
-        <span class="topic-arrow">▾</span>
-      </button>
-      <div class="topic-panel">
-        <h3>📌 重要単語（タップでローマ字切替）</h3>
-        <div class="vocab-grid">
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>ふくろ<rt>fukuro</rt></ruby></div>
-            <div class="vocab-meaning">袋（レジ袋）</div>
-            <div class="vocab-zh">塑膠袋／購物袋</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>あたためる<rt>atatameru</rt></ruby></div>
-            <div class="vocab-meaning">温める（レンジ）</div>
-            <div class="vocab-zh">加熱（微波）</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>おはし<rt>ohashi</rt></ruby></div>
-            <div class="vocab-meaning">お箸</div>
-            <div class="vocab-zh">筷子</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>かーど<rt>card</rt></ruby></div>
-            <div class="vocab-meaning">カード</div>
-            <div class="vocab-zh">刷卡／卡片</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>げんきん<rt>genkin</rt></ruby></div>
-            <div class="vocab-meaning">現金</div>
-            <div class="vocab-zh">現金</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>れしーと<rt>receipt</rt></ruby></div>
-            <div class="vocab-meaning">レシート</div>
-            <div class="vocab-zh">收據／發票明細</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>おねがいします<rt>onegaishimasu</rt></ruby></div>
-            <div class="vocab-meaning">Please</div>
-            <div class="vocab-zh">拜託了／麻煩了</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>だいじょうぶです<rt>daijoubu desu</rt></ruby></div>
-            <div class="vocab-meaning">No, thank you</div>
-            <div class="vocab-zh">不用了，謝謝</div>
-          </div>
-        </div>
-
-        <h3>💬 会話練習（セリフをタップでローマ字切替）</h3>
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話①：袋と温め（コンビニ）</div>
-          <div class="turn">
-            <span class="speaker staff">店員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>おべんとう<rt>obentou</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>あたためますか<rt>atatamemasu ka</rt></ruby>？</div>
-              <div class="zh-translation">便當需要加熱嗎？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
-              <div class="zh-translation">好的，麻煩幫我加熱。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">店員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>れじぶくろ<rt>rejibukuro</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>ごりよう<rt>goriyou</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
-              <div class="zh-translation">請問需要使用購物袋嗎？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>いいえ<rt>iie</rt></ruby>、<ruby>だいじょうぶです<rt>daijoubu desu</rt></ruby>。</div>
-              <div class="zh-translation">不用了，謝謝。</div>
-            </div>
-          </div>
-        </div>
-
-        <hr class="dialogue-divider">
-
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話②：カードと支払い</div>
-          <div class="turn">
-            <span class="speaker staff">店員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>ぽいんとかーど<rt>point card</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>おもち<rt>omochi</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
-              <div class="zh-translation">請問有集點卡／會員卡嗎？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>いいえ<rt>iie</rt></ruby>、<ruby>ありません<rt>arimasen</rt></ruby>。</div>
-              <div class="zh-translation">沒有。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">店員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>おしはらい<rt>oshiharai</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>いかが<rt>ikaga</rt></ruby> <ruby>なさいますか<rt>nasaimasu ka</rt></ruby>？</div>
-              <div class="zh-translation">請問您要如何付款？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>かーど<rt>card</rt></ruby> <ruby>で<rt>de</rt></ruby> <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。<span class="note">※現金なら genkin de</span></div>
-              <div class="zh-translation">我要刷卡。（※付現為 genkin de）</div>
-            </div>
-          </div>
-        </div>
-
-        <hr class="dialogue-divider">
-
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話③：お箸とレシート</div>
-          <div class="turn">
-            <span class="speaker staff">店員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>おはし<rt>ohashi</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>いりますか<rt>irimasu ka</rt></ruby>？</div>
-              <div class="zh-translation">需要筷子嗎？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>ひとつ<rt>hitotsu</rt></ruby> <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
-              <div class="zh-translation">要，請給我一雙。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">店員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>れしーと<rt>receipt</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>ごりよう<rt>goriyou</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
-              <div class="zh-translation">請問需要收據嗎？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>ください<rt>kudasai</rt></ruby>。</div>
-              <div class="zh-translation">要，請給我。</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. レストラン・飲食店 -->
-    <section class="topic-item" id="sec-2">
-      <button type="button" class="topic-header" aria-expanded="false">
-        <span class="topic-title-wrap">
-          <span class="topic-title">2. レストラン・飲食店</span>
-          <span class="topic-zh-sub">餐廳・餐飲店</span>
-        </span>
-        <span class="topic-arrow">▾</span>
-      </button>
-      <div class="topic-panel">
-        <h3>📌 重要単語</h3>
-        <div class="vocab-grid">
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>なんめいさま<rt>nan-meisama</rt></ruby></div>
-            <div class="vocab-meaning">何名様（人の数）</div>
-            <div class="vocab-zh">幾位</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>きんえんせき<rt>kinenseki</rt></ruby></div>
-            <div class="vocab-meaning">禁煙席（タバコなし）</div>
-            <div class="vocab-zh">禁菸區</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>ちゅうもん<rt>chuumon</rt></ruby></div>
-            <div class="vocab-meaning">注文（オーダー）</div>
-            <div class="vocab-zh">點餐</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>みず<rt>mizu</rt></ruby></div>
-            <div class="vocab-meaning">お水</div>
-            <div class="vocab-zh">水</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>おかいけい<rt>okaikei</rt></ruby></div>
-            <div class="vocab-meaning">お会計（支払い）</div>
-            <div class="vocab-zh">結帳／買單</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>べつべつ<rt>betsubetsu</rt></ruby></div>
-            <div class="vocab-meaning">別々（1人ずつ）</div>
-            <div class="vocab-zh">分開（各付各的）</div>
-          </div>
-        </div>
-
-        <h3>💬 会話練習</h3>
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話①：お店に入る時</div>
-          <div class="turn">
-            <span class="speaker staff">店員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>いらっしゃいませ<rt>irasshaimase</rt></ruby>。<ruby>なんめいさま<rt>nan-meisama</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
-              <div class="zh-translation">歡迎光臨！請問幾位？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>ふたり<rt>futari</rt></ruby> <ruby>です<rt>desu</rt></ruby>。<span class="note">※1人なら hitori desu</span></div>
-              <div class="zh-translation">兩位。（※一位是 hitori desu）</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">店員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>きんえんせき<rt>kinenseki</rt></ruby> <ruby>で<rt>de</rt></ruby> <ruby>よろしい<rt>yoroshii</rt></ruby> <ruby>でしょうか<rt>deshou ka</rt></ruby>？</div>
-              <div class="zh-translation">禁菸區可以嗎？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
-              <div class="zh-translation">好的，麻煩了。</div>
-            </div>
-          </div>
-        </div>
-
-        <hr class="dialogue-divider">
-
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話②：注文する</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>ちゅうもん<rt>chuumon</rt></ruby> <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
-              <div class="zh-translation">不好意思，我想點餐。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">店員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>ごちゅうもん<rt>gochuumon</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>おきまり<rt>okimari</rt></ruby> <ruby>でしょうか<rt>deshou ka</rt></ruby>？</div>
-              <div class="zh-translation">好的，請問決定好要點什麼了嗎？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>これ<rt>kore</rt></ruby> <ruby>と<rt>to</rt></ruby>、<ruby>みず<rt>mizu</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>ください<rt>kudasai</rt></ruby>。</div>
-              <div class="zh-translation">我要這個，還要水。</div>
-            </div>
-          </div>
-        </div>
-
-        <hr class="dialogue-divider">
-
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話③：お会計（別々に払う）</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>おかいけい<rt>okaikei</rt></ruby> <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
-              <div class="zh-translation">不好意思，麻煩結帳。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">店員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>ごいっしょ<rt>goissho</rt></ruby> <ruby>で<rt>de</rt></ruby> <ruby>よろしい<rt>yoroshii</rt></ruby> <ruby>でしょうか<rt>deshou ka</rt></ruby>？</div>
-              <div class="zh-translation">請問一起結帳可以嗎？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>いいえ<rt>iie</rt></ruby>、<ruby>べつべつ<rt>betsubetsu</rt></ruby> <ruby>で<rt>de</rt></ruby> <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
-              <div class="zh-translation">不是，請幫我們分開結帳。</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. 道を尋ねる -->
-    <section class="topic-item" id="sec-3">
-      <button type="button" class="topic-header" aria-expanded="false">
-        <span class="topic-title-wrap">
-          <span class="topic-title">3. 道を尋ねる・場所を探す</span>
-          <span class="topic-zh-sub">問路・找地方</span>
-        </span>
-        <span class="topic-arrow">▾</span>
-      </button>
-      <div class="topic-panel">
-        <h3>📌 重要単語</h3>
-        <div class="vocab-grid">
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>えき<rt>eki</rt></ruby></div>
-            <div class="vocab-meaning">駅</div>
-            <div class="vocab-zh">車站</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>まっすぐ<rt>massugu</rt></ruby></div>
-            <div class="vocab-meaning">真っ直ぐ</div>
-            <div class="vocab-zh">直走</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>みぎ<rt>migi</rt></ruby> / <ruby>ひだり<rt>hidari</rt></ruby></div>
-            <div class="vocab-meaning">右 / 左</div>
-            <div class="vocab-zh">右／左</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>まがる<rt>magaru</rt></ruby></div>
-            <div class="vocab-meaning">曲がる</div>
-            <div class="vocab-zh">轉彎</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>しんごう<rt>shingou</rt></ruby></div>
-            <div class="vocab-meaning">信号</div>
-            <div class="vocab-zh">紅綠燈</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>といれ<rt>toire</rt></ruby></div>
-            <div class="vocab-meaning">トイレ</div>
-            <div class="vocab-zh">廁所</div>
-          </div>
-        </div>
-
-        <h3>💬 会話練習</h3>
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話①：駅を聞く</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>えき<rt>eki</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>どこですか<rt>doko desu ka</rt></ruby>？</div>
-              <div class="zh-translation">不好意思，請問車站在哪裡？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">通行人</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>まっすぐ<rt>massugu</rt></ruby> <ruby>いって<rt>itte</rt></ruby>、<ruby>みぎ<rt>migi</rt></ruby> <ruby>です<rt>desu</rt></ruby>。</div>
-              <div class="zh-translation">直走後往右邊。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>ありがとうございます<rt>arigatou gozaimasu</rt></ruby>。</div>
-              <div class="zh-translation">謝謝您。</div>
-            </div>
-          </div>
-        </div>
-
-        <hr class="dialogue-divider">
-
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話②：コンビニを聞く</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>こんびに<rt>konbini</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>ありますか<rt>arimasu ka</rt></ruby>？</div>
-              <div class="zh-translation">不好意思，請問附近有便利商店嗎？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">通行人</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>あの<rt>ano</rt></ruby> <ruby>しんごう<rt>shingou</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>ひだり<rt>hidari</rt></ruby> <ruby>に<rt>ni</rt></ruby> <ruby>まがってください<rt>magatte kudasai</rt></ruby>。</div>
-              <div class="zh-translation">請在那個紅綠燈左轉。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>わかりました<rt>wakarimashita</rt></ruby>。<ruby>ありがとうございます<rt>arigatou gozaimasu</rt></ruby>。</div>
-              <div class="zh-translation">我明白了，謝謝您。</div>
-            </div>
-          </div>
-        </div>
-
-        <hr class="dialogue-divider">
-
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話③：トイレを聞く</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>といれ<rt>toire</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>どこですか<rt>doko desu ka</rt></ruby>？</div>
-              <div class="zh-translation">不好意思，請問廁所在哪裡？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">店員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>にかい<rt>ni-kai</rt></ruby> <ruby>でございます<rt>de gozaimasu</rt></ruby>。</div>
-              <div class="zh-translation">在二樓。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>ありがとうございます<rt>arigatou gozaimasu</rt></ruby>。</div>
-              <div class="zh-translation">謝謝。</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. 交通 -->
-    <section class="topic-item" id="sec-4">
-      <button type="button" class="topic-header" aria-expanded="false">
-        <span class="topic-title-wrap">
-          <span class="topic-title">4. 交通（電車・バス）</span>
-          <span class="topic-zh-sub">交通（電車・公車）</span>
-        </span>
-        <span class="topic-arrow">▾</span>
-      </button>
-      <div class="topic-panel">
-        <h3>📌 重要単語</h3>
-        <div class="vocab-grid">
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>でんしゃ<rt>densha</rt></ruby></div>
-            <div class="vocab-meaning">電車</div>
-            <div class="vocab-zh">電車／火車／捷運</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>いきますか<rt>ikimasu ka</rt></ruby></div>
-            <div class="vocab-meaning">行きますか？</div>
-            <div class="vocab-zh">會去嗎？／有到嗎？</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>ちゃーじ<rt>charge</rt></ruby></div>
-            <div class="vocab-meaning">チャージ（入金）</div>
-            <div class="vocab-zh">儲值／加值</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>きかい<rt>kikai</rt></ruby></div>
-            <div class="vocab-meaning">機械（マシン）</div>
-            <div class="vocab-zh">機器</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>つかえますか<rt>tsukaemasu ka</rt></ruby></div>
-            <div class="vocab-meaning">使えますか？</div>
-            <div class="vocab-zh">可以使用嗎？</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>たっち<rt>touch</rt></ruby></div>
-            <div class="vocab-meaning">タッチする</div>
-            <div class="vocab-zh">感應／刷卡</div>
-          </div>
-        </div>
-
-        <h3>💬 会話練習</h3>
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話①：電車が目的地に行くか聞く</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>この<rt>kono</rt></ruby> <ruby>でんしゃ<rt>densha</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>しんじゅく<rt>Shinjuku</rt></ruby> <ruby>に<rt>ni</rt></ruby> <ruby>いきますか<rt>ikimasu ka</rt></ruby>？</div>
-              <div class="zh-translation">不好意思，這班電車有到新宿嗎？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">駅員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>まいります<rt>mairimasu</rt></ruby>。</div>
-              <div class="zh-translation">有的，會到。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>ありがとうございます<rt>arigatou gozaimasu</rt></ruby>。</div>
-              <div class="zh-translation">謝謝您。</div>
-            </div>
-          </div>
-        </div>
-
-        <hr class="dialogue-divider">
-
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話②：ICカードにチャージしたい</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>ちゃーじ<rt>charge</rt></ruby> <ruby>したいです<rt>shitai desu</rt></ruby>。</div>
-              <div class="zh-translation">不好意思，我想幫卡片加值。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">駅員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>あちら<rt>achira</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>きかい<rt>kikai</rt></ruby> <ruby>で<rt>de</rt></ruby> <ruby>できます<rt>dekimasu</rt></ruby>。<ruby>げんきん<rt>genkin</rt></ruby> <ruby>のみ<rt>nomi</rt></ruby> <ruby>でございます<rt>de gozaimasu</rt></ruby>。</div>
-              <div class="zh-translation">在那一邊的機器可以加值，只收現金。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>わかりました<rt>wakarimashita</rt></ruby>。<ruby>ありがとうございます<rt>arigatou gozaimasu</rt></ruby>。</div>
-              <div class="zh-translation">我明白了，謝謝您。</div>
-            </div>
-          </div>
-        </div>
-
-        <hr class="dialogue-divider">
-
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話③：バスでICカードを使う</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>あいしーかーど<rt>IC card</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>つかえますか<rt>tsukaemasu ka</rt></ruby>？</div>
-              <div class="zh-translation">不好意思，請問可以使用 IC 卡嗎？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">運転手</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>のるとき<rt>noru toki</rt></ruby> <ruby>と<rt>to</rt></ruby> <ruby>おりるとき<rt>oriru toki</rt></ruby> <ruby>に<rt>ni</rt></ruby> <ruby>たっち<rt>touch</rt></ruby> <ruby>してください<rt>shite kudasai</rt></ruby>。</div>
-              <div class="zh-translation">可以，上車和下車時請刷卡感應。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>わかりました<rt>wakarimashita</rt></ruby>。</div>
-              <div class="zh-translation">好的，我明白了。</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. ゴミの分別 -->
-    <section class="topic-item" id="sec-5">
-      <button type="button" class="topic-header" aria-expanded="false">
-        <span class="topic-title-wrap">
-          <span class="topic-title">5. ゴミの分別</span>
-          <span class="topic-zh-sub">垃圾分類</span>
-        </span>
-        <span class="topic-arrow">▾</span>
-      </button>
-      <div class="topic-panel">
-        <h3>📌 重要単語</h3>
-        <div class="vocab-grid">
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>もやせるごみ<rt>moyaseru gomi</rt></ruby></div>
-            <div class="vocab-meaning">燃やせるゴミ</div>
-            <div class="vocab-zh">可燃垃圾／一般垃圾</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>ぺっとぼとる<rt>pet bottle</rt></ruby></div>
-            <div class="vocab-meaning">ペットボトル</div>
-            <div class="vocab-zh">寶特瓶</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>すてます<rt>sutemasu</rt></ruby></div>
-            <div class="vocab-meaning">捨てます</div>
-            <div class="vocab-zh">丟棄／丟垃圾</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>きゃっぷ<rt>cap</rt></ruby></div>
-            <div class="vocab-meaning">フタ</div>
-            <div class="vocab-zh">瓶蓋</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>らべる<rt>label</rt></ruby></div>
-            <div class="vocab-meaning">ラベル（紙）</div>
-            <div class="vocab-zh">標籤／包裝紙</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>なんようび<rt>nan-youbi</rt></ruby></div>
-            <div class="vocab-meaning">何曜日</div>
-            <div class="vocab-zh">星期幾</div>
-          </div>
-        </div>
-
-        <h3>💬 会話練習</h3>
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話①：ペットボトルを捨てる</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>ぺっとぼとる<rt>pet bottle</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>どこに<rt>doko ni</rt></ruby> <ruby>すてますか<rt>sutemasu ka</rt></ruby>？</div>
-              <div class="zh-translation">不好意思，請問寶特瓶要丟在哪裡？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">先輩</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>きゃっぷ<rt>cap</rt></ruby> <ruby>と<rt>to</rt></ruby> <ruby>らべる<rt>label</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>とって<rt>totte</rt></ruby>、<ruby>あそこに<rt>asoko ni</rt></ruby> <ruby>いれてください<rt>irete kudasai</rt></ruby>。</div>
-              <div class="zh-translation">請把瓶蓋和標籤撕掉，再丟到那裡。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>わかりました<rt>wakarimashita</rt></ruby>。</div>
-              <div class="zh-translation">我明白了。</div>
-            </div>
-          </div>
-        </div>
-
-        <hr class="dialogue-divider">
-
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話②：ゴミの日を聞く</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>もやせるごみ<rt>moyaseru gomi</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>なんようび<rt>nan-youbi</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
-              <div class="zh-translation">請問可燃垃圾是星期幾收？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">先輩</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>かようび<rt>kayoubi</rt></ruby> <ruby>と<rt>to</rt></ruby> <ruby>きんようび<rt>kinyoubi</rt></ruby> <ruby>です<rt>desu</rt></ruby>。</div>
-              <div class="zh-translation">是星期二和星期五。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>わかりました<rt>wakarimashita</rt></ruby>。</div>
-              <div class="zh-translation">好的，我明白了。</div>
-            </div>
-          </div>
-        </div>
-
-        <hr class="dialogue-divider">
-
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話③：お弁当のゴミを聞く</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>これ<rt>kore</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>もやせるごみ<rt>moyaseru gomi</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
-              <div class="zh-translation">這個是可燃垃圾嗎？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">先輩</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>もやせるごみ<rt>moyaseru gomi</rt></ruby> <ruby>です<rt>desu</rt></ruby>。 / <ruby>いいえ<rt>iie</rt></ruby>、<ruby>ぷらすちっく<rt>plastic</rt></ruby> <ruby>です<rt>desu</rt></ruby>。</div>
-              <div class="zh-translation">是的，是可燃垃圾。／不是，是塑膠類。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>わかりました<rt>wakarimashita</rt></ruby>。<ruby>ありがとうございます<rt>arigatou gozaimasu</rt></ruby>。</div>
-              <div class="zh-translation">我明白了，謝謝。</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. 病院・薬局 -->
-    <section class="topic-item" id="sec-6">
-      <button type="button" class="topic-header" aria-expanded="false">
-        <span class="topic-title-wrap">
-          <span class="topic-title">6. 病院・薬局</span>
-          <span class="topic-zh-sub">醫院・藥局</span>
-        </span>
-        <span class="topic-arrow">▾</span>
-      </button>
-      <div class="topic-panel">
-        <h3>📌 重要単語</h3>
-        <div class="vocab-grid">
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>ねつ<rt>netsu</rt></ruby></div>
-            <div class="vocab-meaning">熱（フィーバー）</div>
-            <div class="vocab-zh">發燒</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>いたい<rt>itai</rt></ruby></div>
-            <div class="vocab-meaning">痛い</div>
-            <div class="vocab-zh">痛</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>おなか<rt>onaka</rt></ruby></div>
-            <div class="vocab-meaning">お腹</div>
-            <div class="vocab-zh">肚子</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>くすり<rt>kusuri</rt></ruby></div>
-            <div class="vocab-meaning">薬</div>
-            <div class="vocab-zh">藥</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>ほけんしょう<rt>hokenshou</rt></ruby></div>
-            <div class="vocab-meaning">保険証（マイナ保険証など）</div>
-            <div class="vocab-zh">健保卡／保險證</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>いつから<rt>itsukara</rt></ruby></div>
-            <div class="vocab-meaning">いつから？</div>
-            <div class="vocab-zh">從什麼時候開始？</div>
-          </div>
-        </div>
-
-        <h3>💬 会話練習</h3>
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話①：体調が悪い時（病院受付）</div>
-          <div class="turn">
-            <span class="speaker staff">受付</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>きょう<rt>kyou</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>いかが<rt>ikaga</rt></ruby> <ruby>なさいましたか<rt>nasaimashita ka</rt></ruby>？</div>
-              <div class="zh-translation">請問今天哪裡不舒服？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>ねつ<rt>netsu</rt></ruby> <ruby>が<rt>ga</rt></ruby> <ruby>あります<rt>arimasu</rt></ruby>。<ruby>おなか<rt>onaka</rt></ruby> <ruby>も<rt>mo</rt></ruby> <ruby>いたいです<rt>itai desu</rt></ruby>。</div>
-              <div class="zh-translation">我有發燒，肚子也痛。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">受付</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>いつから<rt>itsukara</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
-              <div class="zh-translation">從什麼時候開始的？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>きのう<rt>kinou</rt></ruby> <ruby>から<rt>kara</rt></ruby> <ruby>です<rt>desu</rt></ruby>。</div>
-              <div class="zh-translation">從昨天開始的。</div>
-            </div>
-          </div>
-        </div>
-
-        <hr class="dialogue-divider">
-
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話②：薬局で薬を探す</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>ねつ<rt>netsu</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>くすり<rt>kusuri</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>どこですか<rt>doko desu ka</rt></ruby>？</div>
-              <div class="zh-translation">不好意思，請問退燒藥在哪裡？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">店員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>こちら<rt>kochira</rt></ruby> <ruby>でございます<rt>de gozaimasu</rt></ruby>。<ruby>いつから<rt>itsukara</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>しょうじょう<rt>shoujou</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
-              <div class="zh-translation">在這一邊。請問症狀從什麼時候開始？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>きょう<rt>kyou</rt></ruby> <ruby>から<rt>kara</rt></ruby> <ruby>です<rt>desu</rt></ruby>。<ruby>これ<rt>kore</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>ください<rt>kudasai</rt></ruby>。</div>
-              <div class="zh-translation">從今天開始的，請給我這個。</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. 郵便局・宅配便 -->
-    <section class="topic-item" id="sec-7">
-      <button type="button" class="topic-header" aria-expanded="false">
-        <span class="topic-title-wrap">
-          <span class="topic-title">7. 郵便局・宅配便</span>
-          <span class="topic-zh-sub">郵局・宅配</span>
-        </span>
-        <span class="topic-arrow">▾</span>
-      </button>
-      <div class="topic-panel">
-        <h3>📌 重要単語</h3>
-        <div class="vocab-grid">
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>にもつ<rt>nimotsu</rt></ruby></div>
-            <div class="vocab-meaning">荷物</div>
-            <div class="vocab-zh">包裹／行李</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>おくる<rt>okuru</rt></ruby></div>
-            <div class="vocab-meaning">送る</div>
-            <div class="vocab-zh">寄送／寄出</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>うけとる<rt>uketoru</rt></ruby></div>
-            <div class="vocab-meaning">受け取る</div>
-            <div class="vocab-zh">領取／簽收</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>さいはいたつ<rt>sai-haitatsu</rt></ruby></div>
-            <div class="vocab-meaning">再配達</div>
-            <div class="vocab-zh">重新配送</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>さいん<rt>sign</rt></ruby></div>
-            <div class="vocab-meaning">サイン</div>
-            <div class="vocab-zh">簽名</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>きって<rt>kitte</rt></ruby></div>
-            <div class="vocab-meaning">切手</div>
-            <div class="vocab-zh">郵票</div>
-          </div>
-        </div>
-
-        <h3>💬 会話練習</h3>
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話①：荷物を送りたい</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>にもつ<rt>nimotsu</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>おくりたいです<rt>okuritai desu</rt></ruby>。</div>
-              <div class="zh-translation">不好意思，我想寄包裹。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">窓口</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>なかみ<rt>nakami</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>なん<rt>nan</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
-              <div class="zh-translation">請問裡面是什麼物品？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>ふく<rt>fuku</rt></ruby> <ruby>です<rt>desu</rt></ruby>。<ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
-              <div class="zh-translation">是衣服，麻煩您了。</div>
-            </div>
-          </div>
-        </div>
-
-        <hr class="dialogue-divider">
-
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話②：配達員から荷物を受け取る</div>
-          <div class="turn">
-            <span class="speaker staff">配達員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>にもつ<rt>nimotsu</rt></ruby> <ruby>です<rt>desu</rt></ruby>。<ruby>さいん<rt>sign</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
-              <div class="zh-translation">送包裹來了，請簽名。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>わかりました<rt>wakarimashita</rt></ruby>。<ruby>ありがとうございます<rt>arigatou gozaimasu</rt></ruby>。</div>
-              <div class="zh-translation">好的，我明白了，謝謝。</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. 市役所（専門的・4会話） -->
-    <section class="topic-item" id="sec-8">
-      <button type="button" class="topic-header" aria-expanded="false">
-        <span class="topic-title-wrap">
-          <span class="topic-title">8. 市役所（手続き・証明・保険）</span>
-          <span class="topic-zh-sub">市公所（手續・證明・保險）</span>
-        </span>
-        <span class="topic-arrow">▾</span>
-      </button>
-      <div class="topic-panel">
-        <h3>📌 重要単語（市役所でよく出る言葉）</h3>
-        <div class="vocab-grid">
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>てんにゅうとどけ<rt>tennyuu todoke</rt></ruby></div>
-            <div class="vocab-meaning">転入届（引っ越してきた届出）</div>
-            <div class="vocab-zh">遷入登記／入籍申報</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>じゅうみんひょう<rt>juuminhyou</rt></ruby></div>
-            <div class="vocab-meaning">住民票</div>
-            <div class="vocab-zh">戶籍謄本／住民登記證明</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>ざいりゅうかーど<rt>zairyuu card</rt></ruby></div>
-            <div class="vocab-meaning">在留カード</div>
-            <div class="vocab-zh">在留卡／居留證</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>けんこうほけん<rt>kenkou hoken</rt></ruby></div>
-            <div class="vocab-meaning">健康保険</div>
-            <div class="vocab-zh">健康保險</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>まどぐち<rt>madoguchi</rt></ruby></div>
-            <div class="vocab-meaning">窓口（カウンター）</div>
-            <div class="vocab-zh">櫃檯／窗口</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>しょうめいしょ<rt>shoumeisho</rt></ruby></div>
-            <div class="vocab-meaning">証明書</div>
-            <div class="vocab-zh">證明書</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>じゅうしょ<rt>juusho</rt></ruby></div>
-            <div class="vocab-meaning">住所</div>
-            <div class="vocab-zh">住址／地址</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>きにゅう<rt>kinyuu</rt></ruby></div>
-            <div class="vocab-meaning">記入（書くこと）</div>
-            <div class="vocab-zh">填寫</div>
-          </div>
-        </div>
-
-        <h3>💬 会話練習（市役所窓口）</h3>
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話①：引っ越してきた手続き（転入届）</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>てんにゅうとどけ<rt>tennyuu todoke</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>だしたいです<rt>dashitai desu</rt></ruby>。</div>
-              <div class="zh-translation">不好意思，我想提交遷入登記。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">職員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>ざいりゅうかーど<rt>zairyuu card</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>おもち<rt>omochi</rt></ruby> <ruby>でしょうか<rt>deshou ka</rt></ruby>？</div>
-              <div class="zh-translation">請問有帶在留卡嗎？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>これ<rt>kore</rt></ruby> <ruby>です<rt>desu</rt></ruby>。</div>
-              <div class="zh-translation">有，這是我的在留卡。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">職員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>こちら<rt>kochira</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>ようし<rt>youshi</rt></ruby> <ruby>に<rt>ni</rt></ruby> <ruby>じゅうしょ<rt>juusho</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>ごきにゅう<rt>gokinyuu</rt></ruby> <ruby>ください<rt>kudasai</rt></ruby>。</div>
-              <div class="zh-translation">請在這張表格上填寫住址。</div>
-            </div>
-          </div>
-        </div>
-
-        <hr class="dialogue-divider">
-
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話②：健康保険の手続き</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>けんこうほけん<rt>kenkou hoken</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>てつづき<rt>tetsuzuki</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
-              <div class="zh-translation">不好意思，我想辦理健康保險手續。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">職員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>かいしゃ<rt>kaisha</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>ほけん<rt>hoken</rt></ruby> <ruby>に<rt>ni</rt></ruby> <ruby>はいりますか<rt>hairimasu ka</rt></ruby>？</div>
-              <div class="zh-translation">請問會加入公司的保險嗎？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>いいえ<rt>iie</rt></ruby>、<ruby>まだ<rt>mada</rt></ruby> <ruby>はいっていません<rt>haitte imasen</rt></ruby>。<span class="note">※会社に入るなら hai, hairimasu</span></div>
-              <div class="zh-translation">還沒有加入。（※會加入公司則是 hai, hairimasu）</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">職員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>それでは<rt>soredewa</rt></ruby>、<ruby>こくみんけんこうほけん<rt>kokumin kenkou hoken</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>あんない<rt>annai</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>いたします<rt>itashimasu</rt></ruby>。</div>
-              <div class="zh-translation">那我為您說明國民健康保險的辦理方式。</div>
-            </div>
-          </div>
-        </div>
-
-        <hr class="dialogue-divider">
-
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話③：住民票をもらう</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>じゅうみんひょう<rt>juuminhyou</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>ひとつ<rt>hitotsu</rt></ruby> <ruby>ください<rt>kudasai</rt></ruby>。</div>
-              <div class="zh-translation">不好意思，請給我一份住民票。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">職員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>ごほんにんかくにん<rt>go-honnin kakunin</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>しょるい<rt>shorui</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>ごていじ<rt>goteiji</rt></ruby> <ruby>いただけますか<rt>itadakemasu ka</rt></ruby>？</div>
-              <div class="zh-translation">請問可以出示身分確認文件嗎？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>ざいりゅうかーど<rt>zairyuu card</rt></ruby> <ruby>です<rt>desu</rt></ruby>。</div>
-              <div class="zh-translation">可以，這是在留卡。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">職員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>てすうりょう<rt>tesuuryou</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>さんびゃくえん<rt>sanbyaku-en</rt></ruby> <ruby>でございます<rt>de gozaimasu</rt></ruby>。</div>
-              <div class="zh-translation">手續費是 300 日圓。</div>
-            </div>
-          </div>
-        </div>
-
-        <hr class="dialogue-divider">
-
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話④：窓口がわからない・書き方がわからない</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>じゅうしょへんこう<rt>juusho henkou</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>まどぐち<rt>madoguchi</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>どこですか<rt>doko desu ka</rt></ruby>？</div>
-              <div class="zh-translation">不好意思，請問變更住址的櫃檯在哪裡？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">職員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>にばん<rt>ni-ban</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>まどぐち<rt>madoguchi</rt></ruby> <ruby>へ<rt>e</rt></ruby> <ruby>おまわり<rt>omawari</rt></ruby> <ruby>ください<rt>kudasai</rt></ruby>。</div>
-              <div class="zh-translation">請到 2 號櫃檯辦理。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>ここ<rt>koko</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>なに<rt>nani</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>かきますか<rt>kakimasu ka</rt></ruby>？</div>
-              <div class="zh-translation">不好意思，這裡要寫什麼呢？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">職員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>でんわばんごう<rt>denwa bangou</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
-              <div class="zh-translation">請填寫電話號碼。</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. 銀行・ATM -->
-    <section class="topic-item" id="sec-9">
-      <button type="button" class="topic-header" aria-expanded="false">
-        <span class="topic-title-wrap">
-          <span class="topic-title">9. 銀行・ATM</span>
-          <span class="topic-zh-sub">銀行・ATM</span>
-        </span>
-        <span class="topic-arrow">▾</span>
-      </button>
-      <div class="topic-panel">
-        <h3>📌 重要単語</h3>
-        <div class="vocab-grid">
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>こうざ<rt>kouza</rt></ruby></div>
-            <div class="vocab-meaning">口座（銀行アカウント）</div>
-            <div class="vocab-zh">銀行帳戶</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>つうちょう<rt>tsuuchou</rt></ruby></div>
-            <div class="vocab-meaning">通帳</div>
-            <div class="vocab-zh">存摺</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>きゃっしゅかーど<rt>cash card</rt></ruby></div>
-            <div class="vocab-meaning">キャッシュカード</div>
-            <div class="vocab-zh">提款卡</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>おろす<rt>orosu</rt></ruby></div>
-            <div class="vocab-meaning">お金を引き出す</div>
-            <div class="vocab-zh">領錢／提款</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>あんしょうばんごう<rt>anshou bangou</rt></ruby></div>
-            <div class="vocab-meaning">暗証番号（4桁の番号）</div>
-            <div class="vocab-zh">密碼（通常為 4 位數）</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>てすうりょう<rt>tesuuryou</rt></ruby></div>
-            <div class="vocab-meaning">手数料</div>
-            <div class="vocab-zh">手續費</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>げんどがく<rt>gendogaku</rt></ruby></div>
-            <div class="vocab-meaning">限度額（引き出せる上限）</div>
-            <div class="vocab-zh">提款上限／額度上限</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>ざんだか<rt>zandaka</rt></ruby></div>
-            <div class="vocab-meaning">残高（今入っているお金）</div>
-            <div class="vocab-zh">餘額</div>
-          </div>
-        </div>
-
-        <h3>💬 会話練習</h3>
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話①：銀行口座を作りたい</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>こうざ<rt>kouza</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>つくりたいです<rt>tsukuritai desu</rt></ruby>。</div>
-              <div class="zh-translation">不好意思，我想開立銀行帳戶。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">行員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>ざいりゅうかーど<rt>zairyuu card</rt></ruby> <ruby>と<rt>to</rt></ruby>、<ruby>きゅうりょう<rt>kyuuryou</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>しょるい<rt>shorui</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>おもち<rt>omochi</rt></ruby> <ruby>ですか<rt>desu ka</rt></ruby>？</div>
-              <div class="zh-translation">請問有帶在留卡和薪資相關文件嗎？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>もっています<rt>motte imasu</rt></ruby>。</div>
-              <div class="zh-translation">有，我有帶。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">行員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>こちら<rt>kochira</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>せき<rt>seki</rt></ruby> <ruby>へ<rt>e</rt></ruby> <ruby>どうぞ<rt>douzo</rt></ruby>。</div>
-              <div class="zh-translation">請到這邊的座位就座。</div>
-            </div>
-          </div>
-        </div>
-
-        <hr class="dialogue-divider">
-
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話②：ATMでお金が下ろせない時</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>えーてぃーえむ<rt>ATM</rt></ruby> <ruby>で<rt>de</rt></ruby> <ruby>おかね<rt>okane</rt></ruby> <ruby>が<rt>ga</rt></ruby> <ruby>おろせません<rt>orosemasen</rt></ruby>。</div>
-              <div class="zh-translation">不好意思，我在 ATM 提不出錢。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">行員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>がめん<rt>gamen</rt></ruby> <ruby>に<rt>ni</rt></ruby> <ruby>なん<rt>nan</rt></ruby> <ruby>と<rt>to</rt></ruby> <ruby>でていますか<rt>dete imasu ka</rt></ruby>？</div>
-              <div class="zh-translation">螢幕上顯示什麼訊息呢？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>げんどがく<rt>gendogaku</rt></ruby> <ruby>と<rt>to</rt></ruby> <ruby>でています<rt>dete imasu</rt></ruby>。<span class="note">※暗証番号なら anshou bangou</span></div>
-              <div class="zh-translation">顯示「限度額」。（※若是密碼則是 anshou bangou）</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">行員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>いちにち<rt>ichi-nichi</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>げんどがく<rt>gendogaku</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>こえていますね<rt>koete imasu ne</rt></ruby>。<ruby>きんがく<rt>kingaku</rt></ruby> <ruby>を<rt>o</rt></ruby> <ruby>へらして<rt>herashite</rt></ruby> <ruby>ためしてください<rt>tameshite kudasai</rt></ruby>。</div>
-              <div class="zh-translation">超過一天的提款上限了呢，請減少金額再試試看。</div>
-            </div>
-          </div>
-        </div>
-
-        <hr class="dialogue-divider">
-
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話③：カードが使えない・残高を確認したい</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>この<rt>kono</rt></ruby> <ruby>かーど<rt>card</rt></ruby> <ruby>が<rt>ga</rt></ruby> <ruby>つかえません<rt>tsukaemasen</rt></ruby>。<ruby>ざんだか<rt>zandaka</rt></ruby> <ruby>も<rt>mo</rt></ruby> <ruby>みたいです<rt>mitai desu</rt></ruby>。</div>
-              <div class="zh-translation">不好意思，這張卡不能用，我也想查餘額。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">行員</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>まどぐち<rt>madoguchi</rt></ruby> <ruby>で<rt>de</rt></ruby> <ruby>おしらべ<rt>oshirabe</rt></ruby> <ruby>いたします<rt>itashimasu</rt></ruby>。<ruby>つうちょう<rt>tsuuchou</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>ありますか<rt>arimasu ka</rt></ruby>？</div>
-              <div class="zh-translation">我幫您在櫃檯查詢，請問有帶存摺嗎？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>これ<rt>kore</rt></ruby> <ruby>です<rt>desu</rt></ruby>。<ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
-              <div class="zh-translation">有，這是存摺，麻煩您了。</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. 美容室・散髪 -->
-    <section class="topic-item" id="sec-10">
-      <button type="button" class="topic-header" aria-expanded="false">
-        <span class="topic-title-wrap">
-          <span class="topic-title">10. 美容室・散髪</span>
-          <span class="topic-zh-sub">美髮院・理髮</span>
-        </span>
-        <span class="topic-arrow">▾</span>
-      </button>
-      <div class="topic-panel">
-        <h3>📌 重要単語</h3>
-        <div class="vocab-grid">
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>みじかく<rt>mijikaku</rt></ruby></div>
-            <div class="vocab-meaning">短く</div>
-            <div class="vocab-zh">剪短一點</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>すく<rt>suku</rt></ruby></div>
-            <div class="vocab-meaning">軽くする（量を減らす）</div>
-            <div class="vocab-zh">打薄</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>まえがみ<rt>maegami</rt></ruby></div>
-            <div class="vocab-meaning">前髪</div>
-            <div class="vocab-zh">瀏海</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>しゃんぷー<rt>shampoo</rt></ruby></div>
-            <div class="vocab-meaning">シャンプー</div>
-            <div class="vocab-zh">洗頭</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>ながさ<rt>nagasa</rt></ruby></div>
-            <div class="vocab-meaning">長さ</div>
-            <div class="vocab-zh">長度</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>かゆい<rt>kayui</rt></ruby></div>
-            <div class="vocab-meaning">かゆい</div>
-            <div class="vocab-zh">癢</div>
-          </div>
-        </div>
-
-        <h3>💬 会話練習</h3>
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話①：髪の切り方を伝える</div>
-          <div class="turn">
-            <span class="speaker staff">美容師</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>きょう<rt>kyou</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>どのように<rt>dono you ni</rt></ruby> <ruby>なさいますか<rt>nasaimasu ka</rt></ruby>？</div>
-              <div class="zh-translation">請問今天想怎麼剪呢？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すこし<rt>sukoshi</rt></ruby> <ruby>みじかく<rt>mijikaku</rt></ruby> <ruby>してください<rt>shite kudasai</rt></ruby>。<ruby>まえがみ<rt>maegami</rt></ruby> <ruby>も<rt>mo</rt></ruby> <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
-              <div class="zh-translation">請幫我剪短一點，瀏海也麻煩修一下。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">美容師</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>かしこまりました<rt>kashikomarimashita</rt></ruby>。</div>
-              <div class="zh-translation">好的，了解了。</div>
-            </div>
-          </div>
-        </div>
-
-        <hr class="dialogue-divider">
-
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話②：シャンプーの時</div>
-          <div class="turn">
-            <span class="speaker staff">美容師</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>おゆ<rt>oyu</rt></ruby> <ruby>の<rt>no</rt></ruby> <ruby>おんど<rt>ondo</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>だいじょうぶ<rt>daijoubu</rt></ruby> <ruby>でしょうか<rt>deshou ka</rt></ruby>？</div>
-              <div class="zh-translation">請問水溫可以嗎？</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>だいじょうぶです<rt>daijoubu desu</rt></ruby>。<span class="note">※熱いなら atsui desu</span></div>
-              <div class="zh-translation">可以，沒問題。（※太燙則是 atsui desu）</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 11. 職場・日常の困った時 -->
-    <section class="topic-item" id="sec-11">
-      <button type="button" class="topic-header" aria-expanded="false">
-        <span class="topic-title-wrap">
-          <span class="topic-title">11. 職場・日常の困った時</span>
-          <span class="topic-zh-sub">職場・日常遇到困難時</span>
-        </span>
-        <span class="topic-arrow">▾</span>
-      </button>
-      <div class="topic-panel">
-        <h3>📌 重要単語</h3>
-        <div class="vocab-grid">
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>おくれる<rt>okureru</rt></ruby></div>
-            <div class="vocab-meaning">遅れる</div>
-            <div class="vocab-zh">遲到／晚到</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>やすむ<rt>yasumu</rt></ruby></div>
-            <div class="vocab-meaning">休む</div>
-            <div class="vocab-zh">請假／休息</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>ゆっくり<rt>yukkuri</rt></ruby></div>
-            <div class="vocab-meaning">ゆっくり</div>
-            <div class="vocab-zh">慢慢地／慢一點</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>もういちど<rt>mou ichido</rt></ruby></div>
-            <div class="vocab-meaning">もう一度</div>
-            <div class="vocab-zh">再一次</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>わからない<rt>wakaranai</rt></ruby></div>
-            <div class="vocab-meaning">わからない</div>
-            <div class="vocab-zh">不懂／不知道</div>
-          </div>
-          <div class="vocab-card">
-            <div class="vocab-jp"><ruby>きょう<rt>kyou</rt></ruby></div>
-            <div class="vocab-meaning">今日</div>
-            <div class="vocab-zh">今天</div>
-          </div>
-        </div>
-
-        <h3>💬 会話練習</h3>
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話①：聞き取れない・速い時</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>すみません<rt>sumimasen</rt></ruby>、<ruby>ゆっくり<rt>yukkuri</rt></ruby> <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。<ruby>もういちど<rt>mou ichido</rt></ruby> <ruby>おねがいします<rt>onegaishimasu</rt></ruby>。</div>
-              <div class="zh-translation">不好意思，請說慢一點，請再說一次。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">相手</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>はい<rt>hai</rt></ruby>、<ruby>ゆっくり<rt>yukkuri</rt></ruby> <ruby>いいますね<rt>iimasu ne</rt></ruby>。</div>
-              <div class="zh-translation">好的，我會說慢一點喔。</div>
-            </div>
-          </div>
-        </div>
-
-        <hr class="dialogue-divider">
-
-        <div class="dialogue-box">
-          <div class="dialogue-title">会話②：遅刻しそう・休みたい時</div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>おはようございます<rt>ohayou gozaimasu</rt></ruby>。<ruby>きょう<rt>kyou</rt></ruby> <ruby>は<rt>wa</rt></ruby> <ruby>やすみます<rt>yasumimasu</rt></ruby>。<span class="note">※遅れるなら okuremasu</span></div>
-              <div class="zh-translation">早安，我今天請假。（※會遲到則是 okuremasu）</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker staff">先輩</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>わかりました<rt>wakarimashita</rt></ruby>。<ruby>おだいじに<rt>odaiji ni</rt></ruby>。</div>
-              <div class="zh-translation">知道了，請多保重。</div>
-            </div>
-          </div>
-          <div class="turn">
-            <span class="speaker learner">自分</span>
-            <div class="turn-body">
-              <div class="line-content"><ruby>ありがとうございます<rt>arigatou gozaimasu</rt></ruby>。</div>
-              <div class="zh-translation">謝謝。</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div id="topicsContainer"></div>
   </main>
 
   <script>
-    // 開いたとき・再読み込み時に必ず先頭（y=0）から表示
-    if ('scrollRestoration' in history) {
-      history.scrollRestoration = 'manual';
+    // ルビ生成ヘルパー: [["単語","romaji"], "記号"]
+    function r(parts) {
+      return parts.map(p => {
+        if (typeof p === 'string') return p;
+        return `<ruby>${p[0]}<rt>${p[1]}</rt></ruby>`;
+      }).join('');
     }
 
-    function scrollToTopImmediate() {
-      window.scrollTo(0, 0);
-    }
+    // 22場面 × 2レベル（初級・中級）の超現実的データ
+    const TOPICS_DATA = [
+      // 1. スーパー・コンビニ
+      {
+        id: 1,
+        title: 'スーパー・コンビニでの買い物',
+        zh: '超市・超商購物',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['れじぶくろ', 'rejibukuro']], mean: 'レジ袋', zh: '塑膠袋／購物袋' },
+              { jp: [['あたため', 'atatame']], mean: '温める', zh: '加熱（微波）' },
+              { jp: [['おはし', 'ohashi']], mean: 'お箸', zh: '筷子' },
+              { jp: [['すぷーん', 'spoon']], mean: 'スプーン', zh: '湯匙' },
+              { jp: [['ぽいんと', 'point']], mean: 'ポイント', zh: '集點／點數' },
+              { jp: [['たっち', 'touch']], mean: 'タッチ決済', zh: '感應付款' },
+              { jp: [['れしーと', 'receipt']], mean: 'レシート', zh: '收據／明細' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：弁当・ホットスナック・袋（コンビニ）',
+                tag: '超リアル',
+                turns: [
+                  { role: 'staff', label: '店員', jp: [['おべんとう', 'obentou'], ['は', 'wa'], ['あたためますか', 'atatamemasu ka'], '？'], zh: '便當需要幫您加熱嗎？' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['おねがいします', 'onegaishimasu'], '。', ['あと', 'ato'], '、', ['からあげくん', 'Karaage-kun'], ['ひとつ', 'hitotsu'], '。'], zh: '好的，麻煩了。還有，我要一份炸雞塊。' },
+                  { role: 'staff', label: '店員', jp: [['れじぶくろ', 'rejibukuro'], ['は', 'wa'], ['ごりよう', 'goriyou'], ['ですか', 'desu ka'], '？'], zh: '請問需要購買購物袋嗎？' },
+                  { role: 'learner', label: '自分', jp: [['いいえ', 'iie'], '、', ['だいじょうぶです', 'daijoubu desu'], '。', ['おはし', 'ohashi'], ['を', 'o'], ['ひとつ', 'hitotsu'], ['ください', 'kudasai'], '。'], zh: '不用了，我有帶。請給我一雙筷子。' },
+                  { role: 'staff', label: '店員', jp: [['おしはらい', 'oshiharai'], ['は', 'wa'], ['いかが', 'ikaga'], ['なさいますか', 'nasaimasu ka'], '？'], zh: '請問要怎麼付款呢？' },
+                  { role: 'learner', label: '自分', jp: [['ぺいぺい', 'PayPay'], ['で', 'de'], ['おねがいします', 'onegaishimasu'], '。'], zh: '我用 PayPay 付款，謝謝。' }
+                ]
+              },
+              {
+                title: '会話②：ポイントアプリ・レシート（スーパー）',
+                tag: '毎日使う',
+                turns: [
+                  { role: 'staff', label: '店員', jp: [['ぽいんとかーど', 'point card'], ['は', 'wa'], ['おもち', 'omochi'], ['ですか', 'desu ka'], '？'], zh: '請問有會員卡或集點卡嗎？' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['あぷり', 'app'], ['で', 'de'], ['おねがいします', 'onegaishimasu'], '。'], zh: '有的，請掃我的 APP。' },
+                  { role: 'staff', label: '店員', jp: [['はい', 'hai'], '、', ['がめん', 'gamen'], ['を', 'o'], ['ぴっ', 'pi'], ['と', 'to'], ['おねがいします', 'onegaishimasu'], '。'], zh: '好的，請把畫面對準掃描一下。' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '。', ['かーど', 'card'], ['で', 'de'], ['たっち', 'touch'], ['します', 'shimasu'], '。'], zh: '好了。我要用信用卡感應付款。' },
+                  { role: 'staff', label: '店員', jp: [['れしーと', 'receipt'], ['は', 'wa'], ['いりますか', 'irimasu ka'], '？'], zh: '請問需要收據嗎？' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['おねがいします', 'onegaishimasu'], '。'], zh: '要，請給我。' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['温め', 'atatame']], mean: 'レンジ加熱', zh: '加熱' },
+              { jp: [['マイバッグ', 'my bag']], mean: 'エコバッグ', zh: '環保袋／購物袋' },
+              { jp: [['別々', 'betsubetsu']], mean: '袋を分ける', zh: '分開裝' },
+              { jp: [['一括', 'ikkatsu']], mean: '1回払い', zh: '一次付清' },
+              { jp: [['領収書', 'ryoushuusho']], mean: '会社用のレシート', zh: '公司報帳用收據' },
+              { jp: [['賞味期限', 'shoumi kigen']], mean: 'おいしく食べられる期限', zh: '賞味期限' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：セルフレジがエラー・袋分け（コンビニ）',
+                tag: 'リアル現場',
+                turns: [
+                  { role: 'staff', label: '店員', jp: [['いらっしゃいませ', 'irasshaimase'], '。', ['温め', 'atatame'], ['と', 'to'], ['お袋', 'ofukuro'], ['は', 'wa'], ['いかが', 'ikaga'], ['なさいますか', 'nasaimasu ka'], '？'], zh: '歡迎光臨，請問需要加熱和購物袋嗎？' },
+                  { role: 'learner', label: '自分', jp: [['お弁当', 'obentou'], ['だけ', 'dake'], ['温め', 'atatame'], ['を', 'o'], ['お願い', 'onegai'], ['します', 'shimasu'], '。', ['袋', 'fukuro'], ['は', 'wa'], ['大丈夫', 'daijoubu'], ['です', 'desu'], '。'], zh: '只要加熱便當就好，袋子不用了謝謝。' },
+                  { role: 'staff', label: '店員', jp: [['かしこまりました', 'kashikomarimashita'], '。', ['温かい', 'atatakai'], ['ものと', 'mono to'], ['冷たい', 'tsumetai'], ['もの', 'mono'], '、', ['分けますか', 'wakemasu ka'], '？'], zh: '好的，熱的和冷的需要幫您分開嗎？' },
+                  { role: 'learner', label: '自分', jp: [['あ', 'a'], '、', ['自分', 'jibun'], ['の', 'no'], ['エコバッグ', 'eco bag'], ['に', 'ni'], ['入れる', 'ireru'], ['ので', 'node'], ['そのままで', 'sono mama de'], ['大丈夫', 'daijoubu'], ['です', 'desu'], '。'], zh: '啊，我自己會放進環保袋，不用特別分沒關係。' },
+                  { role: 'staff', label: '店員', jp: [['では', 'dewa'], ['お会計', 'okaikei'], '、', ['ご都合', 'gotsugou'], ['の', 'no'], ['よい', 'yoi'], ['方法', 'houhou'], ['で', 'de'], ['どうぞ', 'douzo'], '。'], zh: '那請選擇您方便的付款方式結帳。' },
+                  { role: 'learner', label: '自分', jp: [['交通系', 'koutsuukei'], ['で', 'de'], ['お願い', 'onegai'], ['します', 'shimasu'], '。', ['レシート', 'receipt'], ['も', 'mo'], ['ください', 'kudasai'], '。'], zh: '我用交通卡（西瓜卡等）付款，也請給我收據。' }
+                ]
+              },
+              {
+                title: '会話②：会社用の領収書をもらう',
+                tag: '職場必須',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['レシート', 'receipt'], ['じゃなく', 'janaku'], ['て', 'te'], ['領収書', 'ryoushuusho'], ['を', 'o'], ['いただけますか', 'itadakemasu ka'], '？'], zh: '不好意思，可以不要一般收據，改開統編報帳收據嗎？' },
+                  { role: 'staff', label: '店員', jp: [['かしこまりました', 'kashikomarimashita'], '。', ['宛名', 'atena'], ['は', 'wa'], ['いかが', 'ikaga'], ['いたしますか', 'itashimasu ka'], '？'], zh: '好的，請問抬頭要開什麼呢？' },
+                  { role: 'learner', label: '自分', jp: [['上様', 'uesama'], ['で', 'de'], ['大丈夫', 'daijoubu'], ['です', 'desu'], '。', ['但し書き', 'tadashigaki'], ['は', 'wa'], ['「お品代」', 'oshinadai'], ['で', 'de'], ['お願い', 'onegai'], ['します', 'shimasu'], '。'], zh: '寫「上様」就可以了，品項麻煩寫「お品代」。' },
+                  { role: 'staff', label: '店員', jp: [['はい', 'hai'], '、', ['こちら', 'kochira'], ['に', 'ni'], ['なり', 'nari'], ['ます', 'masu'], '。', ['内容', 'naiyou'], ['を', 'o'], ['ご確認', 'gokakunin'], ['ください', 'kudasai'], '。'], zh: '好的，給您。請確認一下內容。' },
+                  { role: 'learner', label: '自分', jp: [['ありがとうございます', 'arigatou gozaimasu'], '。', ['助かりました', 'tasukarimashita'], '。'], zh: '謝謝您，幫了大忙。' }
+                ]
+              }
+            ]
+          }
+        }
+      },
 
-    scrollToTopImmediate();
-    window.addEventListener('DOMContentLoaded', scrollToTopImmediate);
-    window.addEventListener('pageshow', (event) => {
-      if (event.persisted) {
-        scrollToTopImmediate();
+      // 2. レストラン・飲食店
+      {
+        id: 2,
+        title: 'レストラン・飲食店',
+        zh: '餐廳・餐飲店',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['なんめい', 'nan-mei']], mean: '何名様', zh: '幾位' },
+              { jp: [['よやく', 'yoyaku']], mean: '予約', zh: '預約／訂位' },
+              { jp: [['ちゅうもん', 'chuumon']], mean: '注文', zh: '點餐' },
+              { jp: [['おみず', 'omizu']], mean: 'お水', zh: '水' },
+              { jp: [['おかいけい', 'okaikei']], mean: 'お会計', zh: '結帳' },
+              { jp: [['べつべつ', 'betsubetsu']], mean: '別々で', zh: '分開付／各付各的' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：入店から席の案内まで',
+                tag: '超リアル',
+                turns: [
+                  { role: 'staff', label: '店員', jp: [['いらっしゃいませ', 'irasshaimase'], '！', ['なんめいさま', 'nan-meisama'], ['ですか', 'desu ka'], '？'], zh: '歡迎光臨！請問幾位？' },
+                  { role: 'learner', label: '自分', jp: [['ふたり', 'futari'], ['です', 'desu'], '。', ['よやく', 'yoyaku'], ['は', 'wa'], ['していません', 'shite imasen'], '。'], zh: '兩位，沒有預約。' },
+                  { role: 'staff', label: '店員', jp: [['ただいま', 'tadaima'], ['すこし', 'sukoshi'], ['こんでおります', 'konde orimasu'], '。', ['かうんたー', 'counter'], ['でも', 'demo'], ['よろしいですか', 'yoroshii desu ka'], '？'], zh: '現在有點客滿，坐吧台位子可以嗎？' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['だいじょうぶです', 'daijoubu desu'], '。'], zh: '可以，沒問題。' },
+                  { role: 'staff', label: '店員', jp: [['では', 'dewa'], ['こちらへ', 'kochira e'], ['どうぞ', 'douzo'], '。', ['おみず', 'omizu'], ['は', 'wa'], ['せるふ', 'self'], ['です', 'desu'], '。'], zh: '那麼請往這邊坐。水是自取的。' }
+                ]
+              },
+              {
+                title: '会話②：別々にお会計する',
+                tag: '毎日使う',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['おかいけい', 'okaikei'], ['おねがいします', 'onegaishimasu'], '。'], zh: '不好意思，麻煩結帳。' },
+                  { role: 'staff', label: '店員', jp: [['ごいっしょ', 'goissho'], ['で', 'de'], ['よろしいですか', 'yoroshii desu ka'], '？'], zh: '請問一起結帳可以嗎？' },
+                  { role: 'learner', label: '自分', jp: [['いいえ', 'iie'], '、', ['べつべつ', 'betsubetsu'], ['で', 'de'], ['おねがいします', 'onegaishimasu'], '。'], zh: '不用，請分開結帳。' },
+                  { role: 'staff', label: '店員', jp: [['かしこまりました', 'kashikomarimashita'], '。', ['おひとり', 'ohitori'], ['1200えん', 'sen-nihyaku en'], ['です', 'desu'], '。'], zh: '好的，每人 1200 日圓。' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['かーど', 'card'], ['で', 'de'], ['はらいます', 'haraimasu'], '。'], zh: '好，我用刷卡的。' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['苦手', 'nigate']], mean: '食べられないもの', zh: '不敢吃／不喜歡吃' },
+              { jp: [['アレルギー', 'allergy']], mean: '食物アレルギー', zh: '食物過敏' },
+              { jp: [['大盛り', 'oomori']], mean: '量を多くする', zh: '大碗／加量' },
+              { jp: [['取り皿', 'torizara']], mean: 'シェアするお皿', zh: '分食小盤' },
+              { jp: [['お冷', 'ohiya']], mean: '冷たい水', zh: '冰水' },
+              { jp: [['割り勘', 'warikan']], mean: '均等に払う', zh: 'AA制／平分帳單' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：アレルギー・抜きをお願いする',
+                tag: 'リアル現場',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['注文', 'chuumon'], ['お願い', 'onegai'], ['します', 'shimasu'], '。', ['この', 'kono'], ['ラーメン', 'ramen'], '、', ['ネギ抜き', 'negi nuki'], ['って', 'tte'], ['できますか', 'dekimasu ka'], '？'], zh: '不好意思我要點餐，請問這碗拉麵可以不加蔥嗎？' },
+                  { role: 'staff', label: '店員', jp: [['はい', 'hai'], '、', ['ネギ抜き', 'negi nuki'], ['大丈夫', 'daijoubu'], ['ですよ', 'desu yo'], '。', ['ほかに', 'hoka ni'], ['アレルギー', 'allergy'], ['などは', 'nado wa'], ['ございますか', 'gozaimasu ka'], '？'], zh: '可以喔，沒問題。請問還有其他過敏食材嗎？' },
+                  { role: 'learner', label: '自分', jp: [['えび', 'ebi'], ['が', 'ga'], ['ちょっと', 'chotto'], ['苦手', 'nigate'], ['で', 'de'], '…', ['入っていませんか', 'haitte imasen ka'], '？'], zh: '我有點不敢吃蝦子……這道菜裡面有加嗎？' },
+                  { role: 'staff', label: '店員', jp: [['スープ', 'soup'], ['には', 'niwa'], ['入って', 'haitte'], ['おりません', 'orimasen'], 'が、', ['念のため', 'nen no tame'], ['キッチン', 'kitchen'], ['に', 'ni'], ['確認', 'kakunin'], ['してきます', 'shite kimasu'], 'ね。'], zh: '湯頭裡面沒有加，但保險起見我再去跟廚房確認一下。' },
+                  { role: 'learner', label: '自分', jp: [['ありがとうございます', 'arigatou gozaimasu'], '。', ['あと', 'ato'], ['取り皿', 'torizara'], ['を', 'o'], ['2枚', 'ni-mai'], ['いただけますか', 'itadakemasu ka'], '？'], zh: '謝謝您。另外可以再給我兩個分食小盤嗎？' }
+                ]
+              }
+            ]
+          }
+        }
+      },
+
+      // 3. 道を尋ねる・場所を探す
+      {
+        id: 3,
+        title: '道を尋ねる・場所を探す',
+        zh: '問路・找地方',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['まっすぐ', 'massugu']], mean: '直進', zh: '直走' },
+              { jp: [['しんごう', 'shingou']], mean: '信号機', zh: '紅綠燈' },
+              { jp: [['かど', 'kado']], mean: '交差点の角', zh: '轉角' },
+              { jp: [['とおい', 'tooi']], mean: '遠い', zh: '遠' },
+              { jp: [['ちかい', 'chikai']], mean: '近い', zh: '近' },
+              { jp: [['でんわばんごう', 'denwa bangou']], mean: '電話番号', zh: '電話號碼' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：出口がわからない（大きな駅）',
+                tag: '超リアル',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['ひがしぐち', 'higashiguchi'], ['は', 'wa'], ['どこですか', 'doko desu ka'], '？'], zh: '不好意思，請問東口在哪裡？' },
+                  { role: 'staff', label: '駅員', jp: [['この', 'kono'], ['かいだん', 'kaidan'], ['を', 'o'], ['おりて', 'orite'], '、', ['まっすぐ', 'massugu'], ['です', 'desu'], '。'], zh: '走下這個樓梯後直走就到了。' },
+                  { role: 'learner', label: '自分', jp: [['あるいて', 'aruite'], ['なんぷん', 'nan-pun'], ['くらい', 'kurai'], ['ですか', 'desu ka'], '？'], zh: '走路大約要幾分鐘呢？' },
+                  { role: 'staff', label: '駅員', jp: [['3ぷん', 'san-pun'], ['くらい', 'kurai'], ['ですよ', 'desu yo'], '。', ['きいろい', 'kiiroi'], ['かんばん', 'kanban'], ['が', 'ga'], ['あります', 'arimasu'], '。'], zh: '大概三分鐘喔，會有黃色的指示牌。' },
+                  { role: 'learner', label: '自分', jp: [['わかりました', 'wakarimashita'], '。', ['ありがとうございます', 'arigatou gozaimasu'], '！'], zh: '我明白了，謝謝您！' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['目印', 'mejirushi']], mean: 'ランドマーク', zh: '地標' },
+              { jp: [['突き当たり', 'tsukiatari']], mean: '道の終わり', zh: '路底／盡頭' },
+              { jp: [['斜め向かい', 'naname mukai']], mean: '対角線の反対側', zh: '斜對面' },
+              { jp: [['渡る', 'wataru']], mean: '横断歩道を渡る', zh: '過馬路' },
+              { jp: [['迷う', 'mayou']], mean: '道に迷う', zh: '迷路' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：Googleマップがずれて迷った時',
+                tag: 'リアル現場',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['道に迷って', 'michi ni mayotte'], ['しまって', 'shimatte'], '…', ['この', 'kono'], ['住所', 'juusho'], ['って', 'tte'], ['ご存じですか', 'gozonji desu ka'], '？'], zh: '不好意思，我迷路了……請問您知道這個地址在哪嗎？' },
+                  { role: 'staff', label: '通行人', jp: [['ああ', 'aa'], '、', ['この', 'kono'], ['ビル', 'biru'], ['ですね', 'desu ne'], '。', ['さっきの', 'sakki no'], ['交差点', 'kousaten'], ['の', 'no'], ['斜め向かい', 'naname mukai'], ['ですよ', 'desu yo'], '。'], zh: '啊，是這棟大樓呢，就在剛剛那個十字路口的斜對面喔。' },
+                  { role: 'learner', label: '自分', jp: [['目印', 'mejirushi'], ['になる', 'ni naru'], ['お店', 'omise'], ['は', 'wa'], ['ありますか', 'arimasu ka'], '？'], zh: '有什麼可以當作地標的店家嗎？' },
+                  { role: 'staff', label: '通行人', jp: [['1階', 'ikkai'], ['に', 'ni'], ['セブンイレブン', 'Seven-Eleven'], ['が', 'ga'], ['入ってます', 'haitte masu'], '。', ['そこ', 'soko'], ['の', 'no'], ['横', 'yoko'], ['が', 'ga'], ['入り口', 'iriguchi'], ['です', 'desu'], '。'], zh: '一樓有一間 7-11，旁邊就是大樓入口了。' },
+                  { role: 'learner', label: '自分', jp: [['わかりやすい', 'wakariyasui'], ['です', 'desu'], '！', ['ご親切に', 'goshinsetsu ni'], ['ありがとう', 'arigatou'], ['ございます', 'gozaimasu'], '。'], zh: '非常清楚！謝謝您這麼親切。' }
+                ]
+              }
+            ]
+          }
+        }
+      },
+
+      // 4. 交通（電車・バス）
+      {
+        id: 4,
+        title: '交通（電車・バス）',
+        zh: '交通（電車・公車）',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['かいさつ', 'kaisatsu']], mean: '改札口', zh: '閘門／剪票口' },
+              { jp: [['のりかえ', 'norikae']], mean: '乗り換え', zh: '轉車' },
+              { jp: [['ちゃーじ', 'charge']], mean: 'ICカードに入金', zh: '加值／儲值' },
+              { jp: [['おくれ', 'okure']], mean: '遅延', zh: '誤點／延誤' },
+              { jp: [['ほーむ', 'platform']], mean: '電車の乗り場', zh: '月台' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：ICカードの残高不足で改札が閉まった',
+                tag: '超リアル',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['かーど', 'card'], ['が', 'ga'], ['ぴんぽーん', 'pin-pon'], ['って', 'tte'], ['なりました', 'narimashita'], '。'], zh: '不好意思，我的卡逼逼叫過不去。' },
+                  { role: 'staff', label: '駅員', jp: [['あ', 'a'], '、', ['ざんだか', 'zandaka'], ['が', 'ga'], ['たりませんね', 'tarimasen ne'], '。', ['ここで', 'koko de'], ['せいさん', 'seisan'], ['できますよ', 'dekimasu yo'], '。'], zh: '啊，餘額不夠了呢。可以在這裡補票加值喔。' },
+                  { role: 'learner', label: '自分', jp: [['いくら', 'ikura'], ['ですか', 'desu ka'], '？'], zh: '請問要補多少錢？' },
+                  { role: 'staff', label: '駅員', jp: [['180えん', 'hyaku-hachijuu en'], ['です', 'desu'], '。', ['1000えん', 'sen en'], ['ちゃーじ', 'charge'], ['しますか', 'shimasu ka'], '？'], zh: '180 日圓。要順便加值 1000 日圓嗎？' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['1000えん', 'sen en'], ['おねがいします', 'onegaishimasu'], '。'], zh: '好，麻煩加值 1000 日圓。' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['遅延証明書', 'chien shoumeisho']], mean: '遅れを証明する紙', zh: '誤點證明書' },
+              { jp: [['振替輸送', 'furikae yusou']], mean: '別路線を使うこと', zh: '替代路線轉乘' },
+              { jp: [['終電', 'shuuden']], mean: '最後の電車', zh: '末班車' },
+              { jp: [['各駅停車', 'kakueki teisha']], mean: '全部の駅に止まる', zh: '站站停／區間車' },
+              { jp: [['快速', 'kaisoku']], mean: '速い電車', zh: '快速電車' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：遅延証明書をもらう（会社提出用）',
+                tag: '職場必須',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['電車', 'densha'], ['が', 'ga'], ['遅れて', 'okurete'], ['会社', 'kaisha'], ['に', 'ni'], ['間に合わない', 'maniawanai'], ['んです', 'n desu'], '…'], zh: '不好意思，因為電車誤點我上班要來不及了……' },
+                  { role: 'staff', label: '駅員', jp: [['ご迷惑', 'gomeiwaku'], ['おかけしております', 'okake shite orimasu'], '。', ['遅延証明書', 'chien shoumeisho'], ['は', 'wa'], ['あちら', 'achira'], ['で', 'de'], ['配って', 'kubatte'], ['おります', 'orimasu'], '。'], zh: '非常抱歉造成困擾，那邊正在發放誤點證明書。' },
+                  { role: 'learner', label: '自分', jp: [['ありがとう', 'arigatou'], ['ございます', 'gozaimasu'], '。', ['ちなみに', 'chinami ni'], ['再開', 'saikai'], ['の', 'no'], ['めど', 'medo'], ['は', 'wa'], ['立ってますか', 'tattemasu ka'], '？'], zh: '謝謝您。順帶一問，請問大概什麼時候會恢復行駛？' },
+                  { role: 'staff', label: '駅員', jp: [['安全確認', 'anzen kakunin'], ['中', 'chuu'], ['で、', ['あと15分ほど', 'ato 15-fun hodo']], ['かかる', 'kakaru'], ['見込み', 'mikomi'], ['です', 'desu'], '。'], zh: '目前正在進行安全確認，預計還需要大約 15 分鐘。' },
+                  { role: 'learner', label: '自分', jp: [['わかりました', 'wakarimashita'], '。', ['会社', 'kaisha'], ['に', 'ni'], ['連絡', 'renraku'], ['して', 'shite'], ['おきます', 'okimasu'], '。'], zh: '我知道了，我先跟公司聯絡一下。' }
+                ]
+              }
+            ]
+          }
+        }
+      },
+
+      // 5. ゴミの分別
+      {
+        id: 5,
+        title: 'ゴミの分別',
+        zh: '垃圾分類',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['もやせる', 'moyaseru']], mean: '燃やせるゴミ', zh: '可燃垃圾' },
+              { jp: [['ぷらすちっく', 'plastic']], mean: 'プラゴミ', zh: '塑膠垃圾' },
+              { jp: [['びん', 'bin']], mean: '瓶', zh: '玻璃瓶' },
+              { jp: [['かん', 'kan']], mean: '缶', zh: '鐵鋁罐' },
+              { jp: [['そだいごみ', 'sodaigomi']], mean: '大きいゴミ', zh: '大型垃圾' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：ゴミ出しのルールを先輩に聞く',
+                tag: '超リアル',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['この', 'kono'], ['おべんとう', 'obentou'], ['の', 'no'], ['はこ', 'hako'], '、', ['どこ', 'doko'], ['に', 'ni'], ['すてますか', 'sutemasu ka'], '？'], zh: '不好意思，這個便當盒要丟在哪裡？' },
+                  { role: 'staff', label: '先輩', jp: [['かるく', 'karuku'], ['あらって', 'aratte'], '、', ['ぷらすちっく', 'plastic'], ['の', 'no'], ['ふくろ', 'fukuro'], ['に', 'ni'], ['いれてください', 'irete kudasai'], '。'], zh: '稍微沖洗一下，丟進塑膠垃圾的袋子裡。' },
+                  { role: 'learner', label: '自分', jp: [['よごれ', 'yogore'], ['が', 'ga'], ['おちない', 'ochinai'], ['とき', 'toki'], ['は', 'wa'], '？'], zh: '如果油污洗不掉的話呢？' },
+                  { role: 'staff', label: '先輩', jp: [['その', 'sono'], ['とき', 'toki'], ['は', 'wa'], ['もやせるごみ', 'moyaseru gomi'], ['で', 'de'], ['だいじょうぶ', 'daijoubu'], ['ですよ', 'desu yo'], '。'], zh: '那種情況丟可燃垃圾就可以了。' },
+                  { role: 'learner', label: '自分', jp: [['わかりました', 'wakarimashita'], '。', ['ありがとうございます', 'arigatou gozaimasu'], '！'], zh: '我明白了，謝謝您！' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['指定袋', 'shitei bukuro']], mean: '市が決めたゴミ袋', zh: '政府指定垃圾袋' },
+              { jp: [['粗大ゴミ', 'sodai gomi']], mean: '予約が必要なゴミ', zh: '大型垃圾' },
+              { jp: [['シール', 'sticker']], mean: 'ゴミ処理券', zh: '垃圾處理貼紙' },
+              { jp: [['収集日', 'shuushuubi']], mean: '回収される日', zh: '收運日' },
+              { jp: [['カラスネット', 'karasu net']], mean: '鳥よけの網', zh: '防烏鴉網' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：引っ越しで出た粗大ゴミの捨て方',
+                tag: 'リアル生活',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['電子レンジ', 'denshi renji'], ['を', 'o'], ['捨てたい', 'sutetai'], ['んですが', 'n desu ga'], '、', ['普通', 'futsuu'], ['の', 'no'], ['ゴミ', 'gomi'], ['に', 'ni'], ['出せますか', 'dasemasu ka'], '？'], zh: '我想丟掉微波爐，請問可以當一般垃圾丟嗎？' },
+                  { role: 'staff', label: '管理人', jp: [['いいえ', 'iie'], '、', ['それは', 'sore wa'], ['粗大ゴミ', 'sodai gomi'], ['です', 'desu'], '。', ['市', 'shi'], ['の', 'no'], ['サイト', 'site'], ['で', 'de'], ['予約', 'yoyaku'], ['が', 'ga'], ['必要', 'hitsuyou'], ['です', 'desu'], '。'], zh: '不行，那是大型垃圾，必須先上市政府網站預約。' },
+                  { role: 'learner', label: '自分', jp: [['コンビニ', 'konbini'], ['で', 'de'], ['シール', 'sticker'], ['を', 'o'], ['買う', 'kau'], ['んでしたっけ', 'n deshita kke'], '？'], zh: '好像還要去超商買處理券貼紙對吧？' },
+                  { role: 'staff', label: '管理人', jp: [['はい', 'hai'], '、', ['貼って', 'hatte'], ['から', 'kara'], ['収集日', 'shuushuubi'], ['の', 'no'], ['朝8時', 'asa hachiji'], ['まで', 'made'], ['に', 'ni'], ['出して', 'dashite'], ['ください', 'kudasai'], '。'], zh: '沒錯，貼好後在收運日早上 8 點前拿出來放就可以了。' },
+                  { role: 'learner', label: '自分', jp: [['よく', 'yoku'], ['わかりました', 'wakarimashita'], '。', ['ありがとう', 'arigatou'], ['ございます', 'gozaimasu'], '。'], zh: '我非常清楚了，謝謝您。' }
+                ]
+              }
+            ]
+          }
+        }
+      },
+
+      // 6. 病院・薬局
+      {
+        id: 6,
+        title: '病院・薬局',
+        zh: '醫院・藥局',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['まいなほけんしょう', 'Myna hokenshou']], mean: 'マイナ保険証', zh: 'Myna健保卡' },
+              { jp: [['もんしんひょう', 'monshinhyou']], mean: '症状を書く紙', zh: '初診問診單' },
+              { jp: [['おくすりてちょう', 'okusuri techou']], mean: 'お薬手帳', zh: '用藥手冊' },
+              { jp: [['のど', 'nodo']], mean: '喉', zh: '喉嚨' },
+              { jp: [['せき', 'seki']], mean: '咳', zh: '咳嗽' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：初診の受付（マイナ保険証・問診票）',
+                tag: '超リアル',
+                turns: [
+                  { role: 'staff', label: '受付', jp: [['はじめて', 'hajimete'], ['ですか', 'desu ka'], '？', ['ほけんしょう', 'hokenshou'], ['を', 'o'], ['おねがいします', 'onegaishimasu'], '。'], zh: '請問是第一次來看診嗎？請出示健保卡。' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['はじめて', 'hajimete'], ['です', 'desu'], '。', ['まいなほけんしょう', 'Myna hokenshou'], ['で', 'de'], ['いいですか', 'ii desu ka'], '？'], zh: '是的，第一次。請問用 Myna 健保卡可以嗎？' },
+                  { role: 'staff', label: '受付', jp: [['はい', 'hai'], '、', ['こちらの', 'kochira no'], ['きかい', 'kikai'], ['に', 'ni'], ['いれて', 'irete'], ['もんしんひょう', 'monshinhyou'], ['を', 'o'], ['かいて', 'kaite'], ['ください', 'kudasai'], '。'], zh: '可以，請放進這台機器，然後填寫問診單。' },
+                  { role: 'learner', label: '自分', jp: [['わかりました', 'wakarimashita'], '。', ['ねつ', 'netsu'], ['と', 'to'], ['せき', 'seki'], ['が', 'ga'], ['あります', 'arimasu'], '。'], zh: '好的。我有發燒跟咳嗽。' },
+                  { role: 'staff', label: '受付', jp: [['では', 'dewa'], ['おねつ', 'onetsu'], ['を', 'o'], ['はかりますね', 'hakarimasu ne'], '。'], zh: '那我們先幫您量一下體溫喔。' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['症状', 'shoujou']], mean: '体の具合', zh: '症狀' },
+              { jp: [['処方箋', 'shohousen']], mean: '薬をもらう紙', zh: '處方籤' },
+              { jp: [['診断書', 'shindansho']], mean: '会社に出す書類', zh: '診斷證明書' },
+              { jp: [['発熱外来', 'hatsunetsu gairai']], mean: '熱がある人用', zh: '發燒門診' },
+              { jp: [['検査', 'kensa']], mean: 'インフル・コロナ等', zh: '檢查／快篩' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：診察と会社提出用の診断書を頼む',
+                tag: '職場必須',
+                turns: [
+                  { role: 'staff', label: '医師', jp: [['いつごろ', 'itsu goro'], ['から', 'kara'], ['症状', 'shoujou'], ['が', 'ga'], ['出てますか', 'detemasu ka'], '？'], zh: '症狀大概是從什麼時候開始的呢？' },
+                  { role: 'learner', label: '自分', jp: [['おととい', 'ototoi'], ['の', 'no'], ['夜', 'yoru'], ['から', 'kara'], ['で、', ''], ['38度', '38-do'], ['くらい', 'kurai'], ['ありました', 'arimashita'], '。'], zh: '從前天晚上開始的，那時候燒到 38 度左右。' },
+                  { role: 'staff', label: '医師', jp: [['一応', 'ichiou'], '、', ['インフル', 'infuru'], ['と', 'to'], ['コロナ', 'corona'], ['の', 'no'], ['検査', 'kensa'], ['を', 'o'], ['して', 'shite'], ['おきましょうか', 'okimashou ka'], '。'], zh: '保險起見，我們先做一下流感跟新冠的快篩吧。' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['お願い', 'onegai'], ['します', 'shimasu'], '。', ['あと', 'ato'], '、', ['会社', 'kaisha'], ['に', 'ni'], ['出す', 'dasu'], ['診断書', 'shindansho'], ['って', 'tte'], ['いただけますか', 'itadakemasu ka'], '？'], zh: '好的麻煩您。另外可以開立要交給公司的診斷證明書嗎？' },
+                  { role: 'staff', label: '医師', jp: [['はい', 'hai'], '、', ['発行', 'hakkou'], ['できます', 'dekimasu'], 'が', ['別途', 'betto'], ['料金', 'ryoukin'], ['が', 'ga'], ['かかります', 'kakarimasu'], '。'], zh: '可以開立，但需要另外支付證明書費用。' }
+                ]
+              }
+            ]
+          }
+        }
+      },
+
+      // 7. 郵便局・宅配便
+      {
+        id: 7,
+        title: '郵便局・宅配便',
+        zh: '郵局・宅配',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['ふざいひょう', 'fuzaihyou']], mean: '不在連絡票', zh: '不在府通知單' },
+              { jp: [['さいはいたつ', 'saihaisou']], mean: 'もう一度届ける', zh: '重新配送' },
+              { jp: [['おきはい', 'okihai']], mean: '玄関に置く', zh: '放門口（免簽收）' },
+              { jp: [['われもの', 'waremono']], mean: '割れやすい物', zh: '易碎品' },
+              { jp: [['ちく', 'chiku']], mean: '時間指定', zh: '指定時段' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：不在票を見て電話・ネットで再配達',
+                tag: '超リアル',
+                turns: [
+                  { role: 'staff', label: '受付', jp: [['はい', 'hai'], '、', ['やまと', 'Yamato'], ['うんゆ', 'Unyu'], ['です', 'desu'], '。'], zh: '您好，這裡是黑貓宅急便。' },
+                  { role: 'learner', label: '自分', jp: [['ふざいひょう', 'fuzaihyou'], ['が', 'ga'], ['はいって', 'haitte'], ['いました', 'imashita'], '。', ['さいはいたつ', 'saihaisou'], ['おねがいします', 'onegaishimasu'], '。'], zh: '信箱有不在府通知單，我想預約重新配送。' },
+                  { role: 'staff', label: '受付', jp: [['おといあわせばんごう', 'otoiawase bangou'], ['を', 'o'], ['おねがいします', 'onegaishimasu'], '。'], zh: '請告訴我您的追蹤號碼。' },
+                  { role: 'learner', label: '自分', jp: [['1234', '1234'], ['の', 'no'], ['5678', '5678'], ['です', 'desu'], '。', ['きょう', 'kyou'], ['の', 'no'], ['よる7じ', 'yoru shichiji'], ['いいですか', 'ii desu ka'], '？'], zh: '1234-5678。請問今天晚上七點方便嗎？' },
+                  { role: 'staff', label: '受付', jp: [['はい', 'hai'], '、', ['19じ〜21じ', '19-ji kara 21-ji'], ['で', 'de'], ['おとどけ', 'otodoke'], ['します', 'shimasu'], '。'], zh: '好的，將於 19 點到 21 點為您送達。' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['置き配', 'okihai']], mean: '非対面で置く', zh: '放門口' },
+              { jp: [['宅配ボックス', 'takuhai box']], mean: '自動ロッカー', zh: '大樓包裹櫃' },
+              { jp: [['元払い', 'motobarai']], mean: '送る人が払う', zh: '寄件人付費' },
+              { jp: [['着払い', 'chakubarai']], mean: '受け取る人が払う', zh: '貨到付款' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：配達員に「置き配」をお願いする',
+                tag: 'リアル生活',
+                turns: [
+                  { role: 'staff', label: '配達員', jp: [['お荷物', 'onimotsu'], ['で', 'de'], ['ーす', 'su'], '！', ['〇〇様', '○○-sama'], ['でしょうか', 'deshou ka'], '？'], zh: '送包裹囉！請問是〇〇先生/小姐嗎？' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['今', 'ima'], ['手が離せない', 'te ga hanasenai'], ['ので', 'node'], '、', ['玄関前', 'genkan mae'], ['に', 'ni'], ['置き配', 'okihai'], ['して', 'shite'], ['いただけますか', 'itadakemasu ka'], '？'], zh: '是的，我現在手邊有點忙，可以麻煩放在門口嗎？' },
+                  { role: 'staff', label: '配達員', jp: [['承知いたしました', 'shouchi itashimashita'], '。', ['サイン', 'sign'], ['は', 'wa'], ['結構', 'kekkou'], ['ですので', 'desu node'], '、', ['写真', 'shashin'], ['だけ', 'dake'], ['撮らせて', 'torasete'], ['いただきます', 'itadakimasu'], '。'], zh: '了解，不需要簽名，我拍個照記錄就可以了。' },
+                  { role: 'learner', label: '自分', jp: [['ありがとう', 'arigatou'], ['ございます', 'gozaimasu'], '。', ['助かります', 'tasukarimasu'], '！'], zh: '謝謝您，幫了大忙！' },
+                  { role: 'staff', label: '配達員', jp: [['失礼', 'shitsurei'], ['しまーす', 'shima-su'], '！'], zh: '打擾了！' }
+                ]
+              }
+            ]
+          }
+        }
+      },
+
+      // 8. 市役所（手続き・証明・保険）
+      {
+        id: 8,
+        title: '市役所（手続き・証明・保険）',
+        zh: '市公所（手續・證明・保險）',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['てんにゅうとどけ', 'tennyuu todoke']], mean: '引っ越しの紙', zh: '遷入登記' },
+              { jp: [['じゅうみんひょう', 'juuminhyou']], mean: '住民票', zh: '住民登記證明' },
+              { jp: [['ざいりゅうかーど', 'zairyuu card']], mean: '在留カード', zh: '在留卡' },
+              { jp: [['ばんごうふだ', 'bangoufuda']], mean: '待ち番号', zh: '號碼牌' },
+              { jp: [['まどぐち', 'madoguchi']], mean: 'カウンター', zh: '櫃檯' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：住民票をもらう（マイナンバー記載なし）',
+                tag: '超リアル',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['じゅうみんひょう', 'juuminhyou'], ['を', 'o'], ['1まい', 'ichi-mai'], ['ください', 'kudasai'], '。'], zh: '不好意思，我想申請一份住民票。' },
+                  { role: 'staff', label: '職員', jp: [['ざいりゅうかーど', 'zairyuu card'], ['を', 'o'], ['おみせ', 'omise'], ['ください', 'kudasai'], '。', ['まいなんばー', 'My Number'], ['は', 'wa'], ['いりますか', 'irimasu ka'], '？'], zh: '請出示在留卡。請問需要印出個人編號（My Number）嗎？' },
+                  { role: 'learner', label: '自分', jp: [['いいえ', 'iie'], '、', ['いりません', 'irimasen'], '。', ['かいしゃ', 'kaisha'], ['に', 'ni'], ['だします', 'dashimasu'], '。'], zh: '不用，是要交給公司的。' },
+                  { role: 'staff', label: '職員', jp: [['かしこまりました', 'kashikomarimashita'], '。', ['あちらで', 'achira de'], ['300えん', 'sanbyaku en'], ['おねがいします', 'onegaishimasu'], '。'], zh: '好的，請在那邊繳交 300 日圓手續費。' },
+                  { role: 'learner', label: '自分', jp: [['わかりました', 'wakarimashita'], '。', ['ありがとうございます', 'arigatou gozaimasu'], '。'], zh: '好的，謝謝您。' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['国民健康保険', 'kokumin kenkou hoken']], mean: '市の保険', zh: '國民健康保險' },
+              { jp: [['転出届', 'tenshutsu todoke']], mean: '引っ越し前の届', zh: '遷出登記' },
+              { jp: [['印鑑登録', 'inkan touroku']], mean: 'ハンコの登録', zh: '印鑑登記' },
+              { jp: [['本人確認', 'honnin kakunin']], mean: '身分証明', zh: '身分確認' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：転入届と国民健康保険の切り替え',
+                tag: 'リアル手続',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['昨日', 'kinou'], ['引っ越し', 'hikkoshi'], ['てきた', 'te kita'], ['んですが', 'n desu ga'], '、', ['転入届', 'tennyuu todoke'], ['と', 'to'], ['保険', 'hoken'], ['の', 'no'], ['手続き', 'tetsuzuki'], ['を', 'o'], ['したいです', 'shitai desu'], '。'], zh: '我昨天剛搬過來，想辦理遷入登記跟保險手續。' },
+                  { role: 'staff', label: '職員', jp: [['前の', 'mae no'], ['住所', 'juusho'], ['の', 'no'], ['転出証明書', 'tenshutsu shoumeisho'], ['と', 'to'], ['在留カード', 'zairyuu card'], ['を', 'o'], ['お預かり', 'oazukari'], ['します', 'shimasu'], '。'], zh: '請給我原本住址的遷出證明書跟在留卡。' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['こちら', 'kochira'], ['です', 'desu'], '。', ['保険証', 'hokenshou'], ['は', 'wa'], ['今日', 'kyou'], ['もらえますか', 'moraemasu ka'], '？'], zh: '好的給您。請問健保卡今天拿得到嗎？' },
+                  { role: 'staff', label: '職員', jp: [['手続き', 'tetsuzuki'], ['が終わったら', 'ga owattara'], '、', ['4番窓口', 'yon-ban madoguchi'], ['へ', 'e'], ['どうぞ', 'douzo'], '。', ['後日', 'gojitsu'], ['郵送', 'yuusou'], ['になります', 'ni narimasu'], '。'], zh: '手續辦完後請到 4 號櫃檯，卡片之後會用寄送的方式寄給您。' },
+                  { role: 'learner', label: '自分', jp: [['承知', 'shouchi'], ['しました', 'shimashita'], '。', ['ご丁寧', 'goteinei'], ['に', 'ni'], ['ありがとう', 'arigatou'], ['ございます', 'gozaimasu'], '。'], zh: '了解了，謝謝您這麼詳細的說明。' }
+                ]
+              }
+            ]
+          }
+        }
+      },
+
+      // 9. 銀行・ATM
+      {
+        id: 9,
+        title: '銀行・ATM',
+        zh: '銀行・ATM',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['こうざ', 'kouza']], mean: '銀行アカウント', zh: '帳戶' },
+              { jp: [['おろす', 'orosu']], mean: 'お金を出す', zh: '提款／領錢' },
+              { jp: [['ふりこみ', 'furikomi']], mean: 'お金を送る', zh: '匯款／轉帳' },
+              { jp: [['あんしょうばんごう', 'anshou bangou']], mean: '4桁の番号', zh: '密碼' },
+              { jp: [['てすうりょう', 'tesuuryou']], mean: '手数料', zh: '手續費' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：ATMで引き出せない（限度額エラー）',
+                tag: '超リアル',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['おかね', 'okane'], ['が', 'ga'], ['おろせません', 'orosemasen'], '。'], zh: '不好意思，我領不出錢。' },
+                  { role: 'staff', label: '行員', jp: [['なにか', 'nanika'], ['えらー', 'error'], ['が', 'ga'], ['でて', 'dete'], ['いますか', 'imasu ka'], '？'], zh: '請問有顯示什麼錯誤訊息嗎？' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['「げんどがく」', 'gendogaku'], ['と', 'to'], ['かいて', 'kaite'], ['あります', 'arimasu'], '。'], zh: '有，上面寫著「限度額」。' },
+                  { role: 'staff', label: '行員', jp: [['1にち', 'ichi-nichi'], ['の', 'no'], ['上限', 'jougen'], ['を', 'o'], ['こえて', 'koete'], ['いますね', 'imasu ne'], '。', ['あした', 'ashita'], ['ためして', 'tameshite'], ['ください', 'kudasai'], '。'], zh: '超過單日提款上限了呢，請明天再試試看。' },
+                  { role: 'learner', label: '自分', jp: [['わかりました', 'wakarimashita'], '。', ['ありがとうございます', 'arigatou gozaimasu'], '。'], zh: '好的，我明白了，謝謝。' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['給与振込', 'kyuuyo furikomi']], mean: '給料の受け取り', zh: '薪資轉帳' },
+              { jp: [['本人確認書類', 'honnin kakunin shorui']], mean: '在留カード等', zh: '身分證明文件' },
+              { jp: [['キャッシュカード', 'cash card']], mean: '引き出しカード', zh: '提款卡' },
+              { jp: [['引き落とし', 'hikiotoshi']], mean: '自動決済', zh: '自動扣款' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：給料振込用の口座開設とアプリ連携',
+                tag: '職場必須',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['給与振込', 'kyuuyo furikomi'], ['用', 'you'], ['に', 'ni'], ['口座', 'kouza'], ['を', 'o'], ['開設', 'kaisetsu'], ['したいんですが', 'shitai n desu ga'], '、', ['予約', 'yoyaku'], ['は', 'wa'], ['必要', 'hitsuyou'], ['ですか', 'desu ka'], '？'], zh: '我想開立薪資轉帳用的帳戶，請問需要預約嗎？' },
+                  { role: 'staff', label: '行員', jp: [['はい', 'hai'], '、', ['現在', 'genzai'], ['は', 'wa'], ['完全予約制', 'kanzen yoyakusei'], ['でして', 'deshite'], '、', ['来週', 'raishuu'], ['の', 'no'], ['火曜', 'kayou'], ['なら', 'nara'], ['空いて', 'aite'], ['おります', 'orimasu'], '。'], zh: '是的，目前是完全預約制，下週二有空檔。' },
+                  { role: 'learner', label: '自分', jp: [['では', 'dewa'], ['火曜', 'kayou'], ['の', 'no'], ['10時', 'juuji'], ['で', 'de'], ['お願い', 'onegai'], ['します', 'shimasu'], '。', ['持ち物', 'mochimono'], ['は', 'wa'], ['何', 'nani'], ['が', 'ga'], ['いりますか', 'irimasu ka'], '？'], zh: '那麻煩幫我約週二 10 點。請問要帶什麼東西？' },
+                  { role: 'staff', label: '行員', jp: [['在留カード', 'zairyuu card'], ['、', ['社員証', 'shainshou']], '、', ['あと', 'ato'], ['ご印鑑', 'goinkan'], ['を', 'o'], ['お持ち', 'omochi'], ['ください', 'kudasai'], '。'], zh: '請攜帶在留卡、員工證，以及印章。' },
+                  { role: 'learner', label: '自分', jp: [['承知', 'shouchi'], ['しました', 'shimashita'], '。', ['よろしく', 'yoroshiku'], ['お願い', 'onegai'], ['いたします', 'itashimasu'], '。'], zh: '了解了，屆時再麻煩您。' }
+                ]
+              }
+            ]
+          }
+        }
+      },
+
+      // 10. 美容室・散髪
+      {
+        id: 10,
+        title: '美容室・散髪',
+        zh: '美髮院・理髮',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['かっと', 'cut']], mean: '髪を切る', zh: '剪頭髮' },
+              { jp: [['みじかく', 'mijikaku']], mean: '短く', zh: '剪短' },
+              { jp: [['すく', 'suku']], mean: '軽くする', zh: '打薄' },
+              { jp: [['まえがみ', 'maegami']], mean: '前髪', zh: '瀏海' },
+              { jp: [['かゆい', 'kayui']], mean: 'かゆい', zh: '會癢' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：写真を見せてカットを頼む',
+                tag: '超リアル',
+                turns: [
+                  { role: 'staff', label: '美容師', jp: [['きょう', 'kyou'], ['は', 'wa'], ['どのように', 'dono you ni'], ['しますか', 'shimasu ka'], '？'], zh: '今天想要怎麼剪呢？' },
+                  { role: 'learner', label: '自分', jp: [['この', 'kono'], ['しゃしん', 'shashin'], ['みたいに', 'mitai ni'], ['してください', 'shite kudasai'], '。'], zh: '請幫我剪得像這張照片一樣。' },
+                  { role: 'staff', label: '美容師', jp: [['りょうかい', 'ryoukai'], ['です', 'desu'], '。', ['りょう', 'ryou'], ['は', 'wa'], ['へらしますか', 'herashimasu ka'], '？'], zh: '了解。髮量需要打薄一點嗎？' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['すこし', 'sukoshi'], ['かるく', 'karuku'], ['おねがいします', 'onegaishimasu'], '。'], zh: '好，麻煩幫我稍微打薄一點。' },
+                  { role: 'staff', label: '美容師', jp: [['かしこまりました', 'kashikomarimashita'], '。', ['では', 'dewa'], ['はじめますね', 'hajimemasu ne'], '。'], zh: '好的，那我們開始囉。' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['ツーブロック', 'two block']], mean: 'サイドを刈り上げる', zh: '兩側推高' },
+              { jp: [['刈り上げ', 'kariage']], mean: '短く剃る', zh: '推剪／剪很短' },
+              { jp: [['セット', 'set']], mean: 'ワックス等で整える', zh: '抓頭髮／做造型' },
+              { jp: [['指名', 'shimei']], mean: '同じ美容師を選ぶ', zh: '指定設計師' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：細かい長さ・シャンプー中の確認',
+                tag: 'リアル現場',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['全体', 'zentai'], ['に', 'ni'], ['2センチ', 'ni-senchi'], ['くらい', 'kurai'], ['切って', 'kitte'], '、', ['サイド', 'side'], ['は', 'wa'], ['刈り上げ', 'kariage'], ['ない', 'nai'], ['くらい', 'kurai'], ['で', 'de'], ['お願い', 'onegai'], ['します', 'shimasu'], '。'], zh: '整體幫我剪短兩公分左右，兩側不用推太高。' },
+                  { role: 'staff', label: '美容師', jp: [['かしこまりました', 'kashikomarimashita'], '。', ['前髪', 'maegami'], ['は', 'wa'], ['目', 'me'], ['に', 'ni'], ['かかる', 'kakaru'], ['くらい', 'kurai'], ['で', 'de'], ['よろしい', 'yoroshii'], ['ですか', 'desu ka'], '？'], zh: '好的，瀏海留到差不多碰到眼睛的長度可以嗎？' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['流しやすく', 'nagashiyasu'], ['して', 'shite'], ['もらえると', 'moraeru to'], ['うれしい', 'ureshii'], ['です', 'desu'], '。'], zh: '好，如果能剪得好撥旁分我會很開心。' },
+                  { role: 'staff', label: '美容師', jp: [['お湯', 'oyu'], ['の', 'no'], ['温度', 'ondo'], '、', ['かゆい', 'kayui'], ['ところ', 'tokoro'], ['ございませんか', 'gozaimasen ka'], '？'], zh: '請問水溫可以嗎？有沒有哪裡會癢？' },
+                  { role: 'learner', label: '自分', jp: [['ちょうど', 'choudo'], ['いいです', 'ii desu'], '。', ['ありがとう', 'arigatou'], ['ございます', 'gozaimasu'], '。'], zh: '剛剛好，謝謝您。' }
+                ]
+              }
+            ]
+          }
+        }
+      },
+
+      // 11. 職場・日常の困った時
+      {
+        id: 11,
+        title: '職場・日常の困った時',
+        zh: '職場・日常遇到困難時',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['ゆっくり', 'yukkuri']], mean: 'ゆっくり話す', zh: '慢一點' },
+              { jp: [['もういちど', 'mou ichido']], mean: 'もう1回', zh: '再一次' },
+              { jp: [['わからない', 'wakaranai']], mean: 'わからない', zh: '不懂／不知道' },
+              { jp: [['メモ', 'memo']], mean: '書いて覚える', zh: '筆記' },
+              { jp: [['てつだって', 'tetsudatte']], mean: '手伝う', zh: '幫忙' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：相手の日本語が速くて聞き取れない時',
+                tag: '超リアル',
+                turns: [
+                  { role: 'staff', label: '先輩', jp: [['これ', 'kore'], ['あしたまでに', 'ashita made ni'], ['しりょう', 'shiryou'], ['まとめて', 'matomete'], ['おいてくれる', 'oite kureru'], '？'], zh: '這份資料可以幫我在明天之前整理好嗎？' },
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['すこし', 'sukoshi'], ['ゆっくり', 'yukkuri'], ['おねがいします', 'onegaishimasu'], '。'], zh: '不好意思，可以請您說慢一點嗎？' },
+                  { role: 'staff', label: '先輩', jp: [['ごめんね', 'gomen ne'], '。', ['あしたまでに', 'ashita made ni'], '、', ['これを', 'kore o'], ['なおして', 'naoshite'], ['ください', 'kudasai'], '。'], zh: '抱歉喔。請在明天之前把這個修改好。' },
+                  { role: 'learner', label: '自分', jp: [['わかりました', 'wakarimashita'], '。', ['めも', 'memo'], ['しても', 'shite mo'], ['いいですか', 'ii desu ka'], '？'], zh: '我明白了，可以讓我記一下筆記嗎？' },
+                  { role: 'staff', label: '先輩', jp: [['もちろん', 'mochiron'], '！', ['わからない', 'wakaranai'], ['ところ', 'tokoro'], ['は', 'wa'], ['きいてね', 'kiite ne'], '。'], zh: '當然！不懂的地方再問我喔。' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['聞き返す', 'kikikaesu']], mean: 'もう一度聞く', zh: '反問確認' },
+              { jp: [['認識合わせ', 'ninshiki awase']], mean: '理解が同じか確認', zh: '對齊認知／確認理解' },
+              { jp: [['差し支えなければ', 'sashitsukae nakereba']], mean: 'よかったら', zh: '如果方便的話' },
+              { jp: [['助かります', 'tasukarimasu']], mean: 'とてもありがたい', zh: '幫大忙了' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：指示を自分の言葉で復唱して確認する',
+                tag: '職場必須',
+                turns: [
+                  { role: 'staff', label: '上司', jp: [['A社', 'A-sha'], ['の', 'no'], ['見積もり', 'mitsumori'], '、', ['夕方まで', 'yuugata made'], ['に', 'ni'], ['修正', 'shuusei'], ['して', 'shite'], ['おいて', 'oite'], '。'], zh: 'A 公司的報價單，傍晚前幫我修改好喔。' },
+                  { role: 'learner', label: '自分', jp: [['承知', 'shouchi'], ['しました', 'shimashita'], '。', ['念のため', 'nen no tame'], '、', ['確認', 'kakunin'], ['させて', 'sasete'], ['ください', 'kudasai'], '。'], zh: '了解，保險起見請讓我確認一下。' },
+                  { role: 'learner', label: '自分', jp: [['17時まで', '17-ji made'], ['に', 'ni'], ['金額', 'kingaku'], ['を', 'o'], ['直して', 'naoshite'], '、', ['PDF', 'PDF'], ['で', 'de'], ['共有', 'kyouyuu'], ['すれば', 'sureba'], ['よろしい', 'yoroshii'], ['でしょうか', 'deshou ka'], '？'], zh: '在 17 點前改好金額，然後用 PDF 分享給您對嗎？' },
+                  { role: 'staff', label: '上司', jp: [['そうそう', 'sousou'], '、', ['それ', 'sore'], ['で', 'de'], ['お願い', 'onegai'], ['します', 'shimasu'], '。'], zh: '對對，就這樣麻煩你了。' },
+                  { role: 'learner', label: '自分', jp: [['わかりました', 'wakarimashita'], '。', ['すぐ', 'sugu'], ['に', 'ni'], ['取りかかります', 'torikakarimasu'], '。'], zh: '好的，我馬上開始處理。' }
+                ]
+              }
+            ]
+          }
+        }
+      },
+
+      // 12. 携帯電話・Wi-Fi契約
+      {
+        id: 12,
+        title: '携帯電話・Wi-Fi契約',
+        zh: '手機・Wi-Fi合約',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['しむ', 'SIM']], mean: 'SIMカード', zh: 'SIM卡' },
+              { jp: [['ぎが', 'giga']], mean: 'データ容量', zh: '流量（GB）' },
+              { jp: [['ねっと', 'net']], mean: 'インターネット', zh: '網路' },
+              { jp: [['かいやく', 'kaiyaku']], mean: 'やめる', zh: '解約' },
+              { jp: [['でんぱ', 'denpa']], mean: '電波', zh: '訊號' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：格安SIMを契約したい',
+                tag: '超リアル',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['やすい', 'yasui'], ['しむ', 'SIM'], ['を', 'o'], ['けいやく', 'keiyaku'], ['したいです', 'shitai desu'], '。'], zh: '不好意思，我想辦便宜的 SIM 卡。' },
+                  { role: 'staff', label: '店員', jp: [['毎月', 'maitsuki'], '、', ['なんぎが', 'nan giga'], ['くらい', 'kurai'], ['つかいますか', 'tsukaimasu ka'], '？'], zh: '請問您每個月大概用多少 GB 的流量呢？' },
+                  { role: 'learner', label: '自分', jp: [['20ぎが', '20 giga'], ['くらい', 'kurai'], ['です', 'desu'], '。', ['でんわ', 'denwa'], ['も', 'mo'], ['つかいます', 'tsukaimasu'], '。'], zh: '大概 20GB，也需要通話功能。' },
+                  { role: 'staff', label: '店員', jp: [['では', 'dewa'], ['こちらの', 'kochira no'], ['ぷらん', 'plan'], ['が', 'ga'], ['おすすめ', 'osusume'], ['ですよ', 'desu yo'], '。'], zh: '那推薦您這個方案喔。' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['これ', 'kore'], ['に', 'ni'], ['します', 'shimasu'], '。'], zh: '好的，我選這個。' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['本人確認', 'honnin kakunin']], mean: '在留カード等', zh: '身分驗證' },
+              { jp: [['違約金', 'iyakukin']], mean: '解約のお金', zh: '違約金' },
+              { jp: [['eSIM', 'e-sim']], mean: 'デジタルSIM', zh: 'eSIM' },
+              { jp: [['乗り換え', 'norikae']], mean: 'MNPで会社変更', zh: '攜碼轉換' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：契約の縛り・違約金の確認',
+                tag: 'リアル生活',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['自宅', 'jitaku'], ['の', 'no'], ['Wi-Fi', 'wi-fi'], ['を', 'o'], ['契約', 'keiyaku'], ['したい', 'shitai'], ['んですが', 'n desu ga'], '、', ['いつ', 'itsu'], ['解約', 'kaiyaku'], ['しても', 'shite mo'], ['違約金', 'iyakukin'], ['は', 'wa'], ['かかりませんか', 'kakarimasen ka'], '？'], zh: '我想辦家裡的 Wi-Fi，請問隨時解約都不會有違約金嗎？' },
+                  { role: 'staff', label: '店員', jp: [['はい', 'hai'], '、', ['こちら', 'kochira'], ['は', 'wa'], ['契約期間', 'keiyaku kikan'], ['の', 'no'], ['縛り', 'shibari'], ['がない', 'ga nai'], ['ので', 'node'], '、', ['いつ', 'itsu'], ['でも', 'demo'], ['無料', 'muryou'], ['です', 'desu'], '。'], zh: '是的，這個方案沒有綁約，隨時解約都是免費的。' },
+                  { role: 'learner', label: '自分', jp: [['工事', 'kouji'], ['は', 'wa'], ['必要', 'hitsuyou'], ['ですか', 'desu ka'], '？'], zh: '請問需要牽線施工嗎？' },
+                  { role: 'staff', label: '店員', jp: [['コンセント', 'outlet'], ['に', 'ni'], ['差す', 'sasu'], ['だけ', 'dake'], ['なので', 'nanode'], '、', ['今日', 'kyou'], ['から', 'kara'], ['すぐ', 'sugu'], ['使えますよ', 'tsukaemasu yo'], '。'], zh: '只要插上插座就好，今天帶回家就能直接用了喔。' },
+                  { role: 'learner', label: '自分', jp: [['それは', 'sore wa'], ['便利', 'benri'], ['ですね', 'desu ne'], '！', ['手続き', 'tetsuzuki'], ['お願い', 'onegai'], ['します', 'shimasu'], '。'], zh: '那真是太方便了！麻煩幫我辦理。' }
+                ]
+              }
+            ]
+          }
+        }
+      },
+
+      // 13. 不動産・部屋探し・入居
+      {
+        id: 13,
+        title: '不動産・部屋探し・入居',
+        zh: '租屋・找房・入住',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['みずもれ', 'mizumore']], mean: '水が出る', zh: '漏水' },
+              { jp: [['えあこん', 'aircon']], mean: 'クーラー', zh: '冷氣' },
+              { jp: [['うごかない', 'ugokanai']], mean: '壊れた', zh: '不會動／壞了' },
+              { jp: [['やちん', 'yachin']], mean: '毎月の家のお金', zh: '房租' },
+              { jp: [['しゅうり', 'shuuri']], mean: '直すこと', zh: '維修' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：エアコンが壊れたと管理会社に電話',
+                tag: '超リアル',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['302ごうしつ', '302 goushitsu'], ['の', 'no'], ['うー', 'Wu'], ['です', 'desu'], '。'], zh: '不好意思，我是 302 室的吳。' },
+                  { role: 'staff', label: '管理会社', jp: [['はい', 'hai'], '、', ['どう', 'dou'], ['なさいましたか', 'nasaimashita ka'], '？'], zh: '您好，請問有什麼問題嗎？' },
+                  { role: 'learner', label: '自分', jp: [['えあこん', 'aircon'], ['が', 'ga'], ['うごきません', 'ugokimasen'], '。', ['あつくて', 'atsukute'], ['こまって', 'komatte'], ['います', 'imasu'], '。'], zh: '冷氣不會動了，非常熱很困擾。' },
+                  { role: 'staff', label: '管理会社', jp: [['それは', 'sore wa'], ['たいへん', 'taihen'], ['ですね', 'desu ne'], '。', ['あした', 'ashita'], ['ぎょうしゃ', 'gyousha'], ['を', 'o'], ['いかせます', 'ikasemasu'], '。'], zh: '那真是太糟糕了，明天派維修廠商過去看。' },
+                  { role: 'learner', label: '自分', jp: [['ありがとうございます', 'arigatou gozaimasu'], '。', ['おねがいします', 'onegaishimasu'], '。'], zh: '謝謝您，拜託了。' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['敷金', 'shikikin']], mean: '退去時用の預け金', zh: '押金' },
+              { jp: [['礼金', 'reikin']], mean: '大家さんへのお礼', zh: '禮金（不退還）' },
+              { jp: [['管理会社', 'kanri gaisha']], mean: 'アパートの担当', zh: '物業管理公司' },
+              { jp: [['立ち会い', 'tachiai']], mean: '一緒に見ること', zh: '在場陪同' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：キッチンの水漏れと修理の立ち会い',
+                tag: 'リアル生活',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['お世話', 'osewa'], ['になって', 'ni natte'], ['おります', 'orimasu'], '。', ['キッチンの下', 'kitchen no shita'], ['から', 'kara'], ['水漏れ', 'mizumore'], ['が', 'ga'], ['起きている', 'okite iru'], ['んです', 'n desu'], '。'], zh: '您好，廚房水槽下面現在正在漏水。' },
+                  { role: 'staff', label: '管理会社', jp: [['えっ', 'e'], '、', ['すぐ', 'sugu'], ['に', 'ni'], ['下', 'shita'], ['の', 'no'], ['元栓', 'motosen'], ['を', 'o'], ['閉めて', 'shimete'], ['いただけますか', 'itadakemasu ka'], '？'], zh: '啊，可以請您先關掉下面的總水閥嗎？' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['タオル', 'towel'], ['で', 'de'], ['押さえて', 'osaete'], ['ます', 'masu'], '。', ['業者さん', 'gyousha-san'], ['は', 'wa'], ['いつ', 'itsu'], ['来られますか', 'koraremasu ka'], '？'], zh: '好的，我先用毛巾壓著。請問師傅什麼時候能來？' },
+                  { role: 'staff', label: '管理会社', jp: [['本日中', 'honjitsuchuu'], ['に', 'ni'], ['向かわせます', 'mukawasemasu'], '。', ['ご在宅', 'gozaitaku'], ['の', 'no'], ['お時間', 'ojikan'], ['は', 'wa'], ['ございますか', 'gozaimasu ka'], '？'], zh: '今天之內會派人過去，請問您幾點方便在家陪同呢？' },
+                  { role: 'learner', label: '自分', jp: [['18時以降', '18-ji ikou'], ['でしたら', 'deshitara'], ['立ち会い', 'tachiai'], ['できます', 'dekimasu'], '。'], zh: '18 點以後的話我可以在家等候。' }
+                ]
+              }
+            ]
+          }
+        }
+      },
+
+      // 14. カフェ・テイクアウト
+      {
+        id: 14,
+        title: 'カフェ・テイクアウト',
+        zh: '咖啡廳・外帶',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['もちかえり', 'mochikaeri']], mean: 'テイクアウト', zh: '外帶' },
+              { jp: [['てんない', 'tennai']], mean: '店内で食べる', zh: '內用' },
+              { jp: [['あいす', 'ice']], mean: '冷たい飲み物', zh: '冰的' },
+              { jp: [['ほっと', 'hot']], mean: '温かい飲み物', zh: '熱的' },
+              { jp: [['こおり', 'koori']], mean: '氷', zh: '冰塊' },
+              { jp: [['すくなめ', 'sukuname']], mean: '少なめ', zh: '少一點' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：サイズと氷の量を伝える（スタバ等）',
+                tag: '超リアル',
+                turns: [
+                  { role: 'staff', label: '店員', jp: [['ごちゅうもん', 'gochuumon'], ['は', 'wa'], ['いかが', 'ikaga'], ['なさいますか', 'nasaimasu ka'], '？'], zh: '請問要點什麼呢？' },
+                  { role: 'learner', label: '自分', jp: [['あいすらて', 'ice latte'], ['の', 'no'], ['えむさいず', 'M size'], ['を', 'o'], ['ひとつ', 'hitotsu'], ['ください', 'kudasai'], '。'], zh: '我要一杯中杯冰拿鐵。' },
+                  { role: 'staff', label: '店員', jp: [['てんない', 'tennai'], ['でおめしあがりですか', 'de omeshiagari desu ka'], '？'], zh: '請問要內用還是外帶呢？' },
+                  { role: 'learner', label: '自分', jp: [['もちかえり', 'mochikaeri'], ['で', 'de'], '。', ['こおり', 'koori'], ['すくなめ', 'sukuname'], ['おねがいします', 'onegaishimasu'], '。'], zh: '外帶，麻煩少冰。' },
+                  { role: 'staff', label: '店員', jp: [['かしこまりました', 'kashikomarimashita'], '。', ['あちらの', 'achira no'], ['かうんたー', 'counter'], ['でおまちください', 'de omachi kudasai'], '。'], zh: '好的，請在那邊的取餐櫃檯稍候。' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['持ち帰り', 'mochikaeri']], mean: 'テイクアウト', zh: '外帶' },
+              { jp: [['オーツミルク', 'oat milk']], mean: '植物性ミルク', zh: '燕麥奶' },
+              { jp: [['シロップ抜き', 'syrup nuki']], mean: '甘さなし', zh: '去糖漿／無糖' },
+              { jp: [['Wi-Fi', 'wi-fi']], mean: '無線LAN', zh: '無線網路' },
+              { jp: [['コンセント', 'outlet']], mean: '充電できる場所', zh: '插座' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：カスタム注文とWi-Fi確認',
+                tag: 'リアル現場',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['アイス', 'ice'], ['の', 'no'], ['カフェラテ', 'cafe latte'], ['を', 'o'], ['オーツミルク', 'oat milk'], ['に', 'ni'], ['変更', 'henkou'], ['できますか', 'dekimasu ka'], '？'], zh: '請問冰拿鐵可以換成燕麥奶嗎？' },
+                  { role: 'staff', label: '店員', jp: [['はい', 'hai'], '、', ['プラス55円', 'plus 55 en'], ['で', 'de'], ['変更', 'henkou'], ['できます', 'dekimasu'], '。', ['甘さ', 'amasa'], ['はどうされますか', 'dou saremasu ka'], '？'], zh: '可以，加 55 日圓即可更換。甜度需要調整嗎？' },
+                  { role: 'learner', label: '自分', jp: [['シロップ抜き', 'syrup nuki'], ['で', 'de'], ['お願い', 'onegai'], ['します', 'shimasu'], '。', ['あと', 'ato'], ['店内', 'tennai'], ['で', 'de'], ['PC', 'PC'], ['使っても', 'tsukatte mo'], ['いいですか', 'ii desu ka'], '？'], zh: '麻煩去糖。另外請問可以在店內使用筆電嗎？' },
+                  { role: 'staff', label: '店員', jp: [['もちろんです', 'mochiron desu'], '。', ['窓際', 'madogiwa'], ['の', 'no'], ['席', 'seki'], ['に', 'ni'], ['コンセント', 'outlet'], ['も', 'mo'], ['ございますよ', 'gozaimasu yo'], '。'], zh: '當然可以喔，靠窗的位子還有插座。' },
+                  { role: 'learner', label: '自分', jp: [['助かります', 'tasukarimasu'], '！', ['ありがとう', 'arigatou'], ['ございます', 'gozaimasu'], '。'], zh: '太好了，謝謝您！' }
+                ]
+              }
+            ]
+          }
+        }
+      },
+
+      // 15. ドラッグストア・日用品
+      {
+        id: 15,
+        title: 'ドラッグストア・日用品',
+        zh: '藥妝店・日用品',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['かぜぐすり', 'kazegusuri']], mean: '風邪薬', zh: '感冒藥' },
+              { jp: [['ねむく', 'nemuku']], mean: '眠くなる', zh: '想睡覺／嗜睡' },
+              { jp: [['せんざい', 'senzai']], mean: '洗剤', zh: '洗衣精／清潔劑' },
+              { jp: [['てぃっしゅ', 'tissue']], mean: 'ティッシュ', zh: '衛生紙' },
+              { jp: [['つめかえ', 'tsumekae']], mean: '詰め替え用', zh: '補充包' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：眠くならない薬を聞く',
+                tag: '超リアル',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['ずつう', 'zutsuu'], ['の', 'no'], ['くすり', 'kusuri'], ['は', 'wa'], ['どれ', 'dore'], ['ですか', 'desu ka'], '？'], zh: '不好意思，請問頭痛藥是哪一款？' },
+                  { role: 'staff', label: '薬剤師', jp: [['こちら', 'kochira'], ['になります', 'ni narimasu'], '。', ['しごと', 'shigoto'], ['の', 'no'], ['まえ', 'mae'], ['ですか', 'desu ka'], '？'], zh: '是這幾款。請問是工作前要吃的嗎？' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '。', ['ねむく', 'nemuku'], ['ならない', 'naranai'], ['の', 'no'], ['が', 'ga'], ['いい', 'ii'], ['です', 'desu'], '。'], zh: '對，我想要不會想睡覺的。' },
+                  { role: 'staff', label: '薬剤師', jp: [['でしたら', 'deshitara'], '、', ['こちら', 'kochira'], ['が', 'ga'], ['ねむく', 'nemuku'], ['なりにくい', 'narinikui'], ['です', 'desu'], '。'], zh: '那這樣的話，這一款比較不會嗜睡。' },
+                  { role: 'learner', label: '自分', jp: [['ありがとうございます', 'arigatou gozaimasu'], '。', ['これ', 'kore'], ['を', 'o'], ['ください', 'kudasai'], '。'], zh: '謝謝您，請給我這盒。' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['処方箋', 'shohousen']], mean: '病院からもらう紙', zh: '處方籤' },
+              { jp: [['ジェネリック', 'generic']], mean: '後発医薬品（安い）', zh: '學名藥（較便宜）' },
+              { jp: [['お薬手帳', 'okusuri techou']], mean: '服薬履歴', zh: '用藥手冊' },
+              { jp: [['副作用', 'fukusayou']], mean: '望まない効果', zh: '副作用' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：調剤薬局でジェネリックを希望する',
+                tag: 'リアル現場',
+                turns: [
+                  { role: 'staff', label: '薬剤師', jp: [['お薬手帳', 'okusuri techou'], ['は', 'wa'], ['お持ち', 'omochi'], ['ですか', 'desu ka'], '？'], zh: '請問有帶用藥手冊嗎？' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['アプリ', 'app'], ['で', 'de'], ['管理', 'kanri'], ['して', 'shite'], ['ます', 'masu'], '。'], zh: '有，我用 APP 管理。' },
+                  { role: 'staff', label: '薬剤師', jp: [['ジェネリック', 'generic'], ['医薬品', 'iyakuhin'], ['に', 'ni'], ['変更', 'henkou'], ['されますか', 'saremasu ka'], '？'], zh: '請問要換成較便宜的學名藥嗎？' },
+                  { role: 'learner', label: '自分', jp: [['お安く', 'oyasuku'], ['なるなら', 'naru nara'], ['お願い', 'onegai'], ['します', 'shimasu'], '。', ['待ち時間', 'machijikan'], ['は', 'wa'], ['どのくらい', 'dono kurai'], ['ですか', 'desu ka'], '？'], zh: '如果比較便宜的話麻煩幫我換。請問大概要等多久呢？' },
+                  { role: 'staff', label: '薬剤師', jp: [['15分ほど', '15-fun hodo'], ['です', 'desu'], '。', ['LINE', 'LINE'], ['で', 'de'], ['呼び出し', 'yobidashi'], ['も', 'mo'], ['できますよ', 'dekimasu yo'], '。'], zh: '大約 15 分鐘，也可以用 LINE 通知您取藥喔。' }
+                ]
+              }
+            ]
+          }
+        }
+      },
+
+      // 16. 職場（シフト・遅刻・早退連絡）
+      {
+        id: 16,
+        title: '職場（シフト・遅刻・早退連絡）',
+        zh: '職場（排班・遲到・早退聯絡）',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['しふと', 'shift']], mean: '働く日と時間', zh: '班表／排班' },
+              { jp: [['おくれます', 'okuremasu']], mean: '遅刻する', zh: '會遲到' },
+              { jp: [['やすみます', 'yasumimasu']], mean: 'お休みをもらう', zh: '請假' },
+              { jp: [['そうたい', 'soutai']], mean: '早く帰る', zh: '早退' },
+              { jp: [['おつかれさま', 'otsukaresama']], mean: '挨拶', zh: '辛苦了' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：電車遅延で遅刻しそうな時の連絡',
+                tag: '超リアル',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['おつかれさまです', 'otsukaresama desu'], '。', ['すみません', 'sumimasen'], '、', ['でんしゃ', 'densha'], ['が', 'ga'], ['おくれて', 'okurete'], ['います', 'imasu'], '。'], zh: '辛苦了，不好意思，電車誤點了。' },
+                  { role: 'staff', label: '店長', jp: [['おっ', 'o'], '、', ['たいへんだね', 'taihen da ne'], '。', ['なんぷん', 'nan-pun'], ['くらい', 'kurai'], ['おくれそう', 'okuresou'], '？'], zh: '喔，真辛苦。大概要遲到幾分鐘？' },
+                  { role: 'learner', label: '自分', jp: [['たぶん', 'tabun'], '、', ['15ふん', '15-fun'], ['くらい', 'kurai'], ['おくれます', 'okuremasu'], '。', ['すみません', 'sumimasen'], '。'], zh: '大概會遲到 15 分鐘，真抱歉。' },
+                  { role: 'staff', label: '店長', jp: [['わかったよ', 'wakatta yo'], '。', ['きをつけて', 'ki wo tsukete'], ['きてね', 'kite ne'], '。'], zh: '我知道了，路上小心喔。' },
+                  { role: 'learner', label: '自分', jp: [['ありがとうございます', 'arigatou gozaimasu'], '。', ['いそぎます', 'isogimasu'], '！'], zh: '謝謝您，我會趕快過去！' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['体調不良', 'taichou furyou']], mean: '具合が悪い', zh: '身體不適' },
+              { jp: [['有給休暇', 'yuukyuu kyuuka']], mean: '給料が出る休み', zh: '特休／有薪假' },
+              { jp: [['シフト交代', 'shift koutai']], mean: '代わりに働く', zh: '換班／代班' },
+              { jp: [['引き継ぎ', 'hikitsugi']], mean: '仕事を渡す', zh: '工作交接' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：体調不良で当日欠勤の連絡',
+                tag: '職場必須',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['おはようございます', 'ohayou gozaimasu'], '。', ['朝から', 'asa kara'], ['申し訳', 'moushiwake'], ['ありません', 'arimasen'], '。', ['熱', 'netsu'], ['が', 'ga'], ['38度', '38-do'], ['あり', 'ari'], ['、', ''], ['本日', 'honjitsu'], ['お休み', 'oyasumi'], ['を', 'o'], ['いただけますでしょうか', 'itadakemasu deshou ka'], '？'], zh: '早安，一早就很抱歉。我發燒到 38 度，請問今天可以請假嗎？' },
+                  { role: 'staff', label: '上司', jp: [['えっ', 'e'], '、', ['それは', 'sore wa'], ['無理', 'muri'], ['しないほうが', 'shinai hou ga'], ['いいね', 'ii ne'], '。', ['今日', 'kyou'], ['の', 'no'], ['作業', 'sagyou'], '、', ['急ぎ', 'isogi'], ['の', 'no'], ['はある', 'wa aru'], '？'], zh: '啊，那不要勉強比較好。今天有什麼急件嗎？' },
+                  { role: 'learner', label: '自分', jp: [['〇〇の', '○○ no'], ['資料', 'shiryou'], ['だけ', 'dake'], '、', ['鈴木さん', 'Suzuki-san'], ['に', 'ni'], ['チャット', 'chat'], ['で', 'de'], ['引き継ぎ', 'hikitsugi'], ['を', 'o'], ['送って', 'okutte'], ['おきます', 'okimasu'], '。'], zh: '只有〇〇的資料比較急，我會用聊天軟體交接給鈴木先生。' },
+                  { role: 'staff', label: '上司', jp: [['ありがとう', 'arigatou'], '、', ['助かるよ', 'tasukaru yo'], '。', ['病院', 'byouin'], ['に', 'ni'], ['行ったら', 'ittara'], '、', ['また', 'mata'], ['明日', 'ashita'], ['の', 'no'], ['状況', 'joukyou'], ['教えて', 'oshiete'], '。'], zh: '謝謝，幫大忙了。看完醫生後再告訴我明天的狀況。' },
+                  { role: 'learner', label: '自分', jp: [['承知', 'shouchi'], ['いたしました', 'itashimashita'], '。', ['ご迷惑', 'gomeiwaku'], ['おかけ', 'okake'], ['して', 'shite'], ['すみません', 'sumimasen'], '。'], zh: '了解了，造成大家困擾真不好意思。' }
+                ]
+              }
+            ]
+          }
+        }
+      },
+
+      // 17. 職場（作業の指示・確認）
+      {
+        id: 17,
+        title: '職場（作業の指示・確認）',
+        zh: '職場（工作指示・確認）',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['いいですか', 'ii desu ka']], mean: '今大丈夫ですか', zh: '方便嗎' },
+              { jp: [['おわりました', 'owarimashita']], mean: '完了した', zh: '做完了' },
+              { jp: [['ちぇっく', 'check']], mean: '確認する', zh: '檢查／確認' },
+              { jp: [['しじ', 'shiji']], mean: 'やり方の説明', zh: '指示' },
+              { jp: [['つぎ', 'tsugi']], mean: '次', zh: '接下來' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：仕事が終わったので確認してもらう',
+                tag: '超リアル',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['いま', 'ima'], ['すこし', 'sukoshi'], ['いいですか', 'ii desu ka'], '？'], zh: '不好意思，請問現在方便嗎？' },
+                  { role: 'staff', label: '先輩', jp: [['うん', 'un'], '、', ['どうしたの', 'doushita no'], '？'], zh: '嗯，怎麼了？' },
+                  { role: 'learner', label: '自分', jp: [['この', 'kono'], ['しごと', 'shigoto'], '、', ['おわりました', 'owarimashita'], '。', ['ちぇっく', 'check'], ['おねがいします', 'onegaishimasu'], '。'], zh: '這個工作做完了，麻煩幫我確認一下。' },
+                  { role: 'staff', label: '先輩', jp: [['あ', 'a'], '、', ['ありがとう', 'arigatou'], '！', ['じゃあ', 'jaa'], ['つぎ', 'tsugi'], '、', ['ここ', 'koko'], ['の', 'no'], ['せいり', 'seiri'], ['も', 'mo'], ['おねがい', 'onegai'], ['できる', 'dekiru'], '？'], zh: '啊，謝謝！那接下來可以再幫我整理這裡嗎？' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['わかりました', 'wakarimashita'], '！', ['がんばります', 'ganbarimasu'], '。'], zh: '好的，我明白了！' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['差し支えなければ', 'sashitsukae nakereba']], mean: 'もしよろしければ', zh: '如果方便的話' },
+              { jp: [['念のため', 'nen no tame']], mean: '確認のために', zh: '保險起見' },
+              { jp: [['修正', 'shuusei']], mean: '直して良くする', zh: '修正' },
+              { jp: [['共有', 'kyouyuu']], mean: 'みんなで見ること', zh: '共享／分享' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：クッション言葉を使ったスマートな質問',
+                tag: '職場必須',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['お疲れ様です', 'otsukaresama desu'], '。', ['今', 'ima'], '、', ['1分ほど', 'ippun hodo'], ['お時間', 'ojikan'], ['よろしいでしょうか', 'yoroshii deshou ka'], '？'], zh: '辛苦了，請問現在方便借您一分鐘嗎？' },
+                  { role: 'staff', label: '上司', jp: [['はい', 'hai'], '、', ['大丈夫ですよ', 'daijoubu desu yo'], '。', ['何', 'nani'], ['でしょうか', 'deshou ka'], '？'], zh: '可以喔，請問有什麼事？' },
+                  { role: 'learner', label: '自分', jp: [['先ほど', 'sakihodo'], ['の', 'no'], ['件', 'ken'], ['なんですが', 'nan desu ga'], '、', ['A案', 'A-an'], ['と', 'to'], ['B案', 'B-an'], '、', ['どちら', 'dochira'], ['で', 'de'], ['進めれば', 'susumereba'], ['よろしい', 'yoroshii'], ['ですか', 'desu ka'], '？'], zh: '關於剛剛那件事，請問應該照 A 方案還是 B 方案進行比較好呢？' },
+                  { role: 'staff', label: '上司', jp: [['うーん', 'u-n'], '、', ['コスト', 'cost'], ['重視', 'juushi'], ['なので', 'nanode'], '、', ['今回は', 'konkai wa'], ['B案', 'B-an'], ['で', 'de'], ['お願い', 'onegai'], ['します', 'shimasu'], '。'], zh: '嗯……因為這次重視成本，就照 B 方案吧。' },
+                  { role: 'learner', label: '自分', jp: [['承知', 'shouchi'], ['しました', 'shimashita'], '。', ['完了', 'kanryou'], ['したら', 'shitara'], '、', ['また', 'mata'], ['ご報告', 'gohoukoku'], ['します', 'shimasu'], '。'], zh: '了解，完成後我會再跟您回報。' }
+                ]
+              }
+            ]
+          }
+        }
+      },
+
+      // 18. 近所付き合い・騒音・挨拶
+      {
+        id: 18,
+        title: '近所付き合い・騒音・挨拶',
+        zh: '鄰居相處・噪音・打招呼',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['こんにちは', 'konnichiwa']], mean: '昼の挨拶', zh: '你好' },
+              { jp: [['うるさい', 'urusai']], mean: '音が大きい', zh: '很吵' },
+              { jp: [['しずかに', 'shizuka ni']], mean: '静かに', zh: '安靜一點' },
+              { jp: [['となり', 'tonari']], mean: '隣の部屋', zh: '隔壁' },
+              { jp: [['ごめんなさい', 'gomennasai']], mean: '謝る', zh: '對不起' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：廊下で隣の人に会った時の挨拶',
+                tag: '超リアル',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['あ', 'a'], '、', ['おはようございます', 'ohayou gozaimasu'], '。'], zh: '啊，早安。' },
+                  { role: 'staff', label: '隣人', jp: [['おはようございます', 'ohayou gozaimasu'], '。', ['きょう', 'kyou'], ['は', 'wa'], ['さむい', 'samui'], ['ですね', 'desu ne'], '。'], zh: '早安，今天真冷呢。' },
+                  { role: 'learner', label: '自分', jp: [['そうですね', 'sou desu ne'], '。', ['おしごと', 'oshigoto'], ['ですか', 'desu ka'], '？'], zh: '是啊，您要去上班嗎？' },
+                  { role: 'staff', label: '隣人', jp: [['はい', 'hai'], '、', ['いってきます', 'itte kimasu'], '。'], zh: '對，我出門囉。' },
+                  { role: 'learner', label: '自分', jp: [['いってらっしゃい', 'itterasshai'], '！'], zh: '路上小心！' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['引っ越し', 'hikkoshi']], mean: '住む場所を変える', zh: '搬家' },
+              { jp: [['ご迷惑', 'gomeiwaku']], mean: '困らせること', zh: '造成困擾' },
+              { jp: [['騒音', 'souon']], mean: '大きい音', zh: '噪音' },
+              { jp: [['管理会社', 'kanri gaisha']], mean: 'アパートの担当', zh: '管理公司' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：入居の挨拶・音について気をつける',
+                tag: 'リアル生活',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['昨日', 'kinou'], ['お隣', 'otonari'], ['に', 'ni'], ['引っ越してきた', 'hikkoshite kita'], ['〇〇', '○○'], ['と', 'to'], ['申します', 'moushimasu'], '。'], zh: '不好意思，我是昨天剛搬到隔壁的〇〇。' },
+                  { role: 'staff', label: '隣人', jp: [['わざわざ', 'wazawaza'], ['ご丁寧に', 'goteinei ni'], ['ありがとう', 'arigatou'], ['ございます', 'gozaimasu'], '。'], zh: '還特地過來打招呼，真客氣。' },
+                  { role: 'learner', label: '自分', jp: [['つまらない', 'tsumaranai'], ['もの', 'mono'], ['ですが', 'desu ga'], '、', ['どうぞ', 'douzo'], '。', ['もし', 'moshi'], ['うるさかったら', 'urusakattara'], ['、', ''], ['遠慮なく', 'enryo naku'], ['言って', 'itte'], ['くださいね', 'kudasai ne'], '。'], zh: '一點小意思，請收下。如果覺得太吵的話，請不要客氣直接跟我說喔。' },
+                  { role: 'staff', label: '隣人', jp: [['いえいえ', 'ie ie'], '、', ['お互い様', 'otagaisama'], ['ですよ', 'desu yo'], '。', ['よろしく', 'yoroshiku'], ['お願い', 'onegai'], ['します', 'shimasu'], '。'], zh: '不會不會，大家都一樣嘛，以後請多多指教。' },
+                  { role: 'learner', label: '自分', jp: [['こちらこそ', 'kochira koso'], '、', ['よろしく', 'yoroshiku'], ['お願い', 'onegai'], ['いたします', 'itashimasu'], '。'], zh: '彼此彼此，請多指教。' }
+                ]
+              }
+            ]
+          }
+        }
+      },
+
+      // 19. クリーニング・コインランドリー
+      {
+        id: 19,
+        title: 'クリーニング・コインランドリー',
+        zh: '洗衣店・自助洗衣',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['すーつ', 'suit']], mean: 'スーツ', zh: '西裝' },
+              { jp: [['しみ', 'shimi']], mean: '汚れ', zh: '污漬' },
+              { jp: [['しあがり', 'shiagari']], mean: '終わる日', zh: '取件日' },
+              { jp: [['りょうがえ', 'ryougae']], mean: '小銭に替える', zh: '換零錢' },
+              { jp: [['かんそうき', 'kansouki']], mean: '乾かす機械', zh: '烘衣機' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：スーツをクリーニングに出す',
+                tag: '超リアル',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['この', 'kono'], ['すーつ', 'suit'], ['を', 'o'], ['おねがいします', 'onegaishimasu'], '。'], zh: '不好意思，這套西裝麻煩送洗。' },
+                  { role: 'staff', label: '店員', jp: [['はい', 'hai'], '、', ['しあげ', 'shiage'], ['は', 'wa'], ['もくようび', 'mokuyoubi'], ['の', 'no'], ['よる', 'yoru'], ['になります', 'ni narimasu'], '。'], zh: '好的，星期四晚上可以取件。' },
+                  { role: 'learner', label: '自分', jp: [['ここ', 'koko'], ['の', 'no'], ['しみ', 'shimi'], '、', ['おちますか', 'ochimasu ka'], '？'], zh: '請問這裡的污漬洗得掉嗎？' },
+                  { role: 'staff', label: '店員', jp: [['しみぬき', 'shiminuki'], ['なら', 'nara'], ['＋300えん', 'plus 300 en'], ['で', 'de'], ['おちますよ', 'ochimasu yo'], '。'], zh: '做特殊去漬處理的話加 300 日圓就洗得掉喔。' },
+                  { role: 'learner', label: '自分', jp: [['では', 'dewa'], '、', ['おねがいします', 'onegaishimasu'], '。'], zh: '好的，那就麻煩了。' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['即日仕上げ', 'sokujitsu shiage']], mean: '当日中に終わる', zh: '當天取件' },
+              { jp: [['汗抜き', 'asenuki']], mean: '汗の汚れ取り', zh: '去汗處理' },
+              { jp: [['引き取り', 'hikitori']], mean: '取りに行く', zh: '取件' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：急ぎのシャツ・即日仕上げを頼む',
+                tag: '職場必須',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['明日', 'ashita'], ['着たい', 'kitai'], ['シャツ', 'shirt'], ['が', 'ga'], ['ある', 'aru'], ['んですが', 'n desu ga'], '、', ['即日仕上げ', 'sokujitsu shiage'], ['って', 'tte'], ['間に合いますか', 'maniaimasu ka'], '？'], zh: '我有一件襯衫明天要穿，請問現在送洗還來得及當天取件嗎？' },
+                  { role: 'staff', label: '店員', jp: [['午前11時', 'gozen 11-ji'], ['まで', 'made'], ['のお預かり', 'no oazukari'], ['なら', 'nara'], '、', ['夕方6時', 'yuugata 6-ji'], ['に', 'ni'], ['お渡し', 'owatashi'], ['できますよ', 'dekimasu yo'], '。'], zh: '早上 11 點以前交件的話，傍晚 6 點就能取件喔。' },
+                  { role: 'learner', label: '自分', jp: [['助かります', 'tasukarimasu'], '！', ['襟元', 'erimoto'], ['の', 'no'], ['汚れ', 'yogore'], ['も', 'mo'], ['気になります', 'ki ni narimasu'], '。'], zh: '太好了！另外領口的地方有點髒，麻煩您多注意。' },
+                  { role: 'staff', label: '店員', jp: [['かしこまりました', 'kashikomarimashita'], '。', ['念入りに', 'neniri ni'], ['処理', 'shori'], ['して', 'shite'], ['おきますね', 'okimasu ne'], '。'], zh: '了解，我們會特別加強處理。' },
+                  { role: 'learner', label: '自分', jp: [['よろしく', 'yoroshiku'], ['お願い', 'onegai'], ['します', 'shimasu'], '。'], zh: '麻煩您了。' }
+                ]
+              }
+            ]
+          }
+        }
+      },
+
+      // 20. タクシー・配車
+      {
+        id: 20,
+        title: 'タクシー・配車',
+        zh: '計程車・叫車',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['ここまで', 'koko made']], mean: '目的地', zh: '到這裡' },
+              { jp: [['とめて', 'tomete']], mean: '止めて', zh: '請停車' },
+              { jp: [['おつり', 'otsuri']], mean: 'お釣り', zh: '找零' },
+              { jp: [['とらんく', 'trunk']], mean: '荷物入れ', zh: '後車廂' },
+              { jp: [['ごうあぷり', 'GO app']], mean: '配車アプリ', zh: 'GO 叫車軟體' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：行き先を伝えて降りる',
+                tag: '超リアル',
+                turns: [
+                  { role: 'staff', label: '運転手', jp: [['どちらまで', 'dochira made'], ['でしょうか', 'deshou ka'], '？'], zh: '請問要去哪裡呢？' },
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['この', 'kono'], ['じゅうしょ', 'juusho'], ['まで', 'made'], ['おねがいします', 'onegaishimasu'], '。'], zh: '不好意思，請載我到這個地址。' },
+                  { role: 'staff', label: '運転手', jp: [['はい', 'hai'], '、', ['かしこまりました', 'kashikomarimashita'], '。', ['しーとべると', 'seat belt'], ['おねがいします', 'onegaishimasu'], '。'], zh: '好的，了解。請繫上安全帶。' },
+                  { role: 'learner', label: '自分', jp: [['あの', 'ano'], '、', ['こんびに', 'konbini'], ['の', 'no'], ['まえ', 'mae'], ['で', 'de'], ['とめて', 'tomete'], ['ください', 'kudasai'], '。'], zh: '那個，請在前面那間超商前面停車就好。' },
+                  { role: 'staff', label: '運転手', jp: [['はい', 'hai'], '、', ['1300えん', 'sen-sanbyaku en'], ['に', 'ni'], ['なり', 'nari'], ['ます', 'masu'], '。'], zh: '好的，一共是 1300 日圓。' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['迎車', 'geisha']], mean: '呼び出し料金', zh: '叫車服務費' },
+              { jp: [['右折', 'usetsu']], mean: '右に曲がる', zh: '右轉' },
+              { jp: [['左折', 'sasetsu']], mean: '左に曲がる', zh: '左轉' },
+              { jp: [['領収書', 'ryoushuusho']], mean: '証明レシート', zh: '收據' },
+              { jp: [['急ぐ', 'isogu']], mean: '急いでいる', zh: '趕時間' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：配車アプリで迎えに来てもらう・急ぎ',
+                tag: 'リアル現場',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['〇〇様', '○○-sama'], ['で', 'de'], ['アプリ', 'app'], ['から', 'kara'], ['呼んだ', 'yonda'], ['者', 'mono'], ['です', 'desu'], '。', ['トランク', 'trunk'], ['お願い', 'onegai'], ['できますか', 'dekimasu ka'], '？'], zh: '我是用 APP 叫車的〇〇，請問可以幫我開後車廂嗎？' },
+                  { role: 'staff', label: '運転手', jp: [['はい', 'hai'], '、', ['どうぞ', 'douzo'], '。', ['ちょっと', 'chotto'], ['道', 'michi'], ['が', 'ga'], ['混んでます', 'kondemasu'], ['が、', ''], ['裏道', 'uramichi'], ['行きますか', 'ikimasu ka'], '？'], zh: '好的請放。現在路有點塞，要走小路嗎？' },
+                  { role: 'learner', label: '自分', jp: [['少し', 'sukoshi'], ['急いでる', 'isoideru'], ['ので', 'node'], '、', ['お任せします', 'omakase shimasu'], '。'], zh: '我有點趕時間，就麻煩您決定最快路線了。' },
+                  { role: 'staff', label: '運転手', jp: [['わかりました', 'wakarimashita'], '。', ['あと', 'ato'], ['10分ほど', '10-pun hodo'], ['で', 'de'], ['着きます', 'tsukimasu'], '。'], zh: '沒問題，大概 10 分鐘後會到。' },
+                  { role: 'learner', label: '自分', jp: [['ありがとう', 'arigatou'], ['ございます', 'gozaimasu'], '。', ['領収書', 'ryoushuusho'], ['も', 'mo'], ['お願い', 'onegai'], ['します', 'shimasu'], '。'], zh: '謝謝您，下車時也請給我收據。' }
+                ]
+              }
+            ]
+          }
+        }
+      },
+
+      // 21. ネット通販の返品・交換・不具合
+      {
+        id: 21,
+        title: 'ネット通販の返品・交換・不具合',
+        zh: '網購退貨・換貨・瑕疵',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['こわれた', 'kowareta']], mean: '故障した', zh: '壞掉了' },
+              { jp: [['へんぴん', 'henpin']], mean: '返す', zh: '退貨' },
+              { jp: [['こうかん', 'koukan']], mean: '取り替える', zh: '換貨' },
+              { jp: [['さいず', 'size']], mean: '大きさ', zh: '尺寸' },
+              { jp: [['ちがう', 'chigau']], mean: '間違っている', zh: '不一樣／寄錯' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：届いた商品のサイズが合わない',
+                tag: '超リアル',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['とどいた', 'todoita'], ['ふく', 'fuku'], ['の', 'no'], ['さいず', 'size'], ['が', 'ga'], ['ちいさい', 'chiisai'], ['です', 'desu'], '。'], zh: '不好意思，寄來的衣服尺寸太小了。' },
+                  { role: 'staff', label: 'サポート', jp: [['こうかん', 'koukan'], ['ですか', 'desu ka'], '？', ['Lさいず', 'L size'], ['に', 'ni'], ['かえますか', 'kaemasu ka'], '？'], zh: '請問要換貨嗎？要換成 L 號嗎？' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['Lさいず', 'L size'], ['おねがいします', 'onegaishimasu'], '。'], zh: '好的，麻煩幫我換 L 號。' },
+                  { role: 'staff', label: 'サポート', jp: [['わかりました', 'wakarimashita'], '。', ['あした', 'ashita'], ['、', ''], ['あたらしい', 'atarashii'], ['もの', 'mono'], ['を', 'o'], ['おくります', 'okurimasu'], '。'], zh: '好的，明天幫您寄出新的。' },
+                  { role: 'learner', label: '自分', jp: [['ありがとうございます', 'arigatou gozaimasu'], '。'], zh: '謝謝您。' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['注文番号', 'chuumon bangou']], mean: '注文のID', zh: '訂單編號' },
+              { jp: [['初期不良', 'shoki furyou']], mean: '最初から壊れている', zh: '新品瑕疵' },
+              { jp: [['返金', 'henkin']], mean: 'お金を戻す', zh: '退款' },
+              { jp: [['着払い', 'chakubarai']], mean: '相手が送料を払う', zh: '運費貨到付款' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：届いた家電が動かない（初期不良対応）',
+                tag: 'リアル現場',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['昨日', 'kinou'], ['届いた', 'todoita'], ['ドライヤー', 'dryer'], ['なんですが', 'nan desu ga'], '、', ['電源', 'dengen'], ['が', 'ga'], ['入らない', 'hairanai'], ['んです', 'n desu'], '。'], zh: '我昨天收到的吹風機，電源打不開。' },
+                  { role: 'staff', label: 'サポート', jp: [['大変', 'taihen'], ['申し訳', 'moushiwake'], ['ございません', 'gozaimasen'], '。', ['初期不良', 'shoki furyou'], ['と', 'to'], ['思われます', 'omowaremasu'], '。'], zh: '非常抱歉，應該是新品瑕疵。' },
+                  { role: 'learner', label: '自分', jp: [['交換', 'koukan'], ['か', 'ka'], ['返金', 'henkin'], ['を', 'o'], ['お願い', 'onegai'], ['したい', 'shitai'], ['んですが', 'n desu ga'], '、', ['送料', 'souryou'], ['は', 'wa'], ['かかりますか', 'kakarimasu ka'], '？'], zh: '我想申請換貨或退款，請問需要付運費嗎？' },
+                  { role: 'staff', label: 'サポート', jp: [['いいえ', 'iie'], '、', ['着払い', 'chakubarai'], ['で', 'de'], ['返送', 'hensou'], ['して', 'shite'], ['いただけます', 'itadakemasu'], '。'], zh: '不用，請用運費到付的方式寄回就可以了。' },
+                  { role: 'learner', label: '自分', jp: [['承知', 'shouchi'], ['しました', 'shimashita'], '。', ['すぐ', 'sugu'], ['に', 'ni'], ['梱包', 'konpou'], ['して', 'shite'], ['送ります', 'okurimasu'], '。'], zh: '了解了，我馬上打包寄出。' }
+                ]
+              }
+            ]
+          }
+        }
+      },
+
+      // 22. 緊急時（財布紛失・交番・119/110）
+      {
+        id: 22,
+        title: '緊急時（財布紛失・交番・119/110）',
+        zh: '緊急情況（掉錢包・派出所・119/110）',
+        levels: {
+          beginner: {
+            vocab: [
+              { jp: [['おとしもの', 'otoshimono']], mean: '落とした物', zh: '遺失物' },
+              { jp: [['こうばん', 'kouban']], mean: '警察の場所', zh: '派出所' },
+              { jp: [['さいふ', 'saifu']], mean: '財布', zh: '錢包' },
+              { jp: [['きゅうきゅうしゃ', 'kyuukyuusha']], mean: '119番', zh: '救護車' },
+              { jp: [['けいさつ', 'keisatsu']], mean: '110番', zh: '警察' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：電車に財布を忘れた（交番・駅）',
+                tag: '超リアル',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['さいふ', 'saifu'], ['を', 'o'], ['なくしました', 'nakushimashita'], '。'], zh: '不好意思，我的錢包不見了。' },
+                  { role: 'staff', label: '警察官', jp: [['いつ', 'itsu'], '、', ['どこで', 'doko de'], ['なくしましたか', 'nakushimashita ka'], '？'], zh: '請問是什麼時候、在哪裡不見的？' },
+                  { role: 'learner', label: '自分', jp: [['さっき', 'sakki'], '、', ['えき', 'eki'], ['の', 'no'], ['なか', 'naka'], ['です', 'desu'], '。', ['くろい', 'kuroi'], ['さいふ', 'saifu'], ['です', 'desu'], '。'], zh: '剛剛在車站裡面，是黑色的錢包。' },
+                  { role: 'staff', label: '警察官', jp: [['では', 'dewa'], '、', ['いしつぶつとどけ', 'ishitsubutsu todoke'], ['を', 'o'], ['かいて', 'kaite'], ['ください', 'kudasai'], '。'], zh: '那請填寫一下遺失物申報單。' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['おねがいします', 'onegaishimasu'], '。'], zh: '好的，拜託您了。' }
+                ]
+              }
+            ]
+          },
+          intermediate: {
+            vocab: [
+              { jp: [['遺失物届', 'ishitsubutsu todoke']], mean: '落とし物の書類', zh: '遺失物申報單' },
+              { jp: [['受理番号', 'juri bangou']], mean: '確認用の番号', zh: '受理編號' },
+              { jp: [['意識', 'ishiki']], mean: '目が覚めているか', zh: '意識' },
+              { jp: [['特徴', 'tokuchou']], mean: '見た目や中身', zh: '特徵' }
+            ],
+            dialogues: [
+              {
+                title: '会話①：遺失物届の提出と受理番号の確認',
+                tag: '緊急必須',
+                turns: [
+                  { role: 'learner', label: '自分', jp: [['在留カード', 'zairyuu card'], ['の', 'no'], ['入った', 'haitta'], ['財布', 'saifu'], ['を', 'o'], ['落として', 'otoshite'], ['しまった', 'shimatta'], ['んです', 'n desu'], '。'], zh: '我把裝有在留卡的錢包弄丟了。' },
+                  { role: 'staff', label: '警察官', jp: [['それは', 'sore wa'], ['大変', 'taihen'], ['ですね', 'desu ne'], '。', ['カード類', 'card-rui'], ['は', 'wa'], ['すぐ', 'sugu'], ['止めて', 'tomete'], ['ください', 'kudasai'], '。'], zh: '那真是太糟糕了，信用卡類請先趕快掛失停卡。' },
+                  { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['さっき', 'sakki'], ['止めました', 'tomemashita'], '。', ['再発行', 'saihakkou'], ['に', 'ni'], ['受理番号', 'juri bangou'], ['が', 'ga'], ['いりますか', 'irimasu ka'], '？'], zh: '好的，剛剛停掉了。請問補辦在留卡需要受理編號嗎？' },
+                  { role: 'staff', label: '警察官', jp: [['はい', 'hai'], '、', ['こちら', 'kochira'], ['に', 'ni'], ['受理番号', 'juri bangou'], ['を', 'o'], ['控えて', 'hikaete'], ['おきますね', 'okimasu ne'], '。'], zh: '需要的，我幫您把受理編號抄在這張紙上。' },
+                  { role: 'learner', label: '自分', jp: [['ありがとう', 'arigatou'], ['ございます', 'gozaimasu'], '。', ['よろしく', 'yoroshiku'], ['お願い', 'onegai'], ['いたします', 'itashimasu'], '。'], zh: '謝謝您，拜託了。' }
+                ]
+              }
+            ]
+          }
+        }
       }
-    });
+    ];
 
-    // 文字サイズ変更ロジック
-    const htmlEl = document.documentElement;
-    const fontDecreaseBtn = document.getElementById('fontDecrease');
-    const fontIncreaseBtn = document.getElementById('fontIncrease');
-    const fontSizeLabel = document.getElementById('fontSizeLabel');
-    
-    let currentPercent = 100;
+    // 状態管理
+    let currentLevel = 'beginner';
+    const openTopicIds = new Set();
 
-    function updateFontSize() {
-      htmlEl.style.fontSize = (16 * (currentPercent / 100)) + 'px';
-      fontSizeLabel.textContent = currentPercent + '%';
-    }
-
-    fontIncreaseBtn.addEventListener('click', () => {
-      if (currentPercent < 200) {
-        currentPercent += 15;
-        updateFontSize();
-      }
-    });
-
-    fontDecreaseBtn.addEventListener('click', () => {
-      if (currentPercent > 70) {
-        currentPercent -= 15;
-        updateFontSize();
-      }
-    });
-
-    fontSizeLabel.style.cursor = 'pointer';
-    fontSizeLabel.title = 'クリックで100%にリセット';
-    fontSizeLabel.addEventListener('click', () => {
-      currentPercent = 100;
-      updateFontSize();
-    });
-
-    // ルビ表示/非表示ロジック
-    const toggleAllBtn = document.getElementById('toggleAllBtn');
+    const mainEl = document.querySelector('main');
+    const topicsContainer = document.getElementById('topicsContainer');
+    const levelSelect = document.getElementById('levelSelect');
+    const levelSelectWrap = document.getElementById('levelSelectWrap');
+    const guideBox = document.getElementById('guideBox');
+    const levelBadge = document.getElementById('levelBadge');
+    const guideText = document.getElementById('guideText');
+    const statsPill = document.getElementById('statsPill');
     const body = document.body;
-    const interactiveItems = document.querySelectorAll('.turn, .vocab-card');
 
+    // 描画関数
+    function renderTopics() {
+      const isInter = currentLevel === 'intermediate';
+
+      // ヘッダー・ガイドの色と文言更新
+      levelSelectWrap.classList.toggle('is-inter', isInter);
+      guideBox.classList.toggle('is-inter', isInter);
+      levelBadge.classList.toggle('inter', isInter);
+      levelBadge.textContent = isInter ? '中級' : '初級';
+      guideText.textContent = isInter
+        ? '実際の職場・生活で使う自然な敬語・クッション言葉・漢字まじりのリアルな会話です。'
+        : 'ひらがな＋ローマ字ルビ中心で、短くても現場でそのまま通じる超実用表現です。';
+      statsPill.textContent = `全${TOPICS_DATA.length}場面・${isInter ? '中級' : '初級'}表示中`;
+
+      const html = TOPICS_DATA.map(topic => {
+        const data = topic.levels[currentLevel];
+        const isOpen = openTopicIds.has(topic.id);
+
+        const vocabHtml = data.vocab.map(v => `
+          <div class="vocab-card">
+            <div class="vocab-jp">${r(v.jp)}</div>
+            <div class="vocab-meaning">${v.mean}</div>
+            <div class="vocab-zh">${v.zh}</div>
+          </div>
+        `).join('');
+
+        const dialoguesHtml = data.dialogues.map((d, idx) => `
+          ${idx > 0 ? '<hr class="dialogue-divider">' : ''}
+          <div class="dialogue-box">
+            <div class="dialogue-title">
+              <span>${d.title}</span>
+              ${d.tag ? `<span class="dialogue-scene-tag">${d.tag}</span>` : ''}
+            </div>
+            ${d.turns.map(t => `
+              <div class="turn">
+                <span class="speaker ${t.role}">${t.label}</span>
+                <div class="turn-body">
+                  <div class="line-content">${r(t.jp)}</div>
+                  <div class="zh-translation">${t.zh}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `).join('');
+
+        return `
+          <section class="topic-item ${isOpen ? 'is-open' : ''}" data-id="${topic.id}">
+            <button type="button" class="topic-header" aria-expanded="${isOpen ? 'true' : 'false'}">
+              <span class="topic-title-wrap">
+                <span class="topic-num">${topic.id}</span>
+                <span class="topic-title">${topic.title}</span>
+                <span class="topic-zh-sub">${topic.zh}</span>
+              </span>
+              <span class="topic-arrow">▾</span>
+            </button>
+            <div class="topic-panel">
+              <h3>📌 重要単語（タップでローマ字切替）</h3>
+              <div class="vocab-grid">${vocabHtml}</div>
+              <h3>💬 会話練習（セリフをタップでローマ字切替）</h3>
+              ${dialoguesHtml}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      topicsContainer.innerHTML = html;
+    }
+
+    // main要素へのイベント委譲（再描画後も確実に動作）
+    mainEl.addEventListener('click', (e) => {
+      // アコーディオン開閉
+      const headerBtn = e.target.closest('.topic-header');
+      if (headerBtn) {
+        const section = headerBtn.closest('section.topic-item');
+        if (!section) return;
+        const id = Number(section.dataset.id);
+        const isOpen = section.classList.toggle('is-open');
+        headerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (isOpen) {
+          openTopicIds.add(id);
+        } else {
+          openTopicIds.delete(id);
+        }
+        return;
+      }
+
+      // 単語カード・セリフのローマ字個別ON/OFF
+      const item = e.target.closest('.turn, .vocab-card');
+      if (item) {
+        if (body.classList.contains('hide-all-ruby')) {
+          item.classList.toggle('show-ruby');
+        } else {
+          item.classList.toggle('hide-ruby');
+        }
+      }
+    });
+
+    // プルダウン変更
+    levelSelect.addEventListener('change', (e) => {
+      currentLevel = e.target.value;
+      renderTopics();
+    });
+
+    // すべて開く / すべて閉じる
+    document.getElementById('expandAllBtn').addEventListener('click', () => {
+      TOPICS_DATA.forEach(t => openTopicIds.add(t.id));
+      renderTopics();
+    });
+
+    document.getElementById('collapseAllBtn').addEventListener('click', () => {
+      openTopicIds.clear();
+      renderTopics();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ローマ字一括表示/非表示
+    const toggleAllBtn = document.getElementById('toggleAllBtn');
     toggleAllBtn.addEventListener('click', () => {
       const isHidingAll = body.classList.toggle('hide-all-ruby');
-      
-      interactiveItems.forEach(item => {
+      topicsContainer.querySelectorAll('.turn, .vocab-card').forEach(item => {
         item.classList.remove('show-ruby', 'hide-ruby');
       });
-
       if (isHidingAll) {
         toggleAllBtn.textContent = 'ローマ字をすべて表示';
         toggleAllBtn.classList.add('off');
@@ -1919,47 +1952,41 @@
       }
     });
 
-    interactiveItems.forEach(item => {
-      item.addEventListener('click', () => {
-        const isGlobalHidden = body.classList.contains('hide-all-ruby');
+    // 文字サイズ変更ロジック
+    const htmlEl = document.documentElement;
+    const fontSizeLabel = document.getElementById('fontSizeLabel');
+    let currentPercent = 100;
 
-        if (isGlobalHidden) {
-          item.classList.toggle('show-ruby');
-        } else {
-          item.classList.toggle('hide-ruby');
-        }
-      });
+    function updateFontSize() {
+      htmlEl.style.fontSize = (16 * (currentPercent / 100)) + 'px';
+      fontSizeLabel.textContent = currentPercent + '%';
+    }
+
+    document.getElementById('fontIncrease').addEventListener('click', () => {
+      if (currentPercent < 200) {
+        currentPercent += 15;
+        updateFontSize();
+      }
     });
 
-    // 主題ごとの折りたたみ（アコーディオン）ロジック
-    const topicItems = document.querySelectorAll('section.topic-item');
-    const expandAllBtn = document.getElementById('expandAllBtn');
-    const collapseAllBtn = document.getElementById('collapseAllBtn');
-
-    topicItems.forEach(section => {
-      const headerBtn = section.querySelector('.topic-header');
-      headerBtn.addEventListener('click', () => {
-        const isOpen = section.classList.toggle('is-open');
-        headerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      });
+    document.getElementById('fontDecrease').addEventListener('click', () => {
+      if (currentPercent > 70) {
+        currentPercent -= 15;
+        updateFontSize();
+      }
     });
 
-    expandAllBtn.addEventListener('click', () => {
-      topicItems.forEach(section => {
-        section.classList.add('is-open');
-        const headerBtn = section.querySelector('.topic-header');
-        if (headerBtn) headerBtn.setAttribute('aria-expanded', 'true');
-      });
+    fontSizeLabel.addEventListener('click', () => {
+      currentPercent = 100;
+      updateFontSize();
     });
 
-    collapseAllBtn.addEventListener('click', () => {
-      topicItems.forEach(section => {
-        section.classList.remove('is-open');
-        const headerBtn = section.querySelector('.topic-header');
-        if (headerBtn) headerBtn.setAttribute('aria-expanded', 'false');
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    // 初期描画（先頭表示）
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+    renderTopics();
   </script>
 </body>
 </html>
