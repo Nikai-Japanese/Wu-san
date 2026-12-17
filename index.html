@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>日本で働くための日常会話（初級・中級 22場面）</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23ffffff' font-family='-apple-system, BlinkMacSystemFont, sans-serif' font-size='34' font-weight='bold'%3EW%3C/text%3E%3C/svg%3E">
+  <title>日本生活・職場サバイバル会話（初級・中級 22場面）</title>
+  <!-- 黄色いファビコンのみ変更（ページ本体の配色はクリーンな標準テーマを維持） -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23eab308'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23422006' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23422006' font-family='-apple-system, BlinkMacSystemFont, sans-serif' font-size='34' font-weight='900'%3EW%3C/text%3E%3C/svg%3E">
   <style>
     :root {
       --primary: #2563eb;
-      --primary-light: #eff6ff;
       --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #1e293b;
@@ -17,9 +18,9 @@
       --border: #cbd5e1;
       --accent: #059669;
       --accent-light: #ecfdf5;
+      --inter: #d97706;
+      --inter-light: #fffbeb;
       --zh-color: #334155;
-      --badge-inter: #7c3aed;
-      --badge-inter-bg: #f5f3ff;
     }
 
     html {
@@ -37,7 +38,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 80px;
+      padding-bottom: 84px;
     }
 
     /* ヘッダー・コントロールバー */
@@ -49,11 +50,11 @@
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
     }
 
     .header-inner {
-      max-width: 1000px;
+      max-width: 1020px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -75,42 +76,72 @@
       font-weight: 800;
     }
 
-    /* レベル切替プルダウン */
+    /* 初級・中級レベル選択プルダウン */
     .level-select-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       background: var(--primary-light);
-      border: 1.5px solid var(--primary);
+      border: 1px solid #93c5fd;
       border-radius: 20px;
-      padding: 3px 10px;
+      padding: 4px 10px;
+      height: 36px;
+      transition: background 0.15s, border-color 0.15s;
     }
 
     .level-select-wrap.is-inter {
-      background: var(--badge-inter-bg);
-      border-color: var(--badge-inter);
+      background: var(--inter-light);
+      border-color: #fcd34d;
     }
 
     .level-label {
       font-size: 0.78rem;
-      font-weight: bold;
-      color: var(--primary);
+      font-weight: 800;
+      color: var(--primary-dark);
       white-space: nowrap;
     }
 
     .level-select-wrap.is-inter .level-label {
-      color: var(--badge-inter);
+      color: #b45309;
+    }
+
+    #levelSelect {
+      border: none;
+      background: transparent;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+      padding: 0 2px;
+      line-height: 1.2;
+    }
+
+    .level-select-wrap.is-inter {
+      background: var(--inter-light);
+      border-color: #fcd34d;
+    }
+
+    .level-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .level-select-wrap.is-inter .level-label {
+      color: #b45309;
     }
 
     #levelSelect {
       border: none;
       background: transparent;
       font-size: 0.9rem;
-      font-weight: bold;
+      font-weight: 700;
       color: var(--text);
       cursor: pointer;
       outline: none;
-      padding: 3px 4px;
+      padding: 2px 4px;
     }
 
     .controls {
@@ -135,8 +166,8 @@
       border: none;
       color: var(--text);
       font-weight: bold;
-      font-size: 0.88rem;
-      padding: 6px 10px;
+      font-size: 0.9rem;
+      padding: 6px 11px;
       cursor: pointer;
       border-radius: 18px;
       transition: background 0.15s;
@@ -147,22 +178,22 @@
     }
 
     .size-label {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: bold;
       color: var(--subtext);
-      padding: 0 5px;
-      min-width: 42px;
+      padding: 0 6px;
+      min-width: 44px;
       text-align: center;
       cursor: pointer;
     }
 
     .toggle-btn {
       background-color: var(--primary);
-      color: white;
+      color: #ffffff;
       border: none;
       padding: 8px 14px;
       border-radius: 20px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: bold;
       cursor: pointer;
       transition: background 0.2s;
@@ -180,9 +211,9 @@
       background-color: #ffffff;
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 7px 12px;
+      padding: 8px 13px;
       border-radius: 20px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: bold;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
@@ -195,7 +226,7 @@
 
     /* メインコンテンツ */
     main {
-      max-width: 1000px;
+      max-width: 1020px;
       margin: 22px auto;
       padding: 0 16px;
     }
@@ -205,43 +236,44 @@
       border-left: 4px solid var(--primary);
       padding: 13px 16px;
       border-radius: 8px;
-      font-size: 0.94rem;
-      margin-bottom: 18px;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
+      transition: background 0.15s, border-color 0.15s;
     }
 
     .guide-box.is-inter {
-      background: var(--badge-inter-bg);
-      border-left-color: var(--badge-inter);
+      background: var(--inter-light);
+      border-left-color: var(--inter);
     }
 
     .level-badge {
       display: inline-block;
-      padding: 3px 10px;
-      border-radius: 12px;
+      padding: 2px 10px;
+      border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: bold;
-      color: #fff;
+      font-weight: 800;
+      color: #ffffff;
       background: var(--primary);
       margin-right: 6px;
     }
 
     .level-badge.inter {
-      background: var(--badge-inter);
+      background: var(--inter);
     }
 
     .stats-pill {
       font-size: 0.82rem;
-      font-weight: bold;
+      font-weight: 700;
       color: var(--subtext);
-      background: #fff;
+      background: #ffffff;
       border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 14px;
+      padding: 4px 12px;
+      border-radius: 999px;
       white-space: nowrap;
     }
 
@@ -250,8 +282,8 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      margin-bottom: 13px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+      margin-bottom: 14px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
       overflow: hidden;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
@@ -262,15 +294,15 @@
 
     section.topic-item.is-open {
       border-color: var(--primary);
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
-      margin-bottom: 22px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+      margin-bottom: 24px;
     }
 
     .topic-header {
       width: 100%;
       background: #ffffff;
       border: none;
-      padding: 16px 20px;
+      padding: 17px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -299,37 +331,42 @@
     .topic-num {
       font-size: 0.82rem;
       font-weight: 800;
-      color: #fff;
-      background: var(--primary);
-      padding: 2px 8px;
-      border-radius: 8px;
+      color: var(--primary);
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    section.topic-item.is-open .topic-num {
+      background: #ffffff;
     }
 
     .topic-title {
-      font-size: 1.24rem;
+      font-size: 1.26rem;
       font-weight: bold;
       color: var(--primary);
     }
 
     .topic-zh-sub {
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       color: var(--subtext);
       font-weight: 500;
     }
 
     .topic-arrow {
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       font-weight: bold;
       color: var(--primary);
       background: var(--primary-light);
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: transform 0.25s ease, background 0.2s;
+      transition: transform 0.25s ease, background 0.2s, color 0.2s;
     }
 
     section.topic-item.is-open .topic-arrow {
@@ -351,12 +388,18 @@
     }
 
     @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     h3 {
-      font-size: 1.06rem;
+      font-size: 1.08rem;
       color: var(--subtext);
       margin-bottom: 14px;
       display: flex;
@@ -367,7 +410,7 @@
     /* 単語リスト */
     .vocab-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 12px;
       margin-bottom: 28px;
     }
@@ -375,30 +418,32 @@
     .vocab-card {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 14px;
+      border-radius: 10px;
+      padding: 13px 14px;
       cursor: pointer;
-      transition: transform 0.1s, border-color 0.2s;
+      transition: transform 0.1s, border-color 0.2s, background 0.15s;
     }
 
     .vocab-card:hover {
       border-color: var(--primary);
+      background: #f8fafc;
     }
 
     .vocab-jp {
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       font-weight: bold;
-      line-height: 2.3;
+      line-height: 2.4;
+      color: var(--text);
     }
 
     .vocab-meaning {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--subtext);
       margin-top: 2px;
     }
 
     .vocab-zh {
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       color: var(--zh-color);
       font-weight: 500;
       margin-top: 2px;
@@ -415,16 +460,16 @@
     .dialogue-divider {
       border: none;
       border-top: 2px dashed #cbd5e1;
-      margin: 22px 0;
+      margin: 24px 0;
     }
 
     .dialogue-title {
       font-weight: bold;
-      font-size: 1.22rem;
+      font-size: 1.24rem;
       color: var(--accent);
       margin-bottom: 14px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid #d1fae5;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #d1fae5;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -437,21 +482,21 @@
       background: var(--accent-light);
       color: var(--accent);
       border: 1px solid #a7f3d0;
-      padding: 2px 9px;
-      border-radius: 12px;
-      font-weight: bold;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
     }
 
     .turn {
       display: flex;
       align-items: flex-start;
-      margin-bottom: 12px;
+      margin-bottom: 13px;
       padding: 12px 14px;
-      background: white;
+      background: #ffffff;
       border-radius: 8px;
       border: 1px solid #e2e8f0;
       cursor: pointer;
-      transition: background 0.15s;
+      transition: background 0.15s, border-color 0.15s;
     }
 
     .turn:last-child {
@@ -460,17 +505,18 @@
 
     .turn:hover {
       background: #f1f5f9;
+      border-color: #cbd5e1;
     }
 
     .speaker {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: bold;
       padding: 3px 10px;
       border-radius: 6px;
-      margin-right: 12px;
+      margin-right: 14px;
       white-space: nowrap;
-      margin-top: 10px;
-      min-width: 62px;
+      margin-top: 11px;
+      min-width: 64px;
       text-align: center;
     }
 
@@ -490,13 +536,14 @@
     }
 
     .line-content {
-      font-size: 1.24rem;
-      line-height: 2.65;
+      font-size: 1.26rem;
+      line-height: 2.7;
       font-weight: 500;
+      color: var(--text);
     }
 
     .zh-translation {
-      font-size: 0.96rem;
+      font-size: 0.97rem;
       color: var(--zh-color);
       margin-top: 4px;
       padding-top: 5px;
@@ -511,12 +558,12 @@
     }
 
     rt {
-      font-size: 0.8em;
+      font-size: 0.82em;
       color: var(--primary);
       font-weight: bold;
-      letter-spacing: 0.01em;
-      padding-bottom: 4px;
-      line-height: 1.15;
+      letter-spacing: 0.02em;
+      padding-bottom: 5px;
+      line-height: 1.2;
       transition: opacity 0.2s;
     }
 
@@ -527,18 +574,6 @@
     .vocab-card.hide-ruby rt {
       opacity: 0;
       user-select: none;
-    }
-
-    .note {
-      display: inline-block;
-      font-size: 0.82rem;
-      color: var(--subtext);
-      background: #f1f5f9;
-      padding: 1px 8px;
-      border-radius: 6px;
-      margin-left: 6px;
-      font-weight: normal;
-      line-height: 1.5;
     }
 
     /* スマホ最適化 */
@@ -555,8 +590,8 @@
         margin-right: 0;
       }
       .line-content {
-        font-size: 1.14rem;
-        line-height: 2.5;
+        font-size: 1.16rem;
+        line-height: 2.55;
       }
     }
   </style>
@@ -567,13 +602,6 @@
     <div class="header-inner">
       <div class="title-group">
         <h1>🇯🇵 日本生活・職場サバイバル会話</h1>
-        <div class="level-select-wrap" id="levelSelectWrap">
-          <span class="level-label">レベル</span>
-          <select id="levelSelect" aria-label="会話レベルを選択">
-            <option value="beginner">初級（超実用・ひらがな中心）</option>
-            <option value="intermediate">中級（自然な敬語・リアル現場）</option>
-          </select>
-        </div>
       </div>
       <div class="controls">
         <div class="font-controls" title="文字の大きさを変更">
@@ -584,6 +612,14 @@
         <button id="expandAllBtn" class="sub-btn" type="button">すべて開く</button>
         <button id="collapseAllBtn" class="sub-btn" type="button">すべて閉じる</button>
         <button id="toggleAllBtn" class="toggle-btn" type="button">ローマ字をすべて隠す</button>
+        <!-- 初級・中級切替プルダウン -->
+        <div class="level-select-wrap" id="levelSelectWrap">
+          <span class="level-label">レベル</span>
+          <select id="levelSelect" aria-label="会話レベルを選択">
+            <option value="beginner">初級</option>
+            <option value="intermediate">中級</option>
+          </select>
+        </div>
       </div>
     </div>
   </header>
@@ -593,7 +629,7 @@
       <div>
         <span class="level-badge" id="levelBadge">初級</span>
         <strong id="guideText">短くても日本の現場でそのまま通じる超実用表現です。</strong><br>
-        💡 各主題をクリックすると開閉します。単語カード・セリフをタップするとその箇所だけローマ字をON/OFFできます。
+        💡 1〜22の主題をクリックすると開閉します。単語カード・セリフをタップするとその箇所だけローマ字をON/OFFできます。
       </div>
       <span class="stats-pill" id="statsPill">全22場面</span>
     </div>
@@ -610,9 +646,8 @@
       }).join('');
     }
 
-    // 22場面 × 2レベル（初級・中級）の超現実的データ
+    // 22場面 × 2レベル（初級・中級）のリアルな生活・職場会話データ
     const TOPICS_DATA = [
-      // 1. スーパー・コンビニ
       {
         id: 1,
         title: 'スーパー・コンビニでの買い物',
@@ -631,7 +666,7 @@
             dialogues: [
               {
                 title: '会話①：弁当・ホットスナック・袋（コンビニ）',
-                tag: '超リアル',
+                tag: '5〜6ターン',
                 turns: [
                   { role: 'staff', label: '店員', jp: [['おべんとう', 'obentou'], ['は', 'wa'], ['あたためますか', 'atatamemasu ka'], '？'], zh: '便當需要幫您加熱嗎？' },
                   { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['おねがいします', 'onegaishimasu'], '。', ['あと', 'ato'], '、', ['からあげくん', 'Karaage-kun'], ['ひとつ', 'hitotsu'], '。'], zh: '好的，麻煩了。還有，我要一份炸雞塊。' },
@@ -643,7 +678,7 @@
               },
               {
                 title: '会話②：ポイントアプリ・レシート（スーパー）',
-                tag: '毎日使う',
+                tag: '5〜6ターン',
                 turns: [
                   { role: 'staff', label: '店員', jp: [['ぽいんとかーど', 'point card'], ['は', 'wa'], ['おもち', 'omochi'], ['ですか', 'desu ka'], '？'], zh: '請問有會員卡或集點卡嗎？' },
                   { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['あぷり', 'app'], ['で', 'de'], ['おねがいします', 'onegaishimasu'], '。'], zh: '有的，請掃我的 APP。' },
@@ -666,24 +701,24 @@
             ],
             dialogues: [
               {
-                title: '会話①：セルフレジがエラー・袋分け（コンビニ）',
-                tag: 'リアル現場',
+                title: '会話①：袋分け・交通系IC決済（コンビニ）',
+                tag: '5〜6ターン',
                 turns: [
                   { role: 'staff', label: '店員', jp: [['いらっしゃいませ', 'irasshaimase'], '。', ['温め', 'atatame'], ['と', 'to'], ['お袋', 'ofukuro'], ['は', 'wa'], ['いかが', 'ikaga'], ['なさいますか', 'nasaimasu ka'], '？'], zh: '歡迎光臨，請問需要加熱和購物袋嗎？' },
                   { role: 'learner', label: '自分', jp: [['お弁当', 'obentou'], ['だけ', 'dake'], ['温め', 'atatame'], ['を', 'o'], ['お願い', 'onegai'], ['します', 'shimasu'], '。', ['袋', 'fukuro'], ['は', 'wa'], ['大丈夫', 'daijoubu'], ['です', 'desu'], '。'], zh: '只要加熱便當就好，袋子不用了謝謝。' },
                   { role: 'staff', label: '店員', jp: [['かしこまりました', 'kashikomarimashita'], '。', ['温かい', 'atatakai'], ['ものと', 'mono to'], ['冷たい', 'tsumetai'], ['もの', 'mono'], '、', ['分けますか', 'wakemasu ka'], '？'], zh: '好的，熱的和冷的需要幫您分開嗎？' },
                   { role: 'learner', label: '自分', jp: [['あ', 'a'], '、', ['自分', 'jibun'], ['の', 'no'], ['エコバッグ', 'eco bag'], ['に', 'ni'], ['入れる', 'ireru'], ['ので', 'node'], ['そのままで', 'sono mama de'], ['大丈夫', 'daijoubu'], ['です', 'desu'], '。'], zh: '啊，我自己會放進環保袋，不用特別分沒關係。' },
                   { role: 'staff', label: '店員', jp: [['では', 'dewa'], ['お会計', 'okaikei'], '、', ['ご都合', 'gotsugou'], ['の', 'no'], ['よい', 'yoi'], ['方法', 'houhou'], ['で', 'de'], ['どうぞ', 'douzo'], '。'], zh: '那請選擇您方便的付款方式結帳。' },
-                  { role: 'learner', label: '自分', jp: [['交通系', 'koutsuukei'], ['で', 'de'], ['お願い', 'onegai'], ['します', 'shimasu'], '。', ['レシート', 'receipt'], ['も', 'mo'], ['ください', 'kudasai'], '。'], zh: '我用交通卡（西瓜卡等）付款，也請給我收據。' }
+                  { role: 'learner', label: '自分', jp: [['交通系', 'koutsuukei'], ['で', 'de'], ['お願い', 'onegai'], ['します', 'shimasu'], '。', ['レシート', 'receipt'], ['も', 'mo'], ['ください', 'kudasai'], '。'], zh: '我用交通卡付款，也請給我收據。' }
                 ]
               },
               {
                 title: '会話②：会社用の領収書をもらう',
-                tag: '職場必須',
+                tag: '5ターン',
                 turns: [
-                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['レシート', 'receipt'], ['じゃなく', 'janaku'], ['て', 'te'], ['領収書', 'ryoushuusho'], ['を', 'o'], ['いただけますか', 'itadakemasu ka'], '？'], zh: '不好意思，可以不要一般收據，改開統編報帳收據嗎？' },
-                  { role: 'staff', label: '店員', jp: [['かしこまりました', 'kashikomarimashita'], '。', ['宛名', 'atena'], ['は', 'wa'], ['いかが', 'ikaga'], ['いたしますか', 'itashimasu ka'], '？'], zh: '好的，請問抬頭要開什麼呢？' },
-                  { role: 'learner', label: '自分', jp: [['上様', 'uesama'], ['で', 'de'], ['大丈夫', 'daijoubu'], ['です', 'desu'], '。', ['但し書き', 'tadashigaki'], ['は', 'wa'], ['「お品代」', 'oshinadai'], ['で', 'de'], ['お願い', 'onegai'], ['します', 'shimasu'], '。'], zh: '寫「上様」就可以了，品項麻煩寫「お品代」。' },
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['レシート', 'receipt'], ['じゃなく', 'janaku'], ['て', 'te'], ['領収書', 'ryoushuusho'], ['を', 'o'], ['いただけますか', 'itadakemasu ka'], '？'], zh: '不好意思，可以不要一般收據，改開報帳用領收書嗎？' },
+                  { role: 'staff', label: '店員', jp: [['かしこまりました', 'kashikomarimashita'], '。', ['宛名', 'atena'], ['は', 'wa'], ['いかが', 'ikaga'], ['いたしますか', 'itashimasu ka'], '？'], zh: '好的，請問抬頭要寫什麼呢？' },
+                  { role: 'learner', label: '自分', jp: [['上様', 'uesama'], ['で', 'de'], ['大丈夫', 'daijoubu'], ['です', 'desu'], '。', ['但し書き', 'tadashigaki'], ['は', 'wa'], ['お品代', 'oshinadai'], ['で', 'de'], ['お願い', 'onegai'], ['します', 'shimasu'], '。'], zh: '寫「上様」就可以了，品項麻煩寫「お品代」。' },
                   { role: 'staff', label: '店員', jp: [['はい', 'hai'], '、', ['こちら', 'kochira'], ['に', 'ni'], ['なり', 'nari'], ['ます', 'masu'], '。', ['内容', 'naiyou'], ['を', 'o'], ['ご確認', 'gokakunin'], ['ください', 'kudasai'], '。'], zh: '好的，給您。請確認一下內容。' },
                   { role: 'learner', label: '自分', jp: [['ありがとうございます', 'arigatou gozaimasu'], '。', ['助かりました', 'tasukarimashita'], '。'], zh: '謝謝您，幫了大忙。' }
                 ]
@@ -693,7 +728,6 @@
         }
       },
 
-      // 2. レストラン・飲食店
       {
         id: 2,
         title: 'レストラン・飲食店',
@@ -711,7 +745,7 @@
             dialogues: [
               {
                 title: '会話①：入店から席の案内まで',
-                tag: '超リアル',
+                tag: '5ターン',
                 turns: [
                   { role: 'staff', label: '店員', jp: [['いらっしゃいませ', 'irasshaimase'], '！', ['なんめいさま', 'nan-meisama'], ['ですか', 'desu ka'], '？'], zh: '歡迎光臨！請問幾位？' },
                   { role: 'learner', label: '自分', jp: [['ふたり', 'futari'], ['です', 'desu'], '。', ['よやく', 'yoyaku'], ['は', 'wa'], ['していません', 'shite imasen'], '。'], zh: '兩位，沒有預約。' },
@@ -722,7 +756,7 @@
               },
               {
                 title: '会話②：別々にお会計する',
-                tag: '毎日使う',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['おかいけい', 'okaikei'], ['おねがいします', 'onegaishimasu'], '。'], zh: '不好意思，麻煩結帳。' },
                   { role: 'staff', label: '店員', jp: [['ごいっしょ', 'goissho'], ['で', 'de'], ['よろしいですか', 'yoroshii desu ka'], '？'], zh: '請問一起結帳可以嗎？' },
@@ -744,12 +778,12 @@
             ],
             dialogues: [
               {
-                title: '会話①：アレルギー・抜きをお願いする',
-                tag: 'リアル現場',
+                title: '会話①：アレルギー・ネギ抜きをお願いする',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['注文', 'chuumon'], ['お願い', 'onegai'], ['します', 'shimasu'], '。', ['この', 'kono'], ['ラーメン', 'ramen'], '、', ['ネギ抜き', 'negi nuki'], ['って', 'tte'], ['できますか', 'dekimasu ka'], '？'], zh: '不好意思我要點餐，請問這碗拉麵可以不加蔥嗎？' },
                   { role: 'staff', label: '店員', jp: [['はい', 'hai'], '、', ['ネギ抜き', 'negi nuki'], ['大丈夫', 'daijoubu'], ['ですよ', 'desu yo'], '。', ['ほかに', 'hoka ni'], ['アレルギー', 'allergy'], ['などは', 'nado wa'], ['ございますか', 'gozaimasu ka'], '？'], zh: '可以喔，沒問題。請問還有其他過敏食材嗎？' },
-                  { role: 'learner', label: '自分', jp: [['えび', 'ebi'], ['が', 'ga'], ['ちょっと', 'chotto'], ['苦手', 'nigate'], ['で', 'de'], '…', ['入っていませんか', 'haitte imasen ka'], '？'], zh: '我有點不敢吃蝦子……這道菜裡面有加嗎？' },
+                  { role: 'learner', label: '自分', jp: [['えび', 'ebi'], ['が', 'ga'], ['ちょっと', 'chotto'], ['苦手', 'nigate'], ['で', 'de'], '、', ['入っていませんか', 'haitte imasen ka'], '？'], zh: '我有點不敢吃蝦子，這道菜裡面有加嗎？' },
                   { role: 'staff', label: '店員', jp: [['スープ', 'soup'], ['には', 'niwa'], ['入って', 'haitte'], ['おりません', 'orimasen'], 'が、', ['念のため', 'nen no tame'], ['キッチン', 'kitchen'], ['に', 'ni'], ['確認', 'kakunin'], ['してきます', 'shite kimasu'], 'ね。'], zh: '湯頭裡面沒有加，但保險起見我再去跟廚房確認一下。' },
                   { role: 'learner', label: '自分', jp: [['ありがとうございます', 'arigatou gozaimasu'], '。', ['あと', 'ato'], ['取り皿', 'torizara'], ['を', 'o'], ['2枚', 'ni-mai'], ['いただけますか', 'itadakemasu ka'], '？'], zh: '謝謝您。另外可以再給我兩個分食小盤嗎？' }
                 ]
@@ -759,7 +793,6 @@
         }
       },
 
-      // 3. 道を尋ねる・場所を探す
       {
         id: 3,
         title: '道を尋ねる・場所を探す',
@@ -777,7 +810,7 @@
             dialogues: [
               {
                 title: '会話①：出口がわからない（大きな駅）',
-                tag: '超リアル',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['ひがしぐち', 'higashiguchi'], ['は', 'wa'], ['どこですか', 'doko desu ka'], '？'], zh: '不好意思，請問東口在哪裡？' },
                   { role: 'staff', label: '駅員', jp: [['この', 'kono'], ['かいだん', 'kaidan'], ['を', 'o'], ['おりて', 'orite'], '、', ['まっすぐ', 'massugu'], ['です', 'desu'], '。'], zh: '走下這個樓梯後直走就到了。' },
@@ -798,13 +831,13 @@
             ],
             dialogues: [
               {
-                title: '会話①：Googleマップがずれて迷った時',
-                tag: 'リアル現場',
+                title: '会話①：マップがずれて迷った時',
+                tag: '5ターン',
                 turns: [
-                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['道に迷って', 'michi ni mayotte'], ['しまって', 'shimatte'], '…', ['この', 'kono'], ['住所', 'juusho'], ['って', 'tte'], ['ご存じですか', 'gozonji desu ka'], '？'], zh: '不好意思，我迷路了……請問您知道這個地址在哪嗎？' },
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['道に迷って', 'michi ni mayotte'], ['しまって', 'shimatte'], '、', ['この', 'kono'], ['住所', 'juusho'], ['って', 'tte'], ['ご存じですか', 'gozonji desu ka'], '？'], zh: '不好意思，我迷路了，請問您知道這個地址在哪嗎？' },
                   { role: 'staff', label: '通行人', jp: [['ああ', 'aa'], '、', ['この', 'kono'], ['ビル', 'biru'], ['ですね', 'desu ne'], '。', ['さっきの', 'sakki no'], ['交差点', 'kousaten'], ['の', 'no'], ['斜め向かい', 'naname mukai'], ['ですよ', 'desu yo'], '。'], zh: '啊，是這棟大樓呢，就在剛剛那個十字路口的斜對面喔。' },
                   { role: 'learner', label: '自分', jp: [['目印', 'mejirushi'], ['になる', 'ni naru'], ['お店', 'omise'], ['は', 'wa'], ['ありますか', 'arimasu ka'], '？'], zh: '有什麼可以當作地標的店家嗎？' },
-                  { role: 'staff', label: '通行人', jp: [['1階', 'ikkai'], ['に', 'ni'], ['セブンイレブン', 'Seven-Eleven'], ['が', 'ga'], ['入ってます', 'haitte masu'], '。', ['そこ', 'soko'], ['の', 'no'], ['横', 'yoko'], ['が', 'ga'], ['入り口', 'iriguchi'], ['です', 'desu'], '。'], zh: '一樓有一間 7-11，旁邊就是大樓入口了。' },
+                  { role: 'staff', label: '通行人', jp: [['1階', 'ikkai'], ['に', 'ni'], ['コンビニ', 'konbini'], ['が', 'ga'], ['入ってます', 'haitte masu'], '。', ['そこ', 'soko'], ['の', 'no'], ['横', 'yoko'], ['が', 'ga'], ['入り口', 'iriguchi'], ['です', 'desu'], '。'], zh: '一樓有一間便利商店，旁邊就是大樓入口了。' },
                   { role: 'learner', label: '自分', jp: [['わかりやすい', 'wakariyasui'], ['です', 'desu'], '！', ['ご親切に', 'goshinsetsu ni'], ['ありがとう', 'arigatou'], ['ございます', 'gozaimasu'], '。'], zh: '非常清楚！謝謝您這麼親切。' }
                 ]
               }
@@ -813,7 +846,6 @@
         }
       },
 
-      // 4. 交通（電車・バス）
       {
         id: 4,
         title: '交通（電車・バス）',
@@ -830,7 +862,7 @@
             dialogues: [
               {
                 title: '会話①：ICカードの残高不足で改札が閉まった',
-                tag: '超リアル',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['かーど', 'card'], ['が', 'ga'], ['ぴんぽーん', 'pin-pon'], ['って', 'tte'], ['なりました', 'narimashita'], '。'], zh: '不好意思，我的卡逼逼叫過不去。' },
                   { role: 'staff', label: '駅員', jp: [['あ', 'a'], '、', ['ざんだか', 'zandaka'], ['が', 'ga'], ['たりませんね', 'tarimasen ne'], '。', ['ここで', 'koko de'], ['せいさん', 'seisan'], ['できますよ', 'dekimasu yo'], '。'], zh: '啊，餘額不夠了呢。可以在這裡補票加值喔。' },
@@ -852,9 +884,9 @@
             dialogues: [
               {
                 title: '会話①：遅延証明書をもらう（会社提出用）',
-                tag: '職場必須',
+                tag: '5ターン',
                 turns: [
-                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['電車', 'densha'], ['が', 'ga'], ['遅れて', 'okurete'], ['会社', 'kaisha'], ['に', 'ni'], ['間に合わない', 'maniawanai'], ['んです', 'n desu'], '…'], zh: '不好意思，因為電車誤點我上班要來不及了……' },
+                  { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['電車', 'densha'], ['が', 'ga'], ['遅れて', 'okurete'], ['会社', 'kaisha'], ['に', 'ni'], ['間に合わない', 'maniawanai'], ['んです', 'n desu'], '。'], zh: '不好意思，因為電車誤點我上班要來不及了。' },
                   { role: 'staff', label: '駅員', jp: [['ご迷惑', 'gomeiwaku'], ['おかけしております', 'okake shite orimasu'], '。', ['遅延証明書', 'chien shoumeisho'], ['は', 'wa'], ['あちら', 'achira'], ['で', 'de'], ['配って', 'kubatte'], ['おります', 'orimasu'], '。'], zh: '非常抱歉造成困擾，那邊正在發放誤點證明書。' },
                   { role: 'learner', label: '自分', jp: [['ありがとう', 'arigatou'], ['ございます', 'gozaimasu'], '。', ['ちなみに', 'chinami ni'], ['再開', 'saikai'], ['の', 'no'], ['めど', 'medo'], ['は', 'wa'], ['立ってますか', 'tattemasu ka'], '？'], zh: '謝謝您。順帶一問，請問大概什麼時候會恢復行駛？' },
                   { role: 'staff', label: '駅員', jp: [['安全確認', 'anzen kakunin'], ['中', 'chuu'], ['で、', ['あと15分ほど', 'ato 15-fun hodo']], ['かかる', 'kakaru'], ['見込み', 'mikomi'], ['です', 'desu'], '。'], zh: '目前正在進行安全確認，預計還需要大約 15 分鐘。' },
@@ -866,7 +898,6 @@
         }
       },
 
-      // 5. ゴミの分別
       {
         id: 5,
         title: 'ゴミの分別',
@@ -883,7 +914,7 @@
             dialogues: [
               {
                 title: '会話①：ゴミ出しのルールを先輩に聞く',
-                tag: '超リアル',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['この', 'kono'], ['おべんとう', 'obentou'], ['の', 'no'], ['はこ', 'hako'], '、', ['どこ', 'doko'], ['に', 'ni'], ['すてますか', 'sutemasu ka'], '？'], zh: '不好意思，這個便當盒要丟在哪裡？' },
                   { role: 'staff', label: '先輩', jp: [['かるく', 'karuku'], ['あらって', 'aratte'], '、', ['ぷらすちっく', 'plastic'], ['の', 'no'], ['ふくろ', 'fukuro'], ['に', 'ni'], ['いれてください', 'irete kudasai'], '。'], zh: '稍微沖洗一下，丟進塑膠垃圾的袋子裡。' },
@@ -905,7 +936,7 @@
             dialogues: [
               {
                 title: '会話①：引っ越しで出た粗大ゴミの捨て方',
-                tag: 'リアル生活',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['電子レンジ', 'denshi renji'], ['を', 'o'], ['捨てたい', 'sutetai'], ['んですが', 'n desu ga'], '、', ['普通', 'futsuu'], ['の', 'no'], ['ゴミ', 'gomi'], ['に', 'ni'], ['出せますか', 'dasemasu ka'], '？'], zh: '我想丟掉微波爐，請問可以當一般垃圾丟嗎？' },
                   { role: 'staff', label: '管理人', jp: [['いいえ', 'iie'], '、', ['それは', 'sore wa'], ['粗大ゴミ', 'sodai gomi'], ['です', 'desu'], '。', ['市', 'shi'], ['の', 'no'], ['サイト', 'site'], ['で', 'de'], ['予約', 'yoyaku'], ['が', 'ga'], ['必要', 'hitsuyou'], ['です', 'desu'], '。'], zh: '不行，那是大型垃圾，必須先上市政府網站預約。' },
@@ -919,7 +950,6 @@
         }
       },
 
-      // 6. 病院・薬局
       {
         id: 6,
         title: '病院・薬局',
@@ -936,7 +966,7 @@
             dialogues: [
               {
                 title: '会話①：初診の受付（マイナ保険証・問診票）',
-                tag: '超リアル',
+                tag: '5ターン',
                 turns: [
                   { role: 'staff', label: '受付', jp: [['はじめて', 'hajimete'], ['ですか', 'desu ka'], '？', ['ほけんしょう', 'hokenshou'], ['を', 'o'], ['おねがいします', 'onegaishimasu'], '。'], zh: '請問是第一次來看診嗎？請出示健保卡。' },
                   { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['はじめて', 'hajimete'], ['です', 'desu'], '。', ['まいなほけんしょう', 'Myna hokenshou'], ['で', 'de'], ['いいですか', 'ii desu ka'], '？'], zh: '是的，第一次。請問用 Myna 健保卡可以嗎？' },
@@ -958,7 +988,7 @@
             dialogues: [
               {
                 title: '会話①：診察と会社提出用の診断書を頼む',
-                tag: '職場必須',
+                tag: '5ターン',
                 turns: [
                   { role: 'staff', label: '医師', jp: [['いつごろ', 'itsu goro'], ['から', 'kara'], ['症状', 'shoujou'], ['が', 'ga'], ['出てますか', 'detemasu ka'], '？'], zh: '症狀大概是從什麼時候開始的呢？' },
                   { role: 'learner', label: '自分', jp: [['おととい', 'ototoi'], ['の', 'no'], ['夜', 'yoru'], ['から', 'kara'], ['で、', ''], ['38度', '38-do'], ['くらい', 'kurai'], ['ありました', 'arimashita'], '。'], zh: '從前天晚上開始的，那時候燒到 38 度左右。' },
@@ -972,7 +1002,6 @@
         }
       },
 
-      // 7. 郵便局・宅配便
       {
         id: 7,
         title: '郵便局・宅配便',
@@ -988,10 +1017,10 @@
             ],
             dialogues: [
               {
-                title: '会話①：不在票を見て電話・ネットで再配達',
-                tag: '超リアル',
+                title: '会話①：不在票を見て再配達を頼む',
+                tag: '5ターン',
                 turns: [
-                  { role: 'staff', label: '受付', jp: [['はい', 'hai'], '、', ['やまと', 'Yamato'], ['うんゆ', 'Unyu'], ['です', 'desu'], '。'], zh: '您好，這裡是黑貓宅急便。' },
+                  { role: 'staff', label: '受付', jp: [['はい', 'hai'], '、', ['たくはいびん', 'takuhai-bin'], ['です', 'desu'], '。'], zh: '您好，這裡是宅配服務中心。' },
                   { role: 'learner', label: '自分', jp: [['ふざいひょう', 'fuzaihyou'], ['が', 'ga'], ['はいって', 'haitte'], ['いました', 'imashita'], '。', ['さいはいたつ', 'saihaisou'], ['おねがいします', 'onegaishimasu'], '。'], zh: '信箱有不在府通知單，我想預約重新配送。' },
                   { role: 'staff', label: '受付', jp: [['おといあわせばんごう', 'otoiawase bangou'], ['を', 'o'], ['おねがいします', 'onegaishimasu'], '。'], zh: '請告訴我您的追蹤號碼。' },
                   { role: 'learner', label: '自分', jp: [['1234', '1234'], ['の', 'no'], ['5678', '5678'], ['です', 'desu'], '。', ['きょう', 'kyou'], ['の', 'no'], ['よる7じ', 'yoru shichiji'], ['いいですか', 'ii desu ka'], '？'], zh: '1234-5678。請問今天晚上七點方便嗎？' },
@@ -1010,13 +1039,13 @@
             dialogues: [
               {
                 title: '会話①：配達員に「置き配」をお願いする',
-                tag: 'リアル生活',
+                tag: '5ターン',
                 turns: [
-                  { role: 'staff', label: '配達員', jp: [['お荷物', 'onimotsu'], ['で', 'de'], ['ーす', 'su'], '！', ['〇〇様', '○○-sama'], ['でしょうか', 'deshou ka'], '？'], zh: '送包裹囉！請問是〇〇先生/小姐嗎？' },
+                  { role: 'staff', label: '配達員', jp: [['お荷物', 'onimotsu'], ['です', 'desu'], '！', ['〇〇様', '○○-sama'], ['でしょうか', 'deshou ka'], '？'], zh: '送包裹囉！請問是〇〇先生/小姐嗎？' },
                   { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['今', 'ima'], ['手が離せない', 'te ga hanasenai'], ['ので', 'node'], '、', ['玄関前', 'genkan mae'], ['に', 'ni'], ['置き配', 'okihai'], ['して', 'shite'], ['いただけますか', 'itadakemasu ka'], '？'], zh: '是的，我現在手邊有點忙，可以麻煩放在門口嗎？' },
                   { role: 'staff', label: '配達員', jp: [['承知いたしました', 'shouchi itashimashita'], '。', ['サイン', 'sign'], ['は', 'wa'], ['結構', 'kekkou'], ['ですので', 'desu node'], '、', ['写真', 'shashin'], ['だけ', 'dake'], ['撮らせて', 'torasete'], ['いただきます', 'itadakimasu'], '。'], zh: '了解，不需要簽名，我拍個照記錄就可以了。' },
                   { role: 'learner', label: '自分', jp: [['ありがとう', 'arigatou'], ['ございます', 'gozaimasu'], '。', ['助かります', 'tasukarimasu'], '！'], zh: '謝謝您，幫了大忙！' },
-                  { role: 'staff', label: '配達員', jp: [['失礼', 'shitsurei'], ['しまーす', 'shima-su'], '！'], zh: '打擾了！' }
+                  { role: 'staff', label: '配達員', jp: [['失礼', 'shitsurei'], ['します', 'shimasu'], '！'], zh: '打擾了！' }
                 ]
               }
             ]
@@ -1024,7 +1053,6 @@
         }
       },
 
-      // 8. 市役所（手続き・証明・保険）
       {
         id: 8,
         title: '市役所（手続き・証明・保険）',
@@ -1041,7 +1069,7 @@
             dialogues: [
               {
                 title: '会話①：住民票をもらう（マイナンバー記載なし）',
-                tag: '超リアル',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['じゅうみんひょう', 'juuminhyou'], ['を', 'o'], ['1まい', 'ichi-mai'], ['ください', 'kudasai'], '。'], zh: '不好意思，我想申請一份住民票。' },
                   { role: 'staff', label: '職員', jp: [['ざいりゅうかーど', 'zairyuu card'], ['を', 'o'], ['おみせ', 'omise'], ['ください', 'kudasai'], '。', ['まいなんばー', 'My Number'], ['は', 'wa'], ['いりますか', 'irimasu ka'], '？'], zh: '請出示在留卡。請問需要印出個人編號（My Number）嗎？' },
@@ -1062,7 +1090,7 @@
             dialogues: [
               {
                 title: '会話①：転入届と国民健康保険の切り替え',
-                tag: 'リアル手続',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['昨日', 'kinou'], ['引っ越し', 'hikkoshi'], ['てきた', 'te kita'], ['んですが', 'n desu ga'], '、', ['転入届', 'tennyuu todoke'], ['と', 'to'], ['保険', 'hoken'], ['の', 'no'], ['手続き', 'tetsuzuki'], ['を', 'o'], ['したいです', 'shitai desu'], '。'], zh: '我昨天剛搬過來，想辦理遷入登記跟保險手續。' },
                   { role: 'staff', label: '職員', jp: [['前の', 'mae no'], ['住所', 'juusho'], ['の', 'no'], ['転出証明書', 'tenshutsu shoumeisho'], ['と', 'to'], ['在留カード', 'zairyuu card'], ['を', 'o'], ['お預かり', 'oazukari'], ['します', 'shimasu'], '。'], zh: '請給我原本住址的遷出證明書跟在留卡。' },
@@ -1076,7 +1104,6 @@
         }
       },
 
-      // 9. 銀行・ATM
       {
         id: 9,
         title: '銀行・ATM',
@@ -1093,7 +1120,7 @@
             dialogues: [
               {
                 title: '会話①：ATMで引き出せない（限度額エラー）',
-                tag: '超リアル',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['おかね', 'okane'], ['が', 'ga'], ['おろせません', 'orosemasen'], '。'], zh: '不好意思，我領不出錢。' },
                   { role: 'staff', label: '行員', jp: [['なにか', 'nanika'], ['えらー', 'error'], ['が', 'ga'], ['でて', 'dete'], ['いますか', 'imasu ka'], '？'], zh: '請問有顯示什麼錯誤訊息嗎？' },
@@ -1113,8 +1140,8 @@
             ],
             dialogues: [
               {
-                title: '会話①：給料振込用の口座開設とアプリ連携',
-                tag: '職場必須',
+                title: '会話①：給料振込用の口座開設と予約',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['給与振込', 'kyuuyo furikomi'], ['用', 'you'], ['に', 'ni'], ['口座', 'kouza'], ['を', 'o'], ['開設', 'kaisetsu'], ['したいんですが', 'shitai n desu ga'], '、', ['予約', 'yoyaku'], ['は', 'wa'], ['必要', 'hitsuyou'], ['ですか', 'desu ka'], '？'], zh: '我想開立薪資轉帳用的帳戶，請問需要預約嗎？' },
                   { role: 'staff', label: '行員', jp: [['はい', 'hai'], '、', ['現在', 'genzai'], ['は', 'wa'], ['完全予約制', 'kanzen yoyakusei'], ['でして', 'deshite'], '、', ['来週', 'raishuu'], ['の', 'no'], ['火曜', 'kayou'], ['なら', 'nara'], ['空いて', 'aite'], ['おります', 'orimasu'], '。'], zh: '是的，目前是完全預約制，下週二有空檔。' },
@@ -1128,7 +1155,6 @@
         }
       },
 
-      // 10. 美容室・散髪
       {
         id: 10,
         title: '美容室・散髪',
@@ -1145,7 +1171,7 @@
             dialogues: [
               {
                 title: '会話①：写真を見せてカットを頼む',
-                tag: '超リアル',
+                tag: '5ターン',
                 turns: [
                   { role: 'staff', label: '美容師', jp: [['きょう', 'kyou'], ['は', 'wa'], ['どのように', 'dono you ni'], ['しますか', 'shimasu ka'], '？'], zh: '今天想要怎麼剪呢？' },
                   { role: 'learner', label: '自分', jp: [['この', 'kono'], ['しゃしん', 'shashin'], ['みたいに', 'mitai ni'], ['してください', 'shite kudasai'], '。'], zh: '請幫我剪得像這張照片一樣。' },
@@ -1166,7 +1192,7 @@
             dialogues: [
               {
                 title: '会話①：細かい長さ・シャンプー中の確認',
-                tag: 'リアル現場',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['全体', 'zentai'], ['に', 'ni'], ['2センチ', 'ni-senchi'], ['くらい', 'kurai'], ['切って', 'kitte'], '、', ['サイド', 'side'], ['は', 'wa'], ['刈り上げ', 'kariage'], ['ない', 'nai'], ['くらい', 'kurai'], ['で', 'de'], ['お願い', 'onegai'], ['します', 'shimasu'], '。'], zh: '整體幫我剪短兩公分左右，兩側不用推太高。' },
                   { role: 'staff', label: '美容師', jp: [['かしこまりました', 'kashikomarimashita'], '。', ['前髪', 'maegami'], ['は', 'wa'], ['目', 'me'], ['に', 'ni'], ['かかる', 'kakaru'], ['くらい', 'kurai'], ['で', 'de'], ['よろしい', 'yoroshii'], ['ですか', 'desu ka'], '？'], zh: '好的，瀏海留到差不多碰到眼睛的長度可以嗎？' },
@@ -1180,7 +1206,6 @@
         }
       },
 
-      // 11. 職場・日常の困った時
       {
         id: 11,
         title: '職場・日常の困った時',
@@ -1197,7 +1222,7 @@
             dialogues: [
               {
                 title: '会話①：相手の日本語が速くて聞き取れない時',
-                tag: '超リアル',
+                tag: '5ターン',
                 turns: [
                   { role: 'staff', label: '先輩', jp: [['これ', 'kore'], ['あしたまでに', 'ashita made ni'], ['しりょう', 'shiryou'], ['まとめて', 'matomete'], ['おいてくれる', 'oite kureru'], '？'], zh: '這份資料可以幫我在明天之前整理好嗎？' },
                   { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['すこし', 'sukoshi'], ['ゆっくり', 'yukkuri'], ['おねがいします', 'onegaishimasu'], '。'], zh: '不好意思，可以請您說慢一點嗎？' },
@@ -1218,7 +1243,7 @@
             dialogues: [
               {
                 title: '会話①：指示を自分の言葉で復唱して確認する',
-                tag: '職場必須',
+                tag: '5ターン',
                 turns: [
                   { role: 'staff', label: '上司', jp: [['A社', 'A-sha'], ['の', 'no'], ['見積もり', 'mitsumori'], '、', ['夕方まで', 'yuugata made'], ['に', 'ni'], ['修正', 'shuusei'], ['して', 'shite'], ['おいて', 'oite'], '。'], zh: 'A 公司的報價單，傍晚前幫我修改好喔。' },
                   { role: 'learner', label: '自分', jp: [['承知', 'shouchi'], ['しました', 'shimashita'], '。', ['念のため', 'nen no tame'], '、', ['確認', 'kakunin'], ['させて', 'sasete'], ['ください', 'kudasai'], '。'], zh: '了解，保險起見請讓我確認一下。' },
@@ -1232,7 +1257,6 @@
         }
       },
 
-      // 12. 携帯電話・Wi-Fi契約
       {
         id: 12,
         title: '携帯電話・Wi-Fi契約',
@@ -1249,7 +1273,7 @@
             dialogues: [
               {
                 title: '会話①：格安SIMを契約したい',
-                tag: '超リアル',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['やすい', 'yasui'], ['しむ', 'SIM'], ['を', 'o'], ['けいやく', 'keiyaku'], ['したいです', 'shitai desu'], '。'], zh: '不好意思，我想辦便宜的 SIM 卡。' },
                   { role: 'staff', label: '店員', jp: [['毎月', 'maitsuki'], '、', ['なんぎが', 'nan giga'], ['くらい', 'kurai'], ['つかいますか', 'tsukaimasu ka'], '？'], zh: '請問您每個月大概用多少 GB 的流量呢？' },
@@ -1270,7 +1294,7 @@
             dialogues: [
               {
                 title: '会話①：契約の縛り・違約金の確認',
-                tag: 'リアル生活',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['自宅', 'jitaku'], ['の', 'no'], ['Wi-Fi', 'wi-fi'], ['を', 'o'], ['契約', 'keiyaku'], ['したい', 'shitai'], ['んですが', 'n desu ga'], '、', ['いつ', 'itsu'], ['解約', 'kaiyaku'], ['しても', 'shite mo'], ['違約金', 'iyakukin'], ['は', 'wa'], ['かかりませんか', 'kakarimasen ka'], '？'], zh: '我想辦家裡的 Wi-Fi，請問隨時解約都不會有違約金嗎？' },
                   { role: 'staff', label: '店員', jp: [['はい', 'hai'], '、', ['こちら', 'kochira'], ['は', 'wa'], ['契約期間', 'keiyaku kikan'], ['の', 'no'], ['縛り', 'shibari'], ['がない', 'ga nai'], ['ので', 'node'], '、', ['いつ', 'itsu'], ['でも', 'demo'], ['無料', 'muryou'], ['です', 'desu'], '。'], zh: '是的，這個方案沒有綁約，隨時解約都是免費的。' },
@@ -1284,7 +1308,6 @@
         }
       },
 
-      // 13. 不動産・部屋探し・入居
       {
         id: 13,
         title: '不動産・部屋探し・入居',
@@ -1301,7 +1324,7 @@
             dialogues: [
               {
                 title: '会話①：エアコンが壊れたと管理会社に電話',
-                tag: '超リアル',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['302ごうしつ', '302 goushitsu'], ['の', 'no'], ['うー', 'Wu'], ['です', 'desu'], '。'], zh: '不好意思，我是 302 室的吳。' },
                   { role: 'staff', label: '管理会社', jp: [['はい', 'hai'], '、', ['どう', 'dou'], ['なさいましたか', 'nasaimashita ka'], '？'], zh: '您好，請問有什麼問題嗎？' },
@@ -1322,7 +1345,7 @@
             dialogues: [
               {
                 title: '会話①：キッチンの水漏れと修理の立ち会い',
-                tag: 'リアル生活',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['お世話', 'osewa'], ['になって', 'ni natte'], ['おります', 'orimasu'], '。', ['キッチンの下', 'kitchen no shita'], ['から', 'kara'], ['水漏れ', 'mizumore'], ['が', 'ga'], ['起きている', 'okite iru'], ['んです', 'n desu'], '。'], zh: '您好，廚房水槽下面現在正在漏水。' },
                   { role: 'staff', label: '管理会社', jp: [['えっ', 'e'], '、', ['すぐ', 'sugu'], ['に', 'ni'], ['下', 'shita'], ['の', 'no'], ['元栓', 'motosen'], ['を', 'o'], ['閉めて', 'shimete'], ['いただけますか', 'itadakemasu ka'], '？'], zh: '啊，可以請您先關掉下面的總水閥嗎？' },
@@ -1336,7 +1359,6 @@
         }
       },
 
-      // 14. カフェ・テイクアウト
       {
         id: 14,
         title: 'カフェ・テイクアウト',
@@ -1353,8 +1375,8 @@
             ],
             dialogues: [
               {
-                title: '会話①：サイズと氷の量を伝える（スタバ等）',
-                tag: '超リアル',
+                title: '会話①：サイズと氷の量を伝える',
+                tag: '5ターン',
                 turns: [
                   { role: 'staff', label: '店員', jp: [['ごちゅうもん', 'gochuumon'], ['は', 'wa'], ['いかが', 'ikaga'], ['なさいますか', 'nasaimasu ka'], '？'], zh: '請問要點什麼呢？' },
                   { role: 'learner', label: '自分', jp: [['あいすらて', 'ice latte'], ['の', 'no'], ['えむさいず', 'M size'], ['を', 'o'], ['ひとつ', 'hitotsu'], ['ください', 'kudasai'], '。'], zh: '我要一杯中杯冰拿鐵。' },
@@ -1375,8 +1397,8 @@
             ],
             dialogues: [
               {
-                title: '会話①：カスタム注文とWi-Fi確認',
-                tag: 'リアル現場',
+                title: '会話①：ミルク変更と店内の電源確認',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['アイス', 'ice'], ['の', 'no'], ['カフェラテ', 'cafe latte'], ['を', 'o'], ['オーツミルク', 'oat milk'], ['に', 'ni'], ['変更', 'henkou'], ['できますか', 'dekimasu ka'], '？'], zh: '請問冰拿鐵可以換成燕麥奶嗎？' },
                   { role: 'staff', label: '店員', jp: [['はい', 'hai'], '、', ['プラス55円', 'plus 55 en'], ['で', 'de'], ['変更', 'henkou'], ['できます', 'dekimasu'], '。', ['甘さ', 'amasa'], ['はどうされますか', 'dou saremasu ka'], '？'], zh: '可以，加 55 日圓即可更換。甜度需要調整嗎？' },
@@ -1390,7 +1412,6 @@
         }
       },
 
-      // 15. ドラッグストア・日用品
       {
         id: 15,
         title: 'ドラッグストア・日用品',
@@ -1407,7 +1428,7 @@
             dialogues: [
               {
                 title: '会話①：眠くならない薬を聞く',
-                tag: '超リアル',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['ずつう', 'zutsuu'], ['の', 'no'], ['くすり', 'kusuri'], ['は', 'wa'], ['どれ', 'dore'], ['ですか', 'desu ka'], '？'], zh: '不好意思，請問頭痛藥是哪一款？' },
                   { role: 'staff', label: '薬剤師', jp: [['こちら', 'kochira'], ['になります', 'ni narimasu'], '。', ['しごと', 'shigoto'], ['の', 'no'], ['まえ', 'mae'], ['ですか', 'desu ka'], '？'], zh: '是這幾款。請問是工作前要吃的嗎？' },
@@ -1428,7 +1449,7 @@
             dialogues: [
               {
                 title: '会話①：調剤薬局でジェネリックを希望する',
-                tag: 'リアル現場',
+                tag: '5ターン',
                 turns: [
                   { role: 'staff', label: '薬剤師', jp: [['お薬手帳', 'okusuri techou'], ['は', 'wa'], ['お持ち', 'omochi'], ['ですか', 'desu ka'], '？'], zh: '請問有帶用藥手冊嗎？' },
                   { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['アプリ', 'app'], ['で', 'de'], ['管理', 'kanri'], ['して', 'shite'], ['ます', 'masu'], '。'], zh: '有，我用 APP 管理。' },
@@ -1442,7 +1463,6 @@
         }
       },
 
-      // 16. 職場（シフト・遅刻・早退連絡）
       {
         id: 16,
         title: '職場（シフト・遅刻・早退連絡）',
@@ -1459,7 +1479,7 @@
             dialogues: [
               {
                 title: '会話①：電車遅延で遅刻しそうな時の連絡',
-                tag: '超リアル',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['おつかれさまです', 'otsukaresama desu'], '。', ['すみません', 'sumimasen'], '、', ['でんしゃ', 'densha'], ['が', 'ga'], ['おくれて', 'okurete'], ['います', 'imasu'], '。'], zh: '辛苦了，不好意思，電車誤點了。' },
                   { role: 'staff', label: '店長', jp: [['おっ', 'o'], '、', ['たいへんだね', 'taihen da ne'], '。', ['なんぷん', 'nan-pun'], ['くらい', 'kurai'], ['おくれそう', 'okuresou'], '？'], zh: '喔，真辛苦。大概要遲到幾分鐘？' },
@@ -1480,9 +1500,9 @@
             dialogues: [
               {
                 title: '会話①：体調不良で当日欠勤の連絡',
-                tag: '職場必須',
+                tag: '5ターン',
                 turns: [
-                  { role: 'learner', label: '自分', jp: [['おはようございます', 'ohayou gozaimasu'], '。', ['朝から', 'asa kara'], ['申し訳', 'moushiwake'], ['ありません', 'arimasen'], '。', ['熱', 'netsu'], ['が', 'ga'], ['38度', '38-do'], ['あり', 'ari'], ['、', ''], ['本日', 'honjitsu'], ['お休み', 'oyasumi'], ['を', 'o'], ['いただけますでしょうか', 'itadakemasu deshou ka'], '？'], zh: '早安，一早就很抱歉。我發燒到 38 度，請問今天可以請假嗎？' },
+                  { role: 'learner', label: '自分', jp: [['おはようございます', 'ohayou gozaimasu'], '。', ['朝から', 'asa kara'], ['申し訳', 'moushiwake'], ['ありません', 'arimasen'], '。', ['熱', 'netsu'], ['が', 'ga'], ['38度', '38-do'], ['あり', 'ari'], '、', ['本日', 'honjitsu'], ['お休み', 'oyasumi'], ['を', 'o'], ['いただけますでしょうか', 'itadakemasu deshou ka'], '？'], zh: '早安，一早就很抱歉。我發燒到 38 度，請問今天可以請假嗎？' },
                   { role: 'staff', label: '上司', jp: [['えっ', 'e'], '、', ['それは', 'sore wa'], ['無理', 'muri'], ['しないほうが', 'shinai hou ga'], ['いいね', 'ii ne'], '。', ['今日', 'kyou'], ['の', 'no'], ['作業', 'sagyou'], '、', ['急ぎ', 'isogi'], ['の', 'no'], ['はある', 'wa aru'], '？'], zh: '啊，那不要勉強比較好。今天有什麼急件嗎？' },
                   { role: 'learner', label: '自分', jp: [['〇〇の', '○○ no'], ['資料', 'shiryou'], ['だけ', 'dake'], '、', ['鈴木さん', 'Suzuki-san'], ['に', 'ni'], ['チャット', 'chat'], ['で', 'de'], ['引き継ぎ', 'hikitsugi'], ['を', 'o'], ['送って', 'okutte'], ['おきます', 'okimasu'], '。'], zh: '只有〇〇的資料比較急，我會用聊天軟體交接給鈴木先生。' },
                   { role: 'staff', label: '上司', jp: [['ありがとう', 'arigatou'], '、', ['助かるよ', 'tasukaru yo'], '。', ['病院', 'byouin'], ['に', 'ni'], ['行ったら', 'ittara'], '、', ['また', 'mata'], ['明日', 'ashita'], ['の', 'no'], ['状況', 'joukyou'], ['教えて', 'oshiete'], '。'], zh: '謝謝，幫大忙了。看完醫生後再告訴我明天的狀況。' },
@@ -1494,7 +1514,6 @@
         }
       },
 
-      // 17. 職場（作業の指示・確認）
       {
         id: 17,
         title: '職場（作業の指示・確認）',
@@ -1511,7 +1530,7 @@
             dialogues: [
               {
                 title: '会話①：仕事が終わったので確認してもらう',
-                tag: '超リアル',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['いま', 'ima'], ['すこし', 'sukoshi'], ['いいですか', 'ii desu ka'], '？'], zh: '不好意思，請問現在方便嗎？' },
                   { role: 'staff', label: '先輩', jp: [['うん', 'un'], '、', ['どうしたの', 'doushita no'], '？'], zh: '嗯，怎麼了？' },
@@ -1532,7 +1551,7 @@
             dialogues: [
               {
                 title: '会話①：クッション言葉を使ったスマートな質問',
-                tag: '職場必須',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['お疲れ様です', 'otsukaresama desu'], '。', ['今', 'ima'], '、', ['1分ほど', 'ippun hodo'], ['お時間', 'ojikan'], ['よろしいでしょうか', 'yoroshii deshou ka'], '？'], zh: '辛苦了，請問現在方便借您一分鐘嗎？' },
                   { role: 'staff', label: '上司', jp: [['はい', 'hai'], '、', ['大丈夫ですよ', 'daijoubu desu yo'], '。', ['何', 'nani'], ['でしょうか', 'deshou ka'], '？'], zh: '可以喔，請問有什麼事？' },
@@ -1546,7 +1565,6 @@
         }
       },
 
-      // 18. 近所付き合い・騒音・挨拶
       {
         id: 18,
         title: '近所付き合い・騒音・挨拶',
@@ -1563,7 +1581,7 @@
             dialogues: [
               {
                 title: '会話①：廊下で隣の人に会った時の挨拶',
-                tag: '超リアル',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['あ', 'a'], '、', ['おはようございます', 'ohayou gozaimasu'], '。'], zh: '啊，早安。' },
                   { role: 'staff', label: '隣人', jp: [['おはようございます', 'ohayou gozaimasu'], '。', ['きょう', 'kyou'], ['は', 'wa'], ['さむい', 'samui'], ['ですね', 'desu ne'], '。'], zh: '早安，今天真冷呢。' },
@@ -1584,11 +1602,11 @@
             dialogues: [
               {
                 title: '会話①：入居の挨拶・音について気をつける',
-                tag: 'リアル生活',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['昨日', 'kinou'], ['お隣', 'otonari'], ['に', 'ni'], ['引っ越してきた', 'hikkoshite kita'], ['〇〇', '○○'], ['と', 'to'], ['申します', 'moushimasu'], '。'], zh: '不好意思，我是昨天剛搬到隔壁的〇〇。' },
                   { role: 'staff', label: '隣人', jp: [['わざわざ', 'wazawaza'], ['ご丁寧に', 'goteinei ni'], ['ありがとう', 'arigatou'], ['ございます', 'gozaimasu'], '。'], zh: '還特地過來打招呼，真客氣。' },
-                  { role: 'learner', label: '自分', jp: [['つまらない', 'tsumaranai'], ['もの', 'mono'], ['ですが', 'desu ga'], '、', ['どうぞ', 'douzo'], '。', ['もし', 'moshi'], ['うるさかったら', 'urusakattara'], ['、', ''], ['遠慮なく', 'enryo naku'], ['言って', 'itte'], ['くださいね', 'kudasai ne'], '。'], zh: '一點小意思，請收下。如果覺得太吵的話，請不要客氣直接跟我說喔。' },
+                  { role: 'learner', label: '自分', jp: [['つまらない', 'tsumaranai'], ['もの', 'mono'], ['ですが', 'desu ga'], '、', ['どうぞ', 'douzo'], '。', ['もし', 'moshi'], ['うるさかったら', 'urusakattara'], '、', ['遠慮なく', 'enryo naku'], ['言って', 'itte'], ['くださいね', 'kudasai ne'], '。'], zh: '一點小意思，請收下。如果覺得太吵的話，請不要客氣直接跟我說喔。' },
                   { role: 'staff', label: '隣人', jp: [['いえいえ', 'ie ie'], '、', ['お互い様', 'otagaisama'], ['ですよ', 'desu yo'], '。', ['よろしく', 'yoroshiku'], ['お願い', 'onegai'], ['します', 'shimasu'], '。'], zh: '不會不會，大家都一樣嘛，以後請多多指教。' },
                   { role: 'learner', label: '自分', jp: [['こちらこそ', 'kochira koso'], '、', ['よろしく', 'yoroshiku'], ['お願い', 'onegai'], ['いたします', 'itashimasu'], '。'], zh: '彼此彼此，請多指教。' }
                 ]
@@ -1598,7 +1616,6 @@
         }
       },
 
-      // 19. クリーニング・コインランドリー
       {
         id: 19,
         title: 'クリーニング・コインランドリー',
@@ -1615,7 +1632,7 @@
             dialogues: [
               {
                 title: '会話①：スーツをクリーニングに出す',
-                tag: '超リアル',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['この', 'kono'], ['すーつ', 'suit'], ['を', 'o'], ['おねがいします', 'onegaishimasu'], '。'], zh: '不好意思，這套西裝麻煩送洗。' },
                   { role: 'staff', label: '店員', jp: [['はい', 'hai'], '、', ['しあげ', 'shiage'], ['は', 'wa'], ['もくようび', 'mokuyoubi'], ['の', 'no'], ['よる', 'yoru'], ['になります', 'ni narimasu'], '。'], zh: '好的，星期四晚上可以取件。' },
@@ -1635,7 +1652,7 @@
             dialogues: [
               {
                 title: '会話①：急ぎのシャツ・即日仕上げを頼む',
-                tag: '職場必須',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['明日', 'ashita'], ['着たい', 'kitai'], ['シャツ', 'shirt'], ['が', 'ga'], ['ある', 'aru'], ['んですが', 'n desu ga'], '、', ['即日仕上げ', 'sokujitsu shiage'], ['って', 'tte'], ['間に合いますか', 'maniaimasu ka'], '？'], zh: '我有一件襯衫明天要穿，請問現在送洗還來得及當天取件嗎？' },
                   { role: 'staff', label: '店員', jp: [['午前11時', 'gozen 11-ji'], ['まで', 'made'], ['のお預かり', 'no oazukari'], ['なら', 'nara'], '、', ['夕方6時', 'yuugata 6-ji'], ['に', 'ni'], ['お渡し', 'owatashi'], ['できますよ', 'dekimasu yo'], '。'], zh: '早上 11 點以前交件的話，傍晚 6 點就能取件喔。' },
@@ -1649,7 +1666,6 @@
         }
       },
 
-      // 20. タクシー・配車
       {
         id: 20,
         title: 'タクシー・配車',
@@ -1661,12 +1677,12 @@
               { jp: [['とめて', 'tomete']], mean: '止めて', zh: '請停車' },
               { jp: [['おつり', 'otsuri']], mean: 'お釣り', zh: '找零' },
               { jp: [['とらんく', 'trunk']], mean: '荷物入れ', zh: '後車廂' },
-              { jp: [['ごうあぷり', 'GO app']], mean: '配車アプリ', zh: 'GO 叫車軟體' }
+              { jp: [['ごうあぷり', 'GO app']], mean: '配車アプリ', zh: '叫車軟體' }
             ],
             dialogues: [
               {
                 title: '会話①：行き先を伝えて降りる',
-                tag: '超リアル',
+                tag: '5ターン',
                 turns: [
                   { role: 'staff', label: '運転手', jp: [['どちらまで', 'dochira made'], ['でしょうか', 'deshou ka'], '？'], zh: '請問要去哪裡呢？' },
                   { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['この', 'kono'], ['じゅうしょ', 'juusho'], ['まで', 'made'], ['おねがいします', 'onegaishimasu'], '。'], zh: '不好意思，請載我到這個地址。' },
@@ -1688,12 +1704,12 @@
             dialogues: [
               {
                 title: '会話①：配車アプリで迎えに来てもらう・急ぎ',
-                tag: 'リアル現場',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['〇〇様', '○○-sama'], ['で', 'de'], ['アプリ', 'app'], ['から', 'kara'], ['呼んだ', 'yonda'], ['者', 'mono'], ['です', 'desu'], '。', ['トランク', 'trunk'], ['お願い', 'onegai'], ['できますか', 'dekimasu ka'], '？'], zh: '我是用 APP 叫車的〇〇，請問可以幫我開後車廂嗎？' },
                   { role: 'staff', label: '運転手', jp: [['はい', 'hai'], '、', ['どうぞ', 'douzo'], '。', ['ちょっと', 'chotto'], ['道', 'michi'], ['が', 'ga'], ['混んでます', 'kondemasu'], ['が、', ''], ['裏道', 'uramichi'], ['行きますか', 'ikimasu ka'], '？'], zh: '好的請放。現在路有點塞，要走小路嗎？' },
                   { role: 'learner', label: '自分', jp: [['少し', 'sukoshi'], ['急いでる', 'isoideru'], ['ので', 'node'], '、', ['お任せします', 'omakase shimasu'], '。'], zh: '我有點趕時間，就麻煩您決定最快路線了。' },
-                  { role: 'staff', label: '運転手', jp: [['わかりました', 'wakarimashita'], '。', ['あと', 'ato'], ['10分ほど', '10-pun hodo'], ['で', 'de'], ['着きます', 'tsukimasu'], '。'], zh: '沒問題，大概 10 分鐘後會到。' },
+                  { role: 'staff', label: '運転手', jp: [['わかりました', 'wakarimashita'], '。', ['あと', 'ato'], ['10分ほど', '10-fun hodo'], ['で', 'de'], ['着きます', 'tsukimasu'], '。'], zh: '沒問題，大概 10 分鐘後會到。' },
                   { role: 'learner', label: '自分', jp: [['ありがとう', 'arigatou'], ['ございます', 'gozaimasu'], '。', ['領収書', 'ryoushuusho'], ['も', 'mo'], ['お願い', 'onegai'], ['します', 'shimasu'], '。'], zh: '謝謝您，下車時也請給我收據。' }
                 ]
               }
@@ -1702,7 +1718,6 @@
         }
       },
 
-      // 21. ネット通販の返品・交換・不具合
       {
         id: 21,
         title: 'ネット通販の返品・交換・不具合',
@@ -1719,12 +1734,12 @@
             dialogues: [
               {
                 title: '会話①：届いた商品のサイズが合わない',
-                tag: '超リアル',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['とどいた', 'todoita'], ['ふく', 'fuku'], ['の', 'no'], ['さいず', 'size'], ['が', 'ga'], ['ちいさい', 'chiisai'], ['です', 'desu'], '。'], zh: '不好意思，寄來的衣服尺寸太小了。' },
                   { role: 'staff', label: 'サポート', jp: [['こうかん', 'koukan'], ['ですか', 'desu ka'], '？', ['Lさいず', 'L size'], ['に', 'ni'], ['かえますか', 'kaemasu ka'], '？'], zh: '請問要換貨嗎？要換成 L 號嗎？' },
                   { role: 'learner', label: '自分', jp: [['はい', 'hai'], '、', ['Lさいず', 'L size'], ['おねがいします', 'onegaishimasu'], '。'], zh: '好的，麻煩幫我換 L 號。' },
-                  { role: 'staff', label: 'サポート', jp: [['わかりました', 'wakarimashita'], '。', ['あした', 'ashita'], ['、', ''], ['あたらしい', 'atarashii'], ['もの', 'mono'], ['を', 'o'], ['おくります', 'okurimasu'], '。'], zh: '好的，明天幫您寄出新的。' },
+                  { role: 'staff', label: 'サポート', jp: [['わかりました', 'wakarimashita'], '。', ['あした', 'ashita'], '、', ['あたらしい', 'atarashii'], ['もの', 'mono'], ['を', 'o'], ['おくります', 'okurimasu'], '。'], zh: '好的，明天幫您寄出新的。' },
                   { role: 'learner', label: '自分', jp: [['ありがとうございます', 'arigatou gozaimasu'], '。'], zh: '謝謝您。' }
                 ]
               }
@@ -1740,7 +1755,7 @@
             dialogues: [
               {
                 title: '会話①：届いた家電が動かない（初期不良対応）',
-                tag: 'リアル現場',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['昨日', 'kinou'], ['届いた', 'todoita'], ['ドライヤー', 'dryer'], ['なんですが', 'nan desu ga'], '、', ['電源', 'dengen'], ['が', 'ga'], ['入らない', 'hairanai'], ['んです', 'n desu'], '。'], zh: '我昨天收到的吹風機，電源打不開。' },
                   { role: 'staff', label: 'サポート', jp: [['大変', 'taihen'], ['申し訳', 'moushiwake'], ['ございません', 'gozaimasen'], '。', ['初期不良', 'shoki furyou'], ['と', 'to'], ['思われます', 'omowaremasu'], '。'], zh: '非常抱歉，應該是新品瑕疵。' },
@@ -1754,7 +1769,6 @@
         }
       },
 
-      // 22. 緊急時（財布紛失・交番・119/110）
       {
         id: 22,
         title: '緊急時（財布紛失・交番・119/110）',
@@ -1771,7 +1785,7 @@
             dialogues: [
               {
                 title: '会話①：電車に財布を忘れた（交番・駅）',
-                tag: '超リアル',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['すみません', 'sumimasen'], '、', ['さいふ', 'saifu'], ['を', 'o'], ['なくしました', 'nakushimashita'], '。'], zh: '不好意思，我的錢包不見了。' },
                   { role: 'staff', label: '警察官', jp: [['いつ', 'itsu'], '、', ['どこで', 'doko de'], ['なくしましたか', 'nakushimashita ka'], '？'], zh: '請問是什麼時候、在哪裡不見的？' },
@@ -1792,7 +1806,7 @@
             dialogues: [
               {
                 title: '会話①：遺失物届の提出と受理番号の確認',
-                tag: '緊急必須',
+                tag: '5ターン',
                 turns: [
                   { role: 'learner', label: '自分', jp: [['在留カード', 'zairyuu card'], ['の', 'no'], ['入った', 'haitta'], ['財布', 'saifu'], ['を', 'o'], ['落として', 'otoshite'], ['しまった', 'shimatta'], ['んです', 'n desu'], '。'], zh: '我把裝有在留卡的錢包弄丟了。' },
                   { role: 'staff', label: '警察官', jp: [['それは', 'sore wa'], ['大変', 'taihen'], ['ですね', 'desu ne'], '。', ['カード類', 'card-rui'], ['は', 'wa'], ['すぐ', 'sugu'], ['止めて', 'tomete'], ['ください', 'kudasai'], '。'], zh: '那真是太糟糕了，信用卡類請先趕快掛失停卡。' },
@@ -1807,7 +1821,7 @@
       }
     ];
 
-    // 状態管理
+    // 状態管理（レベル切替時も開閉状態とルビ表示状態を保持）
     let currentLevel = 'beginner';
     const openTopicIds = new Set();
 
@@ -1825,7 +1839,6 @@
     function renderTopics() {
       const isInter = currentLevel === 'intermediate';
 
-      // ヘッダー・ガイドの色と文言更新
       levelSelectWrap.classList.toggle('is-inter', isInter);
       guideBox.classList.toggle('is-inter', isInter);
       levelBadge.classList.toggle('inter', isInter);
@@ -1889,9 +1902,8 @@
       topicsContainer.innerHTML = html;
     }
 
-    // main要素へのイベント委譲（再描画後も確実に動作）
+    // main要素へのイベント委譲（再描画後も確実に開閉・ルビ個別切替が動作）
     mainEl.addEventListener('click', (e) => {
-      // アコーディオン開閉
       const headerBtn = e.target.closest('.topic-header');
       if (headerBtn) {
         const section = headerBtn.closest('section.topic-item');
@@ -1907,7 +1919,6 @@
         return;
       }
 
-      // 単語カード・セリフのローマ字個別ON/OFF
       const item = e.target.closest('.turn, .vocab-card');
       if (item) {
         if (body.classList.contains('hide-all-ruby')) {
@@ -1918,7 +1929,7 @@
       }
     });
 
-    // プルダウン変更
+    // 初級・中級プルダウン変更
     levelSelect.addEventListener('change', (e) => {
       currentLevel = e.target.value;
       renderTopics();
